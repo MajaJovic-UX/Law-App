@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notary exam – sources – Law app</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: formal project documentation for a public-service prototype
+   IDEA: the app's flag frame (red field, gold border) as the page header
+   PICTURE: the documents themselves, with screenshots
+   COLOUR and TYPE: flag red #C40308, gold #D4AF37, ink on white; EB Garamond 19px
+   LAYOUT: header band, document nav, one reading column up to 860px */
+:root{--red:#C40308;--red-d:#8f0206;--gold:#D4AF37;--gold-l:#f3dc8c;--ink:#16191d;--ink2:#474d55;--line:#d4d8dd;--bg:#f4f5f6;--tint:#fbf3dc}
+*{box-sizing:border-box;min-width:0}
+html{font-size:19px;scroll-padding-top:20px}
+body{margin:0;font-family:"EB Garamond",Garamond,"Times New Roman",serif;line-height:1.55;color:var(--ink);background:var(--bg);font-variant-numeric:lining-nums;overflow-x:clip}
+a{color:var(--red-d);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2.5px}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.bar{background:#3a3f45;color:#fff;text-align:center;font-size:15px;font-weight:600;line-height:26px}
+header.top{background:var(--red);padding:6px}
+.top-in{border:2px solid var(--gold);padding:12px 16px;display:flex;align-items:center;gap:14px;max-width:1100px;margin:0 auto;color:#fff}
+.top-in svg{flex:none}
+.top-in b{display:block;font-size:1.3rem;line-height:1.1}
+.top-in small{display:block;color:var(--gold-l);font-size:.9rem}
+.top-in a{color:#fff}
+.top-in .app{margin-left:auto;border:2px solid var(--gold);border-radius:10px;padding:6px 14px;text-decoration:none;font-weight:700;white-space:nowrap}
+.top-in .app:hover{background:var(--gold);color:var(--red-d)}
+nav.docs{background:#fff;border-bottom:1px solid var(--line)}
+.nav-in{max-width:1100px;margin:0 auto;padding:8px 16px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;font-size:.95rem}
+.nav-in span{color:var(--ink2);font-weight:700;margin-right:4px}
+.nav-in a{text-decoration:none;padding:4px 2px;border-bottom:2px solid transparent}
+.nav-in a:hover,.nav-in a[aria-current="page"]{border-bottom-color:var(--red)}
+.nav-in .sep{flex-basis:100%;height:0}
+main{max-width:860px;margin:24px auto 40px;background:#fff;border:1px solid var(--line);border-top:5px solid var(--red);border-radius:6px;padding:28px clamp(16px,4vw,44px)}
+h1{font-size:2rem;line-height:1.15;margin:0 0 14px;text-wrap:balance}
+h2{font-size:1.4rem;margin:30px 0 8px;padding-bottom:4px;border-bottom:2px solid var(--gold)}
+h3{font-size:1.12rem;margin:20px 0 6px}
+p,li{max-width:70ch}
+blockquote{margin:18px 0;padding:10px 16px;background:var(--tint);border-left:5px solid var(--gold);border-radius:0 8px 8px 0}
+blockquote p{margin:0}
+.scroll{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--tint)}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.82em;background:#f1f3f5;padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{background:#1f2328;color:#f1f3f5;padding:14px 16px;border-radius:8px;overflow-x:auto;font-size:.85rem;line-height:1.45}
+pre code{background:none;padding:0;color:inherit}
+img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
+td img{max-width:200px}
+hr{border:0;border-top:1px solid var(--line);margin:30px 0}
+footer{max-width:860px;margin:0 auto 40px;padding:0 16px;color:var(--ink2);font-size:.9rem}
+@media(max-width:600px){html{font-size:18px}h1{font-size:1.6rem}.top-in .app{padding:4px 10px}table{font-size:.88rem}}
+@media print{.bar,nav.docs,.top-in .app{display:none}main{border:0;margin:0}}
+</style>
+</head>
+<body>
+<div class="bar">Prototype · not an official service</div>
+<header class="top"><div class="top-in">
+<svg width="40" height="45" viewBox="0 0 48 54" aria-hidden="true"><path d="M4 3.5h40V26c0 13.2-8.8 21.6-20 25.5C12.8 47.6 4 39.2 4 26z" fill="#D4AF37"/><path d="M7.5 7h33v19c0 10.8-7 17.9-16.5 21.6C14.5 43.9 7.5 36.8 7.5 26z" fill="#a3060b"/><g fill="#D4AF37"><circle cx="24" cy="13.2" r="2.1"/><rect x="23" y="14.5" width="2" height="21" rx="1"/><rect x="11.5" y="17" width="25" height="2.2" rx="1.1"/><path d="M17.5 39.5h13l-2.2-3.6h-8.6z"/><path d="M8.6 28.2h9.2a4.6 3.6 0 0 1-9.2 0z"/><path d="M30.2 28.2h9.2a4.6 3.6 0 0 1-9.2 0z"/></g><path d="M13.2 19.2L9.6 28.2M13.2 19.2l3.6 9M34.8 19.2l-3.6 9M34.8 19.2l3.6 9" stroke="#D4AF37" stroke-width="1.1" fill="none"/></svg>
+<span><b>Law app</b><small>Notary exam · documentation</small></span>
+<a class="app" href="app.html#notary">Open the app</a>
+</div></header>
+<nav class="docs" aria-label="Documents"><div class="nav-in">
+<span>Notary exam</span><a href="index.html">README</a><a href="service-brief.html">Service brief</a><a href="handoff.html">Handoff</a><a href="sources.html">Sources</a><a href="app.html#notary">Open the app</a>
+</div></nav>
+<main id="main">
+<h1 id="sources">Sources</h1>
+<p>Accessed 1–3 December 2026. Some deadlines and amounts come from
+earlier Ministry notices and may change – always check the current
+notice. Article numbers should be checked against the current
+consolidated texts in the Official Gazette of Montenegro.</p>
+<h2 id="exams">Exams</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Exam</th>
+<th>Regulations</th>
+<th>Links</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Bar exam</td>
+<td>Law on Trainees in Courts and the State Prosecution and the Bar Exam
+(Official Gazette 55/16, 57/16 – corr.), Art. 29, 34, 35 and 50 ·
+Rulebook on the programme and manner of taking the bar exam</td>
+<td><a
+href="https://www.paragraf.me/propisi-crnegore/zakon_o_pripravnicima_u_sudovima_i_drzavnom_tuzilastvu_i_pravosudnom_ispitu.html">Law
+(paragraf.me)</a> · <a
+href="https://www.gov.me/en/documents/aeac05da-dfd9-4abb-b39c-20c51709d5e6">Rulebook</a>
+· <a
+href="https://www.gov.me/mpa/ispiti/pravosudni-ispit">Notices</a></td>
+</tr>
+<tr class="even">
+<td>Notary exam</td>
+<td>Law on Notaries (Official Gazette RMNE 68/05; MNE 49/08, 55/16,
+84/18) · Rulebook on the programme and manner of taking the notary
+exam</td>
+<td><a
+href="https://www.gov.me/en/documents/551644a9-d49a-4d5a-b885-5e5bed6ad113">Law
+(gov.me)</a> · <a
+href="https://www.gov.me/en/documents/fe7f2259-e3b8-4594-ab8b-bb4f61a004b4">Rulebook</a>
+· <a href="https://www.gov.me/mpa/notari">Notaries</a></td>
+</tr>
+<tr class="odd">
+<td>Exam for trainees</td>
+<td>Law on Trainees …, Art. 7–10 · Rulebook on the trainee exam
+(Official Gazette 13/17)</td>
+<td><a
+href="https://www.gov.me/en/documents/78341098-86e2-4180-9900-f874ad2368ad">Application
+form</a> · <a
+href="https://www.gov.me/mpa/ispiti/ispit-za-pripravnike-u-sudovima-i-drzavnom-tuzilastvu">Notices</a></td>
+</tr>
+<tr class="even">
+<td>Bankruptcy trustee exam</td>
+<td>Law on Bankruptcy · Rulebook on the professional exam for bankruptcy
+trustees (proposed new rulebook, 2024)</td>
+<td><a
+href="https://www.gov.me/en/documents/c5176d42-d7f0-48e0-8455-8d2b46ca1445">Rulebook</a>
+· <a
+href="https://www.gov.me/en/documents/d374bf27-6c7c-4bbb-83b9-5362216f7d60">Proposal</a></td>
+</tr>
+<tr class="odd">
+<td>Public bailiff exam</td>
+<td>Law on Public Bailiffs (Official Gazette 61/11, 22/17), Art.
+65–71</td>
+<td><a
+href="https://www.ucg.ac.me/skladiste/blog_43466/objava_168506/fajlovi/Zakon%20o%20javnim%20izvrsiteljima.pdf">Law
+(PDF)</a> · <a href="https://www.gov.me/mpa/javni-izvrsitelji">Public
+bailiffs</a></td>
+</tr>
+<tr class="even">
+<td>Court interpreter exam</td>
+<td>Law on Interpreters (Official Gazette 52/16, 141/25), Art. 6–8 ·
+Rulebook on the manner and programme of the interpreter exam (Official
+Gazette 74/16, 28/17)</td>
+<td><a href="https://www.gov.me/mpa/tumaci">Interpreters</a> · <a
+href="https://psc.gov.me/media/zqpjknuv/tumači.docx">Costs
+(psc.gov.me)</a> · <a
+href="https://data.gov.me/en/dataset/spisak-tumaca">List of
+interpreters</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="payment">Payment</h2>
+<ul>
+<li>Law on Administrative Fees (Official Gazette 18/19, as amended),
+Art. 11 – proof of payment may be electronic · <a
+href="https://www.paragraf.me/propisi-crnegore/zakon-o-administrativnim-taksama.html">paragraf.me</a></li>
+<li>Analysis of the legal framework for e-services (Law on Electronic
+Administration, Decree on electronic payment of administrative fees) ·
+<a
+href="https://files.acquia.undp.org/public/migration/me/undp-mne-2022-Analiza-pravne-regulative-za-razvoj-i-upravljanje-e-uslugama.pdf">UNDP</a></li>
+</ul>
+<h2 id="registers-and-data">Registers and data</h2>
+<ul>
+<li>Law on Administrative Procedure, Art. 13 – obtaining data ex officio
+· <a
+href="https://www.paragraf.me/propisi-crnegore/zakon_o_opstem_upravnom_postupku.html">paragraf.me</a></li>
+<li>Law on the Central Population Register (Ministry of the Interior) ·
+<a
+href="https://gov.me/en/documents/2f73d3b5-ff9e-4818-bf67-0c9550f8d7ae">gov.me</a></li>
+<li>Ministry of Education, Science and Innovation · <a
+href="https://www.gov.me/en/mps">gov.me</a></li>
+<li>Law on Personal Data Protection (Official Gazette 79/08, 70/09,
+44/12, 22/17, 77/24); new GDPR-aligned law adopted in 2026 · <a
+href="https://www.gov.me/en/documents/e260f5f6-b6d3-4c50-9e87-54135a8ea986">proposal</a></li>
+</ul>
+<h2 id="ministry-of-justice">Ministry of Justice</h2>
+<p>Vuka Karadžića 3, 81000 Podgorica · <a
+href="mailto:kabinet@mpa.gov.me">kabinet@mpa.gov.me</a> · <a
+href="https://www.gov.me/mpa">gov.me/mpa</a></p>
+</main>
+<footer>Law app prototype · UX Design Bootcamp, MNE 2026 · v10, 4 December 2026</footer>
+<script>
+{
+const here=location.pathname.split('/').pop()||'index.html';
+document.querySelectorAll('nav.docs a').forEach(a=>{const u=new URL(a.href,location.href);if(u.pathname===location.pathname)a.setAttribute('aria-current','page');});
+document.querySelectorAll('main table').forEach(t=>{const w=document.createElement('div');w.className='scroll';t.parentNode.insertBefore(w,t);w.appendChild(t);});
+}
+</script>
+</body>
+</html>
