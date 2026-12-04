@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notary exam – service brief – Law app</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: formal project documentation for a public-service prototype
+   IDEA: the app's flag frame (red field, gold border) as the page header
+   PICTURE: the documents themselves, with screenshots
+   COLOUR and TYPE: flag red #C40308, gold #D4AF37, ink on white; EB Garamond 19px
+   LAYOUT: header band, document nav, one reading column up to 860px */
+:root{--red:#C40308;--red-d:#8f0206;--gold:#D4AF37;--gold-l:#f3dc8c;--ink:#16191d;--ink2:#474d55;--line:#d4d8dd;--bg:#f4f5f6;--tint:#fbf3dc}
+*{box-sizing:border-box;min-width:0}
+html{font-size:19px;scroll-padding-top:20px}
+body{margin:0;font-family:"EB Garamond",Garamond,"Times New Roman",serif;line-height:1.55;color:var(--ink);background:var(--bg);font-variant-numeric:lining-nums;overflow-x:clip}
+a{color:var(--red-d);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2.5px}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.bar{background:#3a3f45;color:#fff;text-align:center;font-size:15px;font-weight:600;line-height:26px}
+header.top{background:var(--red);padding:6px}
+.top-in{border:2px solid var(--gold);padding:12px 16px;display:flex;align-items:center;gap:14px;max-width:1100px;margin:0 auto;color:#fff}
+.top-in svg{flex:none}
+.top-in b{display:block;font-size:1.3rem;line-height:1.1}
+.top-in small{display:block;color:var(--gold-l);font-size:.9rem}
+.top-in a{color:#fff}
+.top-in .app{margin-left:auto;border:2px solid var(--gold);border-radius:10px;padding:6px 14px;text-decoration:none;font-weight:700;white-space:nowrap}
+.top-in .app:hover{background:var(--gold);color:var(--red-d)}
+nav.docs{background:#fff;border-bottom:1px solid var(--line)}
+.nav-in{max-width:1100px;margin:0 auto;padding:8px 16px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;font-size:.95rem}
+.nav-in span{color:var(--ink2);font-weight:700;margin-right:4px}
+.nav-in a{text-decoration:none;padding:4px 2px;border-bottom:2px solid transparent}
+.nav-in a:hover,.nav-in a[aria-current="page"]{border-bottom-color:var(--red)}
+.nav-in .sep{flex-basis:100%;height:0}
+main{max-width:860px;margin:24px auto 40px;background:#fff;border:1px solid var(--line);border-top:5px solid var(--red);border-radius:6px;padding:28px clamp(16px,4vw,44px)}
+h1{font-size:2rem;line-height:1.15;margin:0 0 14px;text-wrap:balance}
+h2{font-size:1.4rem;margin:30px 0 8px;padding-bottom:4px;border-bottom:2px solid var(--gold)}
+h3{font-size:1.12rem;margin:20px 0 6px}
+p,li{max-width:70ch}
+blockquote{margin:18px 0;padding:10px 16px;background:var(--tint);border-left:5px solid var(--gold);border-radius:0 8px 8px 0}
+blockquote p{margin:0}
+.scroll{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--tint)}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.82em;background:#f1f3f5;padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{background:#1f2328;color:#f1f3f5;padding:14px 16px;border-radius:8px;overflow-x:auto;font-size:.85rem;line-height:1.45}
+pre code{background:none;padding:0;color:inherit}
+img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
+td img{max-width:200px}
+hr{border:0;border-top:1px solid var(--line);margin:30px 0}
+footer{max-width:860px;margin:0 auto 40px;padding:0 16px;color:var(--ink2);font-size:.9rem}
+@media(max-width:600px){html{font-size:18px}h1{font-size:1.6rem}.top-in .app{padding:4px 10px}table{font-size:.88rem}}
+@media print{.bar,nav.docs,.top-in .app{display:none}main{border:0;margin:0}}
+</style>
+</head>
+<body>
+<div class="bar">Prototype · not an official service</div>
+<header class="top"><div class="top-in">
+<svg width="40" height="45" viewBox="0 0 48 54" aria-hidden="true"><path d="M4 3.5h40V26c0 13.2-8.8 21.6-20 25.5C12.8 47.6 4 39.2 4 26z" fill="#D4AF37"/><path d="M7.5 7h33v19c0 10.8-7 17.9-16.5 21.6C14.5 43.9 7.5 36.8 7.5 26z" fill="#a3060b"/><g fill="#D4AF37"><circle cx="24" cy="13.2" r="2.1"/><rect x="23" y="14.5" width="2" height="21" rx="1"/><rect x="11.5" y="17" width="25" height="2.2" rx="1.1"/><path d="M17.5 39.5h13l-2.2-3.6h-8.6z"/><path d="M8.6 28.2h9.2a4.6 3.6 0 0 1-9.2 0z"/><path d="M30.2 28.2h9.2a4.6 3.6 0 0 1-9.2 0z"/></g><path d="M13.2 19.2L9.6 28.2M13.2 19.2l3.6 9M34.8 19.2l-3.6 9M34.8 19.2l3.6 9" stroke="#D4AF37" stroke-width="1.1" fill="none"/></svg>
+<span><b>Law app</b><small>Professional exams in the judiciary · documentation</small></span>
+<a class="app" href="../../app.html#notary">Open the app</a>
+</div></header>
+<nav class="docs" aria-label="Documents"><div class="nav-in">
+<span>Project</span><a href="../../app.html">README</a><a href="../../service-brief.html">Service brief</a><a href="../../handoff.html">Handoff</a><a href="../../user-flow.html">User flow</a><a href="../../data-and-registers.html">Data and registers</a><a href="../../sources.html">Sources</a>
+<i class="sep"></i>
+<span>Exams</span><a href="../../exams/bar/index.html">Bar</a><a href="../../exams/notary/index.html">Notary</a><a href="../../exams/trainee/index.html">Trainees</a><a href="../../exams/trustee/index.html">Bankruptcy trustees</a><a href="../../exams/bailiff/index.html">Public bailiffs</a><a href="../../exams/interpreter/index.html">Court interpreters</a>
+</div></nav>
+<main id="main">
+<h1 id="service-brief--notary-exam-notarski-ispit">Service brief –
+Notary exam (Notarski ispit)</h1>
+<p style="margin:-4px 0 18px"><b>Notary exam:</b> <a href="index.html">README</a> · <a href="service-brief.html">Service brief</a> · <a href="handoff.html">Handoff</a></p>
+<p><strong>Service owner:</strong> Ministry of Justice of Montenegro ·
+<strong>Channel:</strong> e-service (mobile and web) and registry
+office<br />
+<strong>Status:</strong> prototype, v10 · 4 December 2026 ·
+<strong>Branch:</strong> <code>exam/notary-exam</code></p>
+<h2 id="1-the-service">1. The service</h2>
+<p>Apply for the <strong>notary exam</strong>, pay the costs where they
+apply, and follow the application to the exam date – without bringing
+data the state already holds.</p>
+<h2 id="2-who-can-apply">2. Who can apply</h2>
+<p>A law graduate who has passed the bar exam and has at least five
+years of work experience as a law graduate, at least three of them after
+passing the bar exam.</p>
+<h2 id="3-how-it-works-today-from-the-ministrys-notices">3. How it works
+today (from the Ministry's notices)</h2>
+<ul>
+<li>The Ministry of Justice publishes a call for candidates.</li>
+<li>The request with proof of the conditions goes to the Ministry of
+Justice, Vuka Karadžića 3, Podgorica, within the deadline in the
+call.</li>
+<li>The exam is organised in the Montenegrin language.</li>
+</ul>
+<h2 id="4-documents">4. Documents</h2>
+<p><strong>Retrieved from registers – the candidate does not upload
+them:</strong></p>
+<ul>
+<li>Diploma (register of issued diplomas)</li>
+<li>Personal data (Central Population Register)</li>
+</ul>
+<p><strong>Uploaded by the candidate:</strong></p>
+<ul>
+<li>Bar exam certificate (proposed: from the Ministry of Justice records
+of passed exams)</li>
+<li>Certificate of work experience as a law graduate (at least 5 years,
+at least 3 after the bar exam)</li>
+</ul>
+<h2 id="5-costs-and-payment">5. Costs and payment</h2>
+<ul>
+<li>The amount is not published in the available regulations – the
+Ministry states it in the decision approving the exam; the candidate
+then pays online by card or with a payment slip.</li>
+<li><strong>In the app:</strong> Amount set in the decision – payment
+after approval.</li>
+</ul>
+<h2 id="6-legal-basis">6. Legal basis</h2>
+<ul>
+<li>Law on Notaries (Official Gazette RMNE 68/05; MNE 49/08, 55/16,
+84/18).</li>
+<li>Rulebook on the programme and manner of taking the notary exam.</li>
+<li>Law on Administrative Procedure, Art. 13 – data from official
+registers ex officio.</li>
+<li>Law on Administrative Fees, Art. 11 – electronic proof of payment
+(applied to exam costs by analogy).</li>
+</ul>
+<h2 id="7-outcome">7. Outcome</h2>
+<p>Notary exam certificate</p>
+<h2 id="8-journey-in-the-app">8. Journey in the app</h2>
+<ol type="1">
+<li>Type of exam → <strong>Notary exam</strong> → service card,
+information for everyone, literature, contact, questions.</li>
+<li><em>Yes, apply</em> → electronic identification → data from
+registers.</li>
+<li>Form (locked data from the register) → diploma from the register →
+other certificates.</li>
+<li>Payment after approval, once the decision sets the amount.</li>
+<li>E-mail and phone → review → submit → request number.</li>
+<li>Pending: status, documents needed, decision, exam date.</li>
+</ol>
+<h2 id="9-open-points-for-this-exam">9. Open points for this exam</h2>
+<ul>
+<li>Check the Rulebook for an amount or a rule on exam costs.</li>
+<li>The bar exam certificate is held by the Ministry of Justice itself –
+it should not be asked from the candidate (once-only principle).</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>Prototype – not an official service.</strong> Not a service
+of the Government of Montenegro or the Ministry of Justice. Nothing is
+sent to a server; sign-in, electronic identification, register look-ups,
+payments and the Ministry's responses are simulated, and all personal
+data in the examples is invented.</p>
+</blockquote>
+</main>
+<footer>Law app prototype · UX Design Bootcamp, MNE 2026 · v10, 4 December 2026</footer>
+<script>
+{
+const here=location.pathname.split('/').pop()||'index.html';
+document.querySelectorAll('nav.docs a').forEach(a=>{const u=new URL(a.href,location.href);if(u.pathname===location.pathname)a.setAttribute('aria-current','page');});
+document.querySelectorAll('main table').forEach(t=>{const w=document.createElement('div');w.className='scroll';t.parentNode.insertBefore(w,t);w.appendChild(t);});
+}
+</script>
+</body>
+</html>
