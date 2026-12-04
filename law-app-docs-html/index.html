@@ -1,1340 +1,244 @@
 <!DOCTYPE html>
-<html lang="cnr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Law app prototip</title>
+<title>README – Law app</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: formal public-service app, plain language for candidates
-   IDEA: the state flag as the frame: red field with a gold border carries header and footer
-   TYPE: EB Garamond, base 20px (A+ = 23px) because Garamond has a small x-height; lining numerals; line-height 1.5.
-         Ink #16191D on white (≈18:1), secondary #474D55 (≈8.5:1).
-   COLOUR: flag red #C40308 and gold #D4AF37; gold tints = statuses, red tints = application; grey = drafts */
-:root{
-  --red:#C40308;--red-d:#8f0206;--gold:#D4AF37;--gold-l:#f3dc8c;
-  --accent:#a3060b;--accent-tint:#fbe9ea;
-  --ink:#16191d;--ink2:#474d55;--line:#c9ced4;--field:#7d848b;
-  --bg:#eceef0;--card:#fff;--bar:#3a3f45;
-  --st:#fbf3dc;--st-b:#d4af37;--st-ink:#5e4500;
-  --ap:#fbe9ea;--ap-b:#e5a3a6;--ap-ink:#8f0206;
-  --dr:#f1f3f5;--dr-b:#9aa1a8;--dr-ink:#33383e;
-  --ok:#1f6b3a;--bad:#b3261e;
-}
-html{font-size:20px}
-html.lg1{font-size:23px}
-html.lg2{font-size:26px}
-.szg{display:flex;border:2px solid var(--gold);border-radius:10px;overflow:hidden;flex:none}
-.szg button{min-height:40px;min-width:40px;border:0;background:transparent;color:#fff;font:inherit;font-weight:700;font-size:17px;cursor:pointer;padding:0 4px}
-.szg button+button{border-left:1px solid var(--gold)}
-.szg button:disabled{opacity:.4;cursor:default}
+/* VOICE: formal project documentation for a public-service prototype
+   IDEA: the app's flag frame (red field, gold border) as the page header
+   PICTURE: the documents themselves, with screenshots
+   COLOUR and TYPE: flag red #C40308, gold #D4AF37, ink on white; EB Garamond 19px
+   LAYOUT: header band, document nav, one reading column up to 860px */
+:root{--red:#C40308;--red-d:#8f0206;--gold:#D4AF37;--gold-l:#f3dc8c;--ink:#16191d;--ink2:#474d55;--line:#d4d8dd;--bg:#f4f5f6;--tint:#fbf3dc}
 *{box-sizing:border-box;min-width:0}
-[hidden]{display:none!important}
-h1:focus{outline:none}
-body{margin:0;font-family:"EB Garamond",Garamond,"Times New Roman",serif;font-size:1rem;line-height:1.5;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;font-variant-numeric:lining-nums}
-.bar{position:sticky;top:0;z-index:10;background:var(--bar);color:#fff;text-align:center;font-weight:600;font-size:16px;letter-spacing:.02em;line-height:24px}
-.head{position:sticky;top:24px;z-index:9;max-width:480px;margin:0 auto;background:var(--red);color:#fff;padding:6px}
-.head-in{display:flex;align-items:center;gap:8px;border:2px solid var(--gold);padding:8px 8px;min-height:64px}
-.brand{display:flex;align-items:center;gap:8px;flex:1;background:none;border:0;color:#fff;font:inherit;cursor:pointer;padding:0;text-align:left}
-.logo{flex:none;display:block;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.25))}
-.brand b{display:block;font-size:20px;line-height:1.15}
-.brand small{display:block;font-size:15px;color:var(--gold-l);line-height:1.2}
-.seg{display:flex;border:2px solid var(--gold);border-radius:10px;overflow:hidden;flex:none}
-.seg button{min-height:40px;min-width:44px;padding:0 6px;border:0;background:transparent;color:#fff;font:inherit;font-weight:700;font-size:15px;cursor:pointer}
-.seg button[aria-pressed="true"],.seg button.on{background:var(--gold);color:var(--red-d)}
-.hb{flex:none;width:44px;height:44px;border-radius:10px;border:2px solid var(--gold);background:transparent;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;font:inherit;font-weight:700;font-size:18px}
-.hb[aria-pressed="true"]{background:var(--gold);color:var(--red-d)}
-.head :focus-visible,.foot :focus-visible{outline:3px solid #fff;outline-offset:2px}
-.app{width:100%;max-width:480px;margin:0 auto;background:var(--card);min-height:calc(100dvh - 110px);display:flex;flex-direction:column}
-.screen{display:none;flex:1;flex-direction:column;padding:8px 16px 24px}
-.screen.active{display:flex}
-.screen:not(.has-back){padding-top:20px}
-h1{font-size:1.4rem;line-height:1.25;margin:4px 0 14px;font-weight:700;outline:none;letter-spacing:-.005em}
-h2{font-size:1.06rem;line-height:1.3;margin:18px 0 6px;font-weight:700}
-p{margin:0 0 12px}
-:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-a,a:visited{color:var(--accent);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
+html{font-size:19px;scroll-padding-top:20px}
+body{margin:0;font-family:"EB Garamond",Garamond,"Times New Roman",serif;line-height:1.55;color:var(--ink);background:var(--bg);font-variant-numeric:lining-nums;overflow-x:clip}
+a{color:var(--red-d);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
 a:hover{text-decoration-thickness:2.5px}
-.back{width:44px;height:44px;margin:0 0 0 -10px;border:0;background:none;color:var(--ink);display:flex;align-items:center;justify-content:center;border-radius:10px;cursor:pointer}
-.back:hover{background:var(--bg)}
-.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;padding:10px 16px;border-radius:12px;border:2px solid var(--accent);background:var(--accent);color:#fff;font:inherit;font-weight:700;cursor:pointer;text-align:center}
-.btn:hover{background:var(--red-d)}
-.btn.secondary{background:#fff;color:var(--accent)}
-.btn.secondary:hover{background:var(--accent-tint)}
-.link{background:none;border:0;padding:0 6px;min-height:44px;display:inline-flex;align-items:center;font:inherit;color:var(--accent);text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left}
-.actions{margin-top:auto;padding-top:24px;display:flex;flex-direction:column;gap:8px;align-items:center}
-.row2{display:flex;gap:10px;width:100%}
-.row2 .btn{flex:1}
-.stepper{margin:0 0 8px}
-.stepper span{display:block;color:var(--ink2);font-weight:600;margin-bottom:6px}
-.dots{display:flex;gap:4px}
-.dots i{flex:1;height:6px;border-radius:3px;background:var(--line)}
-.dots i.on{background:var(--ap-ink)}
-.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 16px}
-.tile{position:relative;min-height:96px;border:2px solid var(--st-b);background:var(--st);color:var(--st-ink);border-radius:14px;font:inherit;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:10px 4px;text-align:center;line-height:1.2}
-.tile.draft{border-color:var(--dr-b);background:var(--dr);color:var(--dr-ink)}
-.tile svg{width:24px;height:24px;margin-bottom:2px}
-.tile small{display:block;font-weight:400;font-size:.8rem;color:var(--ink2);line-height:1.2}
-.badge{position:absolute;top:6px;right:8px;background:var(--red);color:#fff;border-radius:10px;font-size:.8rem;min-width:22px;line-height:20px;padding:0 6px}
-.badge:empty{display:none}
-.big{display:flex;align-items:center;gap:14px;width:100%;min-height:88px;border:3px solid var(--ap-b);background:var(--ap);color:var(--ap-ink);border-radius:18px;padding:12px 16px;font:inherit;font-size:1.1rem;font-weight:700;cursor:pointer;text-align:left}
-.big small{display:block;font-weight:400;font-size:.88rem;color:var(--ink2);line-height:1.35}
-.big svg{flex:none}
-.chip{display:inline-flex;align-items:center;gap:6px;background:var(--st);border:1px solid var(--st-b);color:var(--st-ink);border-radius:999px;padding:2px 12px;font-size:.88rem;font-weight:700;margin:0 0 10px}
-.chip i{width:8px;height:8px;border-radius:50%;background:#2e7d32;display:inline-block}
-.tag{display:inline-block;border-radius:6px;padding:1px 8px;font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin:0 0 6px}
-.tag.draft{background:#fff;border:1px dashed var(--dr-b);color:var(--dr-ink)}
-.tag.sent{background:#fff;border:1px solid var(--st-b);color:var(--st-ink)}
-.who{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--bg);border-radius:12px;padding:4px 4px 4px 12px;margin:0 0 14px;font-size:.9rem}
-.who b{font-weight:700}
-.svc{border:1px solid var(--line);border-top:4px solid var(--red);border-radius:12px;background:#f7f8f9;margin:0 0 16px}
-.svc h2{margin:0;padding:10px 14px 6px;font-size:1.05rem;display:flex;justify-content:space-between;gap:8px;align-items:center}
-.svc dl{margin:0;padding:0 14px 10px}
-.svc div{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:8px;padding:7px 0;border-top:1px solid var(--line)}
-.svc dt{color:var(--ink2)}
-.svc dd{margin:0;font-weight:600}
-.idopt{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 10px;background:#fff}
-.idopt svg{flex:none}
-.idopt small{display:block;color:var(--ink2);font-size:.88rem}
-.concept{background:var(--st);border:1px solid var(--st-b);border-radius:12px;padding:10px 14px;margin:0 0 12px;font-size:.9rem}
-.refno{font-size:1.15rem;font-weight:700;letter-spacing:.03em;background:var(--bg);border-radius:10px;padding:8px 12px;display:inline-block;margin:0 0 12px}
-.warn{display:flex;gap:12px;align-items:flex-start;border:2px solid var(--bad);border-radius:12px;padding:12px 14px;margin:16px 0 0;background:#fff;font-size:.94rem}
-.warn svg{flex:none;margin-top:2px}
-.warn b{display:block}
-.dl-hero{text-align:center;padding:8px 0 4px}
-.dl-hero .logo{margin:0 auto 10px}
-.dl-hero h1{font-size:2rem;margin:0 0 4px}
-.dl-sub{font-size:1.1rem;margin:0 0 4px}
-.dl-meta{color:var(--ink2);font-size:.9rem;margin:0 0 16px}
-.dl-btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 12px}
-.dl-store{display:flex;align-items:center;justify-content:center;gap:10px;min-height:60px;border-radius:14px;border:2px solid #1f2328;background:#1f2328;color:#fff;font:inherit;font-size:1.05rem;font-weight:700;cursor:pointer;text-align:left;line-height:1.1}
-.dl-store small{display:block;font-size:.78rem;font-weight:400;opacity:.9}
-.dl-store:hover{background:#000}
-.dl-store[disabled]{opacity:.5;cursor:default}
-.dl-prog{margin:0 0 12px}
-.dl-prog .bar2{background:var(--bg);height:10px}
-.dl-prog .bar2 i{background:var(--red);width:0;transition:width .2s linear}
-.dl-prog p{margin:4px 0 0;color:var(--ink2);font-size:.9rem;text-align:center}
-.dl-feat{list-style:none;margin:0;padding:0}
-.dl-feat li{border-left:4px solid var(--gold);background:var(--st);border-radius:0 10px 10px 0;padding:8px 12px;margin:0 0 8px}
-.dl-feat b{display:block}
-.dl-feat span{color:var(--ink2);font-size:.9rem}
-@media (prefers-reduced-motion:reduce){.dl-prog .bar2 i{transition:none}}
-.idopt{width:100%;font:inherit;color:var(--ink);text-align:left;cursor:pointer;min-height:72px}
-.idopt:hover{border-color:var(--accent);background:var(--accent-tint)}
-.idopt>span{flex:1}
-.idopt .go{flex:none;color:var(--accent)}
-.home-h2{font-size:1.05rem;margin:22px 0 8px}
-.tiles.two{grid-template-columns:repeat(3,minmax(0,1fr))}
-.auth-top{text-align:center;margin:4px 0 6px}.auth-top .logo{margin:0 auto}
-#tester h1{text-align:center;margin-bottom:6px}
-#authP{text-align:center;color:var(--ink2)}
-.tabs2{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--accent);border-radius:12px;overflow:hidden;margin:0 0 18px}
-.tabs2 button{min-height:48px;border:0;background:#fff;color:var(--accent);font:inherit;font-weight:700;cursor:pointer}
-.tabs2 button[aria-selected="true"]{background:var(--accent);color:#fff}
-.pw{position:relative}
-.pw input{padding-right:56px!important}
-.eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;background:none;color:var(--ink2);cursor:pointer;border-radius:8px;display:flex;align-items:center;justify-content:center}
-.eye[aria-pressed="true"]{color:var(--accent)}
-.err.on{display:block}
-.pw:has([aria-invalid="true"])~.err{display:block}
-.meta-line{color:var(--ink2);margin:-8px 0 14px;font-size:.92rem}
-.stb{border-radius:14px;padding:14px 16px;margin:0 0 16px;border:2px solid}
-.stb h2{margin:0 0 4px;font-size:1.12rem;display:flex;gap:10px;align-items:center}
-.stb p{margin:0}
-.stb .btn{margin-top:12px}
-.stb.info{background:#eef3fb;border-color:#7c9bd1;color:#14315f}
-.stb.act{background:#fdecea;border-color:var(--bad);color:#6d1712}
-.stb.ok{background:#e8f4ec;border-color:#4f9a68;color:#174d2a}
-.stb.no{background:#f1f3f5;border-color:#7d848b;color:#2b3036}
-.pill{display:inline-block;border-radius:999px;padding:2px 12px;font-size:.82rem;font-weight:700;border:1px solid;margin:0 0 6px}
-.pill.info{background:#eef3fb;border-color:#7c9bd1;color:#14315f}
-.pill.act{background:#fdecea;border-color:var(--bad);color:#8c1d16}
-.pill.ok{background:#e8f4ec;border-color:#4f9a68;color:#174d2a}
-.pill.no{background:#f1f3f5;border-color:#7d848b;color:#2b3036}
-.steps4{list-style:none;margin:0 0 18px;padding:0;counter-reset:s}
-.steps4 li{position:relative;padding:0 0 14px 40px;min-height:34px}
-.steps4 li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;border:2px solid var(--field);background:#fff;color:var(--ink2);font-weight:700;font-size:.85rem;display:flex;align-items:center;justify-content:center}
-.steps4 li::after{content:"";position:absolute;left:14px;top:30px;bottom:0;border-left:2px solid var(--line)}
-.steps4 li:last-child::after{display:none}
-.steps4 li b{display:block}
-.steps4 li small{display:block;color:var(--ink2);font-size:.88rem}
-.steps4 li.s-done::before{content:"✓";background:#2e7d32;border-color:#2e7d32;color:#fff}
-.steps4 li.s-now::before{border-color:var(--accent);color:var(--accent);box-shadow:0 0 0 4px var(--accent-tint)}
-.steps4 li.s-warn::before{content:"!";background:var(--bad);border-color:var(--bad);color:#fff}
-.steps4 li.s-fail::before{content:"✕";background:#5b6168;border-color:#5b6168;color:#fff}
-.examcard{border:2px solid #4f9a68;border-radius:14px;padding:14px 16px;margin:0 0 16px;background:#fff}
-.examcard .big-d{font-size:1.5rem;font-weight:700;line-height:1.2;margin:2px 0}
-.examcard ul{margin:6px 0 0;padding-left:20px}
-.msgs{list-style:none;margin:0 0 16px;padding:0}
-.msgs li{border-left:4px solid var(--line);padding:6px 12px;margin:0 0 10px;background:#fafbfc;border-radius:0 10px 10px 0}
-.msgs li.new{border-left-color:var(--accent);background:var(--accent-tint)}
-.msgs time{display:block;color:var(--ink2);font-size:.84rem}
-.msgs small{display:block;color:var(--ink2);font-size:.84rem}
-.demo{border:2px dashed var(--field);border-radius:12px;padding:6px 12px;margin:18px 0 0;background:#fafbfc}
-.demo summary{cursor:pointer;font-weight:700;min-height:40px;display:flex;align-items:center}
-.demo .btns{display:flex;flex-direction:column;gap:8px;padding:6px 0 8px}
-.demo .btn{min-height:44px}
-.homealert{display:flex;gap:12px;align-items:flex-start;border:2px solid var(--bad);background:#fdecea;border-radius:14px;padding:12px 14px;margin:16px 0 0;color:#6d1712}
-.homealert .btn{width:auto;min-height:44px;margin-top:8px;padding:6px 16px}
-.pcard{border:2px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 12px;background:#fff}
-.pcard.act{border-color:var(--bad)}
-.pcard.ok{border-color:#4f9a68}
-.pcard h3{margin:0 0 2px;font-size:1.02rem}
-.pcard .meta{color:var(--ink2);font-size:.88rem;margin:0 0 6px}
-.pcard .next{margin:0 0 8px}
-.pcard .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--accent);margin-right:6px}
-.cardmock{border-radius:16px;padding:16px;margin:0 0 14px;background:linear-gradient(135deg,#2b3036,#4a5159);color:#fff}
-.cardmock .lbl2{font-size:.8rem;opacity:.85;display:block}
-.cardmock .num{font-size:1.25rem;letter-spacing:.08em;margin:6px 0 10px;font-variant-numeric:tabular-nums}
-.cardmock .row3{display:flex;gap:18px;flex-wrap:wrap}
-.cardmock .tagt{display:inline-block;background:var(--gold);color:var(--red-d);border-radius:6px;padding:0 8px;font-size:.78rem;font-weight:700;margin-bottom:6px}
-.rcpt{border:2px solid #4f9a68;border-radius:14px;padding:4px 14px;margin:0 0 14px;background:#e8f4ec}
-.rcpt h3{margin:8px 0 2px;font-size:1rem;color:#174d2a}
-.rcpt div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px;padding:6px 0;border-top:1px solid rgba(79,154,104,.35)}
-.rcpt dt{color:var(--ink2)}.rcpt dd{margin:0;font-weight:700;overflow-wrap:anywhere}
-.paybox{border:2px solid var(--accent);border-radius:14px;padding:12px 14px;margin:0 0 14px;background:#fff}
-.paybox .sum{font-size:1.4rem;font-weight:700;margin:0 0 6px}
-.spin{display:inline-block;width:18px;height:18px;border:3px solid rgba(255,255,255,.5);border-top-color:#fff;border-radius:50%;animation:sp 1s linear infinite;margin-right:8px;vertical-align:-3px}
-@keyframes sp{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.spin{animation:none}}
-@media (max-width:480px){.rcpt div{grid-template-columns:1fr;gap:0}}
-.caret{font-size:.7em;margin-left:2px}
-.seg button[aria-expanded="true"]{background:#fff;color:var(--red-d)}
-.smenu{position:absolute;top:calc(100% - 4px);z-index:12;background:#fff;color:var(--ink);border:2px solid var(--gold);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.22);padding:6px;min-width:190px}
-.smenu-h{margin:2px 10px 4px;font-size:.82rem;color:var(--ink2);font-weight:700}
-.smenu button{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;border:0;background:none;border-radius:8px;font:inherit;font-size:1.05rem;color:var(--ink);text-align:left;padding:0 10px;cursor:pointer}
-.smenu button:hover{background:var(--accent-tint)}
-.smenu .tick{width:18px;color:var(--accent);font-weight:700;visibility:hidden}
-.smenu button[aria-checked="true"]{font-weight:700}
-.smenu button[aria-checked="true"] .tick{visibility:visible}
-.law{border:1px solid var(--line);border-radius:10px;background:#fafbfc;padding:4px 12px;margin:8px 0 12px;font-size:.92rem}
-.law summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;color:var(--ink)}
-.law ul{margin:0 0 8px;padding-left:20px}.law li{margin-bottom:4px}
-.lawsub{font-weight:700;margin:6px 0 4px}
-.dl-web{gap:10px;min-height:56px;margin:0 0 14px;font-size:1.05rem}
-.screen.has-back{position:relative}
-.homebtn{position:absolute;top:8px;right:12px;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-size:.92rem;font-weight:700;cursor:pointer}
-.homebtn:hover{border-color:var(--accent);color:var(--accent)}
-.regc{border:2px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 12px;background:#fff}
-.regc.ok{border-color:#4f9a68;background:#f3faf5}
-.regc .top{display:flex;gap:12px;align-items:flex-start}
-.regc .ic{flex:none;width:40px;height:40px;border-radius:10px;background:var(--bg);display:flex;align-items:center;justify-content:center}
-.regc h3{margin:0;font-size:1rem}.regc small{display:block;color:var(--ink2);font-size:.86rem}
-.regc .st{margin-left:auto;flex:none;font-weight:700;font-size:.88rem;color:var(--ink2)}
-.regc.ok .st{color:#1f6b3a}
-.regc dl{margin:8px 0 0}.regc div.r{display:grid;grid-template-columns:8em minmax(0,1fr);gap:8px;padding:5px 0;border-top:1px solid var(--line)}
-.regc dt{color:var(--ink2);font-size:.9rem}.regc dd{margin:0;font-weight:700;overflow-wrap:anywhere}
-.regtag{display:inline-flex;align-items:center;gap:6px;background:#e8f4ec;border:1px solid #4f9a68;color:#174d2a;border-radius:999px;padding:1px 10px;font-size:.8rem;font-weight:700;margin:0 0 8px}
-input[readonly]{background:#f3f5f7;border-color:var(--line);color:var(--ink)}
-.spin.dark{border-color:rgba(0,0,0,.15);border-top-color:var(--accent)}
-@media (max-width:480px){.regc div.r{grid-template-columns:1fr;gap:0}}
-.note{background:var(--bg);border-radius:12px;padding:10px 14px;margin:16px 0 0;color:var(--ink2);font-size:.9rem}
-.exam{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:56px;border:0;border-bottom:1px solid var(--line);background:none;font:inherit;font-weight:700;color:var(--ink);text-align:left;padding:10px 4px;cursor:pointer}
-.exam:hover{background:var(--ap)}
-.box{border:2px dashed var(--line);border-radius:14px;padding:12px;margin:0 0 16px}
-.box>p.lbl{font-weight:700;margin:0 0 8px}
-.acc{border:1px solid var(--line);border-radius:10px;margin:0 0 8px;background:#fff}
-.acc>button{width:100%;min-height:52px;display:flex;justify-content:space-between;align-items:center;gap:8px;border:0;background:none;font:inherit;font-weight:700;color:var(--ink);padding:8px 12px;cursor:pointer;text-align:left}
-.acc>button small{display:block;font-weight:400;color:var(--ink2);font-size:.88rem}
-.acc>button svg{flex:none;transition:transform .15s}
-.acc>button[aria-expanded="true"] svg{transform:rotate(180deg)}
-.acc .in,.panel{font-size:.94rem}
-.acc .in{padding:0 12px 12px}
-.in ul,.panel ul,.legal ul{margin:0 0 8px;padding-left:20px}
-.in li,.panel li,.legal li{margin-bottom:3px}
-.in p,.panel p{margin:0 0 8px}
-.in h3,.panel h3{font-size:.97rem;margin:10px 0 2px}
-.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 8px}
-.trio button{min-height:52px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;font-weight:700;cursor:pointer;color:var(--ink)}
-.trio button[aria-expanded="true"]{border:2px solid var(--accent);color:var(--accent)}
-.panel{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff}
-.panel dt{font-weight:700;margin-top:6px}
-.panel dd{margin:0 0 4px;overflow-wrap:anywhere}
-.src{font-size:.86rem;color:var(--ink2);margin:6px 0 0}
-.ask{font-size:1.12rem;font-weight:700;text-align:center;margin:8px 0 4px;width:100%}
-.field{margin-bottom:16px}
-label.lbl{display:block;font-weight:700;margin-bottom:6px}
-input[type=text],input[type=email],input[type=tel],input[type=date],input[type=password]{display:block;width:100%;min-height:50px;padding:10px 12px;border:2px solid var(--field);border-radius:10px;font:inherit;background:#fff;color:var(--ink)}
-input:focus{border-color:var(--accent);outline:3px solid var(--accent-tint)}
-[aria-invalid="true"]{border-color:var(--bad)!important;border-width:3px!important}
-.hint{margin:6px 0 0;color:var(--ink2);font-size:.9rem}
-.err{display:none;margin:6px 0 0;color:var(--bad);font-weight:700;font-size:.9rem}
-[aria-invalid="true"]~.err{display:block}
-.check{display:flex;gap:12px;align-items:flex-start;padding:6px 0;cursor:pointer;font-size:.94rem}
-.check input{width:24px;height:24px;flex:none;margin:0;accent-color:var(--accent)}
-.check.bad span{color:var(--bad)}
-.up{border:2px dashed var(--ap-b);background:var(--ap);border-radius:12px;padding:12px;margin:0 0 12px}
-.up.bad{border-color:var(--bad)}
-.up .t{font-weight:700;color:var(--ap-ink)}
-.up .f{display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}
-.up label.pick{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;background:#fff;border:2px solid var(--ap-ink);color:var(--ap-ink);font-weight:700;cursor:pointer}
-.up input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
-.up input[type=file]:focus-visible+label{outline:3px solid var(--accent);outline-offset:2px}
-.up .name{font-size:.9rem;color:var(--ink2);overflow-wrap:anywhere;margin-top:4px}
-.up .name.ok{color:var(--ok);font-weight:700}
-.up .name.no{color:var(--bad);font-weight:700}
-.up img{display:block;max-width:100%;max-height:180px;border-radius:8px;border:1px solid var(--line);margin-top:8px;background:#fff}
-.callout{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 16px;background:#fff}
-.callout b{display:block}
-.callout.draft{border:2px dashed var(--dr-b);background:var(--dr)}
-.callout.sent{border:2px solid var(--st-b);background:var(--st)}
-.pay{border:2px solid var(--st-b);background:var(--st);border-radius:14px;padding:4px 14px;margin:0 0 14px}
-.pay div{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:8px;padding:8px 0;border-top:1px solid rgba(212,175,55,.6)}
-.pay div:first-child{border-top:0}
-.pay dt{color:var(--ink2)}
-.pay dd{margin:0;font-weight:700;overflow-wrap:anywhere}
-.pay .acct{font-size:1.15rem;letter-spacing:.04em}
-.copy{margin-left:6px;min-height:32px;padding:0 10px;border-radius:8px;border:1px solid var(--st-ink);background:#fff;color:var(--st-ink);font:inherit;font-size:.82rem;font-weight:700;cursor:pointer;vertical-align:middle}
-fieldset.opts{border:0;margin:0 0 8px;padding:0}
-fieldset.opts legend{font-weight:700;margin-bottom:4px;padding:0}
-.rv{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;border-bottom:1px solid var(--line);padding:8px 0}
-.rv>div{overflow-wrap:anywhere}
-.okmark{width:56px;height:56px;border-radius:50%;background:#2e7d32;display:flex;align-items:center;justify-content:center;margin:0 0 14px}
-.card{border:2px solid var(--st-b);background:var(--st);border-radius:14px;padding:12px 14px;margin:0 0 12px}
-.card.draft{border:2px dashed var(--dr-b);background:var(--dr)}
-.card h3{margin:0 0 2px;font-size:1rem}
-.card .meta{color:var(--ink2);font-size:.88rem;margin:0 0 8px}
-.card .up{background:#fff}
-.tl{list-style:none;margin:0 0 4px;padding:0}
-.tl li{position:relative;padding:0 0 6px 26px;font-size:.94rem}
-.tl li::before{content:"";position:absolute;left:4px;top:5px;width:12px;height:12px;border-radius:50%;border:2px solid var(--field);background:#fff}
-.tl li.done::before{background:var(--st-ink);border-color:var(--st-ink)}
-.tl li.now{font-weight:700}
-.tl li.now::before{border-color:var(--st-ink);box-shadow:0 0 0 3px var(--gold-l)}
-.bar2{height:8px;border-radius:4px;background:#fff;margin:4px 0 8px;overflow:hidden}
-.bar2 i{display:block;height:100%;background:var(--dr-ink)}
-.empty{color:var(--ink2);text-align:center;padding:24px 8px}
-.news{border-bottom:1px solid var(--line);padding:10px 0}
-.news time{font-size:.88rem;color:var(--ink2)}
-.news h3{margin:2px 0 4px;font-size:1rem}
-.news p{margin:0 0 4px;font-size:.94rem}
-.news .src{margin:0}
-.legal{font-size:.94rem}
-.legal h2{font-size:1rem}
-.legal p{margin:0 0 8px}
-.stamp{font-size:.86rem;color:var(--ink2);margin:0 0 12px}
-.tester{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:4px 4px 4px 12px;margin:0 0 8px}
-.tester>span{flex:1}
-.tester small{display:block;color:var(--ink2);font-size:.86rem}
-.tester .btn{width:auto;min-height:44px;padding:6px 14px}
-.foot{max-width:480px;margin:0 auto;background:var(--red);color:#fff;padding:6px}
-.foot-in{border:2px solid var(--gold);padding:14px 14px 12px}
-.foot-top{display:flex;gap:10px;align-items:center;margin-bottom:10px}
-.foot-top b{display:block;font-size:19px}
-.foot-top small{display:block;font-size:15px;color:var(--gold-l)}
-.foot nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px;margin:0 0 10px}
-.foot nav button{background:none;border:0;color:#fff;font:inherit;font-size:17px;text-align:left;padding:0;min-height:40px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.foot p{margin:0;font-size:15px;line-height:1.5;color:#fde9ea;border-top:1px solid rgba(212,175,55,.55);padding-top:8px}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--bar);color:#fff;padding:10px 16px;border-radius:12px;font-size:.94rem;z-index:20;max-width:90vw;display:none}
-.toast.on{display:block}
-@media (prefers-reduced-motion:reduce){.acc>button svg{transition:none}}
-@media (max-width:480px){.svc div,.pay div{grid-template-columns:1fr;gap:0;padding:8px 0}.svc dt,.pay dt{font-size:.88rem}}
-html.lg1 .tiles,html.lg2 .tiles{grid-template-columns:1fr}
-html.lg1 .tile,html.lg2 .tile{flex-direction:row;justify-content:flex-start;gap:12px;min-height:64px;padding:10px 14px;text-align:left}
-html.lg1 .tile>span:not(.badge),html.lg2 .tile>span:not(.badge){white-space:nowrap}
-html.lg1 .tile small,html.lg2 .tile small{margin-left:auto;text-align:right}
-@media (max-width:480px){.brand span{display:none}.brand{flex:0 0 auto;margin-right:auto}}
-.rv>div{flex:1}.rv>.link{flex:none}
-html,body{overflow-x:hidden}
-@media (max-width:400px){.brand span{display:none}}
-@media (max-width:400px){.brand small{display:none}.head-in{gap:6px}.foot nav{grid-template-columns:1fr}.tile{font-size:.9rem}}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.bar{background:#3a3f45;color:#fff;text-align:center;font-size:15px;font-weight:600;line-height:26px}
+header.top{background:var(--red);padding:6px}
+.top-in{border:2px solid var(--gold);padding:12px 16px;display:flex;align-items:center;gap:14px;max-width:1100px;margin:0 auto;color:#fff}
+.top-in svg{flex:none}
+.top-in b{display:block;font-size:1.3rem;line-height:1.1}
+.top-in small{display:block;color:var(--gold-l);font-size:.9rem}
+.top-in a{color:#fff}
+.top-in .app{margin-left:auto;border:2px solid var(--gold);border-radius:10px;padding:6px 14px;text-decoration:none;font-weight:700;white-space:nowrap}
+.top-in .app:hover{background:var(--gold);color:var(--red-d)}
+nav.docs{background:#fff;border-bottom:1px solid var(--line)}
+.nav-in{max-width:1100px;margin:0 auto;padding:8px 16px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;font-size:.95rem}
+.nav-in span{color:var(--ink2);font-weight:700;margin-right:4px}
+.nav-in a{text-decoration:none;padding:4px 2px;border-bottom:2px solid transparent}
+.nav-in a:hover,.nav-in a[aria-current="page"]{border-bottom-color:var(--red)}
+.nav-in .sep{flex-basis:100%;height:0}
+main{max-width:860px;margin:24px auto 40px;background:#fff;border:1px solid var(--line);border-top:5px solid var(--red);border-radius:6px;padding:28px clamp(16px,4vw,44px)}
+h1{font-size:2rem;line-height:1.15;margin:0 0 14px;text-wrap:balance}
+h2{font-size:1.4rem;margin:30px 0 8px;padding-bottom:4px;border-bottom:2px solid var(--gold)}
+h3{font-size:1.12rem;margin:20px 0 6px}
+p,li{max-width:70ch}
+blockquote{margin:18px 0;padding:10px 16px;background:var(--tint);border-left:5px solid var(--gold);border-radius:0 8px 8px 0}
+blockquote p{margin:0}
+.scroll{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--tint)}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.82em;background:#f1f3f5;padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{background:#1f2328;color:#f1f3f5;padding:14px 16px;border-radius:8px;overflow-x:auto;font-size:.85rem;line-height:1.45}
+pre code{background:none;padding:0;color:inherit}
+img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
+td img{max-width:200px}
+hr{border:0;border-top:1px solid var(--line);margin:30px 0}
+footer{max-width:860px;margin:0 auto 40px;padding:0 16px;color:var(--ink2);font-size:.9rem}
+@media(max-width:600px){html{font-size:18px}h1{font-size:1.6rem}.top-in .app{padding:4px 10px}table{font-size:.88rem}}
+@media print{.bar,nav.docs,.top-in .app{display:none}main{border:0;margin:0}}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
-<linearGradient id="lgGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6E39A"/><stop offset=".5" stop-color="#D4AF37"/><stop offset="1" stop-color="#A98420"/></linearGradient>
-<linearGradient id="lgRed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D81A22"/><stop offset="1" stop-color="#8F0206"/></linearGradient>
-<symbol id="logo" viewBox="0 0 48 54">
-<path d="M4 3.5h40V26c0 13.2-8.8 21.6-20 25.5C12.8 47.6 4 39.2 4 26z" fill="url(#lgGold)"/>
-<path d="M7.5 7h33v19c0 10.8-7 17.9-16.5 21.6C14.5 43.9 7.5 36.8 7.5 26z" fill="url(#lgRed)"/>
-<g fill="url(#lgGold)">
-<circle cx="24" cy="13.2" r="2.1"/>
-<rect x="23" y="14.5" width="2" height="21" rx="1"/>
-<rect x="11.5" y="17" width="25" height="2.2" rx="1.1"/>
-<path d="M17.5 39.5h13l-2.2-3.6h-8.6z"/>
-<path d="M8.6 28.2h9.2a4.6 3.6 0 0 1-9.2 0z"/>
-<path d="M30.2 28.2h9.2a4.6 3.6 0 0 1-9.2 0z"/>
-</g>
-<path d="M13.2 19.2L9.6 28.2M13.2 19.2l3.6 9M34.8 19.2l-3.6 9M34.8 19.2l3.6 9" stroke="#D4AF37" stroke-width="1.1" stroke-linecap="round" fill="none"/>
-</symbol>
-<symbol id="ico-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-</defs></svg>
-<div class="bar" data-t="proto">Prototip · nije zvanični servis</div>
-<header class="head">
- <div class="head-in">
-  <button type="button" class="brand" data-brand aria-label="Početna">
-    <svg class="logo" width="38" height="43" aria-hidden="true"><use href="#logo"/></svg>
-    <span><b>Law app</b><small data-t="tag">Stručni ispiti iz oblasti pravosuđa</small></span>
-  </button>
-  <div class="seg" role="group" aria-label="Jezik" data-notr><button type="button" id="mneBtn" data-mne aria-haspopup="true" aria-expanded="false" aria-controls="scriptMenu" lang="cnr">MNE <span aria-hidden="true" class="caret">▾</span></button><button type="button" data-lang="en" aria-pressed="false" lang="en">ENG</button></div>
-  <div class="szg" role="group" id="szGrp"><button type="button" id="szDown">A−</button><button type="button" id="szBtn">A+</button></div>
-  <button type="button" class="hb" id="srBtn" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>
- </div>
- <div class="smenu" id="scriptMenu" role="menu" hidden data-notr>
-  <p class="smenu-h" id="smH">Pismo</p>
-  <button type="button" role="menuitemradio" data-script="lat" aria-checked="true" lang="cnr"><span class="tick" aria-hidden="true">✓</span>Latinica</button>
-  <button type="button" role="menuitemradio" data-script="cy" aria-checked="false" lang="cnr-Cyrl"><span class="tick" aria-hidden="true">✓</span>Ћирилица</button>
- </div>
-</header>
-
-<main class="app">
-
-<section class="screen active" id="download">
-  <div class="dl-hero">
-    <svg class="logo" width="96" height="108" aria-hidden="true"><use href="#logo"/></svg>
-    <h1 tabindex="-1">Law app</h1>
-    <p class="dl-sub" data-t="dlSub"></p>
-    <p class="dl-meta" data-t="dlMeta"></p>
-  </div>
-  <div class="dl-btns">
-    <button type="button" class="dl-store" data-dl="ios"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg><span><small data-t="dlFor"></small>iPhone</span></button>
-    <button type="button" class="dl-store" data-dl="android"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6M10 17h4"/></svg><span><small data-t="dlFor"></small>Android</span></button>
-  </div>
-  <button type="button" class="btn secondary dl-web" id="dlWeb"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span data-t="dlWeb"></span></button>
-  <div class="dl-prog" id="dlProg" hidden><div class="bar2"><i id="dlBar"></i></div><p id="dlTxt" role="status" aria-live="polite"></p></div>
-  <button type="button" class="btn" id="dlOpen" hidden data-t="dlOpen"></button>
-  <h2 data-t="dlWhat"></h2>
-  <ul class="dl-feat">
-    <li><b data-t="f1"></b><span data-t="f1s"></span></li>
-    <li><b data-t="f2"></b><span data-t="f2s"></span></li>
-    <li><b data-t="f3"></b><span data-t="f3s"></span></li>
-    <li><b data-t="f4"></b><span data-t="f4s"></span></li>
-  </ul>
-</section>
-
-<section class="screen" id="tester">
-  <div class="auth-top"><svg class="logo" width="64" height="72" aria-hidden="true"><use href="#logo"/></svg></div>
-  <h1 tabindex="-1" id="authH"></h1>
-  <p id="authP"></p>
-  <div class="tabs2" role="tablist">
-    <button type="button" role="tab" id="tabIn" data-auth="in" aria-controls="fIn" data-t="aIn"></button>
-    <button type="button" role="tab" id="tabUp" data-auth="up" aria-controls="fUp" data-t="aUp"></button>
-  </div>
-  <form id="fIn" novalidate>
-    <div class="field"><label class="lbl" for="inMail" data-t="email"></label><input type="email" id="inMail" inputmode="email" autocomplete="username"><p class="err" id="inMailErr"></p></div>
-    <div class="field"><label class="lbl" for="inPw" data-t="aPw"></label><div class="pw"><input type="password" id="inPw" autocomplete="current-password"><button type="button" class="eye" data-eye="inPw"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div><p class="err" data-t="aPwReq"></p></div>
-    <button type="submit" class="btn" data-t="aInGo"></button>
-    <p style="text-align:center;margin:8px 0 0"><button type="button" class="link" data-forgot data-t="aForgot"></button></p>
-  </form>
-  <form id="fUp" novalidate hidden>
-    <div class="field"><label class="lbl" for="upName" data-t="fname"></label><input type="text" id="upName" autocomplete="name"><p class="err" data-t="aNameErr"></p><p class="hint"><span data-t="ex"></span> Tara Marković</p></div>
-    <div class="field"><label class="lbl" for="upMail" data-t="email"></label><input type="email" id="upMail" inputmode="email" autocomplete="email"><p class="err" id="upMailErr"></p></div>
-    <div class="field"><label class="lbl" for="upPw" data-t="aPw"></label><div class="pw"><input type="password" id="upPw" autocomplete="new-password" aria-describedby="upPwHint"><button type="button" class="eye" data-eye="upPw"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div><p class="err" data-t="aPwLen"></p><p class="hint" id="upPwHint" data-t="aPwHint"></p></div>
-    <button type="submit" class="btn" data-t="aUpGo"></button>
-  </form>
-  <p class="note" data-t="aNote"></p>
-</section>
-
-<section class="screen" id="home">
-  <h1 tabindex="-1" id="homeH"></h1>
-  <div class="who"><span><span data-t="testingAs"></span> <b id="whoName"></b></span><button type="button" class="link" data-logout data-t="switchT"></button></div>
-  <p data-t="homeP"></p>
-  <button type="button" class="big" data-go="exams">
-    <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#8f0206"/><path d="M14 13h16v20H14z" fill="#fff"/><path d="M18 19h8M18 23h8M18 27h5" stroke="#8f0206" stroke-width="2" stroke-linecap="round"/></svg>
-    <span><span data-t="applyH"></span><small data-t="typeS"></small></span>
-  </button>
-  <div id="homeAlert"></div>
-  <h2 class="home-h2" data-t="myApps"></h2>
-  <div class="tiles">
-    <button type="button" class="tile draft" data-go="progress"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><span data-t="inprog"></span><small data-t="inprogS"></small><span class="badge" id="bProg"></span></button>
-    <button type="button" class="tile" data-go="pending"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-t="pending"></span><small data-t="pendingS"></small><span class="badge" id="bPend"></span></button>
-    <button type="button" class="tile" data-go="news"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h10M7 17h6"/></svg><span data-t="news"></span><small data-t="newsS"></small><span class="badge" id="bNews"></span></button>
-  </div>
-  <div class="warn" role="note"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#b3261e" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b data-t="toH"></b><span data-t="toP"></span></div></div>
-  <p class="note" data-t="srNote"></p>
-</section>
-
-<section class="screen has-back" id="exams">
-  <button type="button" class="back" data-back><svg width="24" height="24" aria-hidden="true"><use href="#ico-back"/></svg></button>
-  <h1 tabindex="-1" data-t="typeH"></h1>
-  <p data-t="pickExam"></p>
-  <div id="examList"></div>
-</section>
-
-<section class="screen has-back" id="exam">
-  <button type="button" class="back" data-back><svg width="24" height="24" aria-hidden="true"><use href="#ico-back"/></svg></button>
-  <h1 tabindex="-1" id="examTitle"></h1>
-  <section class="svc" aria-labelledby="svcH"><h2 id="svcH"><span data-t="svcH"></span><span class="chip" style="margin:0"><i aria-hidden="true"></i><span data-t="eSvc"></span></span></h2><dl id="svcBody"></dl></section>
-  <div class="box">
-    <p class="lbl" data-t="forAll"></p>
-    <div class="acc">
-      <button type="button" aria-expanded="false" aria-controls="a-dead" id="accBtn"><span><span data-t="dead"></span><small data-t="regs"></small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-      <div class="in" id="a-dead" hidden></div>
-    </div>
-    <div class="trio">
-      <button type="button" aria-expanded="false" aria-controls="tabPanel" data-tab="lit" data-t="lit"></button>
-      <button type="button" aria-expanded="false" aria-controls="tabPanel" data-tab="con" data-t="con"></button>
-      <button type="button" aria-expanded="false" aria-controls="tabPanel" data-tab="faq" data-t="faq"></button>
-    </div>
-    <div class="panel" id="tabPanel" hidden></div>
-  </div>
-  <div class="actions">
-    <p class="ask" data-t="wantApply"></p>
-    <div class="row2">
-      <button type="button" class="btn secondary" data-home data-t="no"></button>
-      <button type="button" class="btn" id="yesApply" data-t="yes"></button>
-    </div>
-  </div>
-</section>
-
-<section class="screen has-back" id="ident">
-  <button type="button" class="back" data-back><svg width="24" height="24" aria-hidden="true"><use href="#ico-back"/></svg></button>
-  <h1 tabindex="-1" data-t="idH"></h1>
-  <p data-t="idP"></p>
-  <button type="button" class="idopt" data-idgo><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="8" width="34" height="24" rx="4" fill="#fbe9ea" stroke="#8f0206" stroke-width="2"/><circle cx="13" cy="19" r="4" fill="#8f0206"/><path d="M7 28c1-4 11-4 12 0M23 16h9M23 21h9M23 26h6" stroke="#8f0206" stroke-width="2" stroke-linecap="round" fill="none"/></svg><span><span data-t="idEid"></span><small data-t="idEidS"></small></span><svg class="go" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
-  <button type="button" class="idopt" data-idgo><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 6h18l6 6v22H8z" fill="#fbf3dc" stroke="#5e4500" stroke-width="2" stroke-linejoin="round"/><circle cx="20" cy="22" r="5" fill="none" stroke="#5e4500" stroke-width="2"/><path d="M17 26l-2 7 5-2 5 2-2-7" fill="none" stroke="#5e4500" stroke-width="2" stroke-linejoin="round"/></svg><span><span data-t="idCert"></span><small data-t="idCertS"></small></span><svg class="go" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
-  <p class="concept" data-t="idConcept"></p>
-</section>
-
-<section class="screen has-back" id="fetch">
-  <button type="button" class="back" data-back><svg width="24" height="24" aria-hidden="true"><use href="#ico-back"/></svg></button>
-  <h1 tabindex="-1" data-t="fH"></h1>
-  <p data-t="fP"></p>
-  <div id="regCards"></div>
-  <p class="src" data-t="fLaw"></p>
-  <div class="actions"><button type="button" class="btn" id="fGo" data-t="fGo"></button><button type="button" class="link" data-wrong data-t="fWrong"></button></div>
-</section>
-
-<section class="screen has-back" id="s1">
-  <button type="button" class="back" data-back><svg width="24" height="24" aria-hidden="true"><use href="#ico-back"/></svg></button>
-  <div class="stepper"></div>
-  <h1 tabindex="-1" data-t="appForm"></h1>
-  <p class="examName"></p>
-  <div id="s1Reg"></div>
-  <form id="f1" novalidate style="display:flex;flex-direction:column;flex:1">
-    <div class="field"><label class="lbl" for="fname" data-t="fname"></label><input type="text" id="fname" autocomplete="name"><p class="err" data-t="eReq"></p><p class="hint"><span data-t="ex"></span> Ana Marković</p></div>
-    <div class="field"><label class="lbl" for="dob" data-t="dob"></label><input type="date" id="dob"><p class="err" data-t="eReq"></p></div>
-    <div class="field"><label class="lbl" for="pob" data-t="pob"></label><input type="text" id="pob"><p class="err" data-t="eReq"></p><p class="hint"><span data-t="ex"></span> Nikšić</p></div>
-    <div class="field"><label class="lbl" for="addr" data-t="addr"></label><input type="text" id="addr" autocomplete="street-address"><p class="err" data-t="eReq"></p><p class="hint"><span data-t="ex"></span> Moskovska 72, Podgorica</p></div>
-    <div class="actions"><button type="submit" class="btn" data-t="cont"></button><button type="button" class="link" data-save data-t="saveExit"></button></div>
-  </form>
-</section>
-
-<section class="screen has-back" id="s2">
-  <button type="button" class="back" data-back><svg width="24" height="24" aria-hidden="true"><use href="#ico-back"/></svg></button>
-  <div class="stepper"></div>
-  <h1 tabindex="-1" data-t="diploma"></h1>
-  <p data-t="diplomaP"></p>
-  <div id="upDiploma"></div>
-  <p class="hint" data-t="fileHint"></p>
-  <div class="actions"><button type="button" class="btn" id="go3" data-t="cont"></button><button type="button" class="link" data-save data-t="saveExit"></button></div>
-</section>
-
-<section class="screen has-back" id="s3">
-  <button type="button" class="back" data-back><svg width="24" height="24" aria-hidden="true"><use href="#ico-back"/></svg></button>
-  <div class="stepper"></div>
-  <h1 tabindex="-1" data-t="other"></h1>
-  <p data-t="otherP"></p>
-  <div id="upOther"></div>
-  <div class="actions"><button type="button" class="btn" id="go4" data-t="cont"></button><button type="button" class="link" data-save data-t="saveExit"></button></div>
-</section>
-
-<section class="screen has-back" id="pay">
-  <button type="button" class="back" data-back><svg width="24" height="24" aria-hidden="true"><use href="#ico-back"/></svg></button>
-  <div class="stepper"></div>
-  <h1 tabindex="-1" data-t="payH"></h1>
-  <p data-t="payP"></p>
-  <dl class="pay" id="payBox"></dl>
-  <fieldset class="opts">
-    <legend data-t="payWhen"></legend>
-    <label class="check"><input type="radio" name="paywhen" value="card" id="pwCard"><span><b data-t="payCardOpt"></b><br><small class="hint" data-t="payCardOptS"></small></span></label>
-    <label class="check"><input type="radio" name="paywhen" value="now" id="pwNow"><span data-t="payNow"></span></label>
-    <label class="check"><input type="radio" name="paywhen" value="later" id="pwLater"><span data-t="payLater"></span></label>
-  </fieldset>
-  <div id="payCardBox"></div>
-  <div id="upPay"></div>
-  <p class="hint" id="payHintP" data-t="payHint"></p>
-  <div id="payLaw"></div>
-  <div class="actions"><button type="button" class="btn" id="goPay" data-t="cont"></button><button type="button" class="link" data-save data-t="saveExit"></button></div>
-</section>
-
-<section class="screen has-back" id="s4">
-  <button type="button" class="back" data-back><svg width="24" height="24" aria-hidden="true"><use href="#ico-back"/></svg></button>
-  <div class="stepper"></div>
-  <h1 tabindex="-1" data-t="emailPhone"></h1>
-  <div class="callout"><b data-t="leave"></b><span data-t="leaveS"></span></div>
-  <form id="f4" novalidate style="display:flex;flex-direction:column;flex:1">
-    <div class="field"><label class="lbl" for="mail" data-t="email"></label><input type="email" id="mail" inputmode="email" autocomplete="email"><p class="err" data-t="eMail"></p><p class="hint"><span data-t="ex"></span> ana@gmail.com</p></div>
-    <div class="field"><label class="lbl" for="tel" data-t="phone"></label><input type="tel" id="tel" inputmode="tel" autocomplete="tel"><p class="err" data-t="ePhone"></p><p class="hint"><span data-t="ex"></span> +382 68 308 208</p></div>
-    <label class="check" id="ckPrivL"><input type="checkbox" id="ckPriv"><span><span data-t="ckPriv"></span> <button type="button" class="link" style="min-height:0;padding:0" data-go="privacy" data-t="privLink"></button></span></label>
-    <label class="check" id="ckTrueL"><input type="checkbox" id="ckTrue"><span data-t="ckTrue"></span></label>
-    <div class="actions"><button type="submit" class="btn" data-t="cont"></button><button type="button" class="link" data-save data-t="saveExit"></button></div>
-  </form>
-</section>
-
-<section class="screen has-back" id="review">
-  <button type="button" class="back" data-back><svg width="24" height="24" aria-hidden="true"><use href="#ico-back"/></svg></button>
-  <h1 tabindex="-1" id="rvH"></h1>
-  <div class="callout draft" id="rvDraft"><b data-t="rvDraftH"></b><span data-t="rvDraftP"></span></div>
-  <div id="rvBody"></div>
-  <div class="actions"><button type="button" class="btn" id="submit" data-t="submit"></button></div>
-</section>
-
-<section class="screen" id="done">
-  <h1 tabindex="-1" data-t="sent"></h1>
-  <div class="okmark" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
-  <p style="margin:0 0 4px;color:var(--ink2)" data-t="refL"></p><span class="refno" id="doneRef"></span>
-  <p id="doneP"></p>
-  <div class="callout sent" id="donePay" hidden><b data-t="payRemH"></b><span id="donePayP"></span></div>
-  <div class="actions"><button type="button" class="btn" data-go="pending" data-t="seePend"></button><button type="button" class="link" data-home data-t="backMenu"></button></div>
-</section>
-
-<section class="screen has-back" id="news">
-  <button type="button" class="back" data-back><svg width="24" height="24" aria-hidden="true"><use href="#ico-back"/></svg></button>
-  <h1 tabindex="-1" data-t="news"></h1>
-  <p class="stamp" data-t="newsSrc"></p>
-  <div id="newsList"></div>
-</section>
-
-<section class="screen has-back" id="progress">
-  <button type="button" class="back" data-back><svg width="24" height="24" aria-hidden="true"><use href="#ico-back"/></svg></button>
-  <h1 tabindex="-1" data-t="progH"></h1>
-  <div class="callout draft"><b data-t="progWhat"></b><span data-t="progP"></span></div>
-  <div id="progList"></div>
-</section>
-
-<section class="screen has-back" id="pending">
-  <button type="button" class="back" data-back><svg width="24" height="24" aria-hidden="true"><use href="#ico-back"/></svg></button>
-  <h1 tabindex="-1" data-t="pendH"></h1>
-  <div class="callout sent"><b data-t="pendWhat"></b><span data-t="pendP"></span></div>
-  <div id="pendList"></div>
-</section>
-
-<section class="screen has-back" id="paycard">
-  <button type="button" class="back" data-back><svg width="24" height="24" aria-hidden="true"><use href="#ico-back"/></svg></button>
-  <h1 tabindex="-1" id="pcH"></h1>
-  <div id="pcBody"></div>
-</section>
-<section class="screen has-back" id="appd">
-  <button type="button" class="back" data-back><svg width="24" height="24" aria-hidden="true"><use href="#ico-back"/></svg></button>
-  <h1 tabindex="-1" id="adH"></h1>
-  <p class="meta-line" id="adMeta"></p>
-  <div id="adBody"></div>
-</section>
-<section class="screen has-back" id="terms"><button type="button" class="back" data-back><svg width="24" height="24" aria-hidden="true"><use href="#ico-back"/></svg></button><h1 tabindex="-1" data-t="fTerms"></h1><div class="legal" data-h="termsTxt"></div></section>
-<section class="screen has-back" id="privacy"><button type="button" class="back" data-back><svg width="24" height="24" aria-hidden="true"><use href="#ico-back"/></svg></button><h1 tabindex="-1" data-t="fPriv"></h1><div class="legal" data-h="privTxt"></div></section>
-<section class="screen has-back" id="cookies"><button type="button" class="back" data-back><svg width="24" height="24" aria-hidden="true"><use href="#ico-back"/></svg></button><h1 tabindex="-1" data-t="fCook"></h1><div class="legal" data-h="cookTxt"></div><div class="actions"><button type="button" class="btn secondary" id="wipe" data-t="wipe"></button></div></section>
-<section class="screen has-back" id="access"><button type="button" class="back" data-back><svg width="24" height="24" aria-hidden="true"><use href="#ico-back"/></svg></button><h1 tabindex="-1" data-t="fAcc"></h1><div class="legal" data-h="accTxt"></div></section>
-<section class="screen has-back" id="sources"><button type="button" class="back" data-back><svg width="24" height="24" aria-hidden="true"><use href="#ico-back"/></svg></button><h1 tabindex="-1" data-t="fSrc"></h1><div class="legal" id="srcList"></div></section>
-<section class="screen has-back" id="contact"><button type="button" class="back" data-back><svg width="24" height="24" aria-hidden="true"><use href="#ico-back"/></svg></button><h1 tabindex="-1" data-t="fCon"></h1><div class="legal" data-h="conTxt"></div></section>
-
+<div class="bar">Prototype · not an official service</div>
+<header class="top"><div class="top-in">
+<svg width="40" height="45" viewBox="0 0 48 54" aria-hidden="true"><path d="M4 3.5h40V26c0 13.2-8.8 21.6-20 25.5C12.8 47.6 4 39.2 4 26z" fill="#D4AF37"/><path d="M7.5 7h33v19c0 10.8-7 17.9-16.5 21.6C14.5 43.9 7.5 36.8 7.5 26z" fill="#a3060b"/><g fill="#D4AF37"><circle cx="24" cy="13.2" r="2.1"/><rect x="23" y="14.5" width="2" height="21" rx="1"/><rect x="11.5" y="17" width="25" height="2.2" rx="1.1"/><path d="M17.5 39.5h13l-2.2-3.6h-8.6z"/><path d="M8.6 28.2h9.2a4.6 3.6 0 0 1-9.2 0z"/><path d="M30.2 28.2h9.2a4.6 3.6 0 0 1-9.2 0z"/></g><path d="M13.2 19.2L9.6 28.2M13.2 19.2l3.6 9M34.8 19.2l-3.6 9M34.8 19.2l3.6 9" stroke="#D4AF37" stroke-width="1.1" fill="none"/></svg>
+<span><b>Law app</b><small>Professional exams in the judiciary · documentation</small></span>
+<a class="app" href="app.html">Open the app</a>
+</div></header>
+<nav class="docs" aria-label="Documents"><div class="nav-in">
+<span>Project</span><a href="index.html">README</a><a href="service-brief.html">Service brief</a><a href="handoff.html">Handoff</a><a href="user-flow.html">User flow</a><a href="data-and-registers.html">Data and registers</a><a href="sources.html">Sources</a>
+<i class="sep"></i>
+<span>Exams</span><a href="exams/bar/index.html">Bar</a><a href="exams/notary/index.html">Notary</a><a href="exams/trainee/index.html">Trainees</a><a href="exams/trustee/index.html">Bankruptcy trustees</a><a href="exams/bailiff/index.html">Public bailiffs</a><a href="exams/interpreter/index.html">Court interpreters</a>
+</div></nav>
+<main id="main">
+<h1 id="law-app--professional-exams-in-the-judiciary-mne-2026">Law app –
+Professional exams in the judiciary (MNE 2026)</h1>
+<p>Clickable prototype of an e-service for applying for the professional
+exams run by the <strong>Ministry of Justice of Montenegro</strong>.
+Made in the UX Design Bootcamp, service design track (MNE 2026).</p>
+<p><strong>Version:</strong> v10 · 4 December 2026</p>
+<p><img src="img/03-home.png" alt="Home" /></p>
+<h2 id="documents">Documents</h2>
+<p>This documentation is also on GitHub as Markdown files
+(<code>README.md</code>, <code>SERVICE_BRIEF.md</code>,
+<code>HANDOFF.md</code>, <code>docs/</code>).</p>
+<table>
+<thead>
+<tr class="header">
+<th>File</th>
+<th>For whom</th>
+<th>What is in it</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="service-brief.html"><code>SERVICE_BRIEF.md</code></a></td>
+<td>Ministry, stakeholders, team</td>
+<td>Problem, users, goals, scope, journey, principles, legal basis</td>
+</tr>
+<tr class="even">
+<td><a href="handoff.html"><code>HANDOFF.md</code></a></td>
+<td>Designers and developers who continue the work</td>
+<td>How the prototype is built, data model, what is simulated, what must
+be connected, open questions</td>
+</tr>
+<tr class="odd">
+<td><a href="user-flow.html"><code>docs/user-flow.md</code></a></td>
+<td>Everyone</td>
+<td>Screens and statuses, step by step</td>
+</tr>
+<tr class="even">
+<td><a
+href="data-and-registers.html"><code>docs/data-and-registers.md</code></a></td>
+<td>Engineers</td>
+<td>Registers, data exchange, questions for engineers</td>
+</tr>
+<tr class="odd">
+<td><a href="sources.html"><code>docs/sources.md</code></a></td>
+<td>Everyone</td>
+<td>Laws, rulebooks and notices used</td>
+</tr>
+<tr class="even">
+<td><a href="index.html"><code>docs-html/</code></a></td>
+<td>Everyone</td>
+<td>The same documents as HTML pages with a menu – open in a browser or
+on GitHub Pages</td>
+</tr>
+</tbody>
+</table>
+<h2 id="try-it">Try it</h2>
+<ul>
+<li><strong>Online:</strong> <em>Settings → Pages → Deploy from a branch
+→ <code>main</code> / root</em>, then open
+<code>https://&lt;organisation&gt;.github.io/&lt;repository&gt;/</code>.</li>
+<li><strong>Locally:</strong> open <code>index.html</code> in a browser
+– no build step, no installation.</li>
+<li><strong>Documentation as web pages:</strong>
+<code>docs-html/index.html</code> (on GitHub Pages:
+<code>https://&lt;organisation&gt;.github.io/&lt;repository&gt;/docs-html/</code>).</li>
+<li><strong>Straight to one exam:</strong> add the exam to the address,
+e.g. <code>index.html#bar</code>. After sign-in the app opens that
+exam.</li>
+</ul>
+<h2 id="one-branch-per-exam">One branch per exam</h2>
+<p>Each branch has the same app and its own <code>README.md</code>,
+<code>HANDOFF.md</code> and <code>SERVICE_BRIEF.md</code> written only
+for that exam.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Exam</th>
+<th>Branch</th>
+<th>Direct link</th>
+<th>Documents</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Bar exam (Pravosudni ispit)</td>
+<td><code>exam/bar-exam</code></td>
+<td><a href="app.html#bar"><code>index.html#bar</code></a></td>
+<td><a href="exams/bar/index.html">Bar exam documents</a></td>
+</tr>
+<tr class="even">
+<td>Notary exam (Notarski ispit)</td>
+<td><code>exam/notary-exam</code></td>
+<td><a
+href="app.html#notary"><code>index.html#notary</code></a></td>
+<td><a href="exams/notary/index.html">Notary exam documents</a></td>
+</tr>
+<tr class="odd">
+<td>Exam for trainees (Ispit za pripravnike)</td>
+<td><code>exam/trainee-exam</code></td>
+<td><a
+href="app.html#trainee"><code>index.html#trainee</code></a></td>
+<td><a href="exams/trainee/index.html">Exam for trainees
+documents</a></td>
+</tr>
+<tr class="even">
+<td>Bankruptcy trustee exam (Ispit za stečajne upravnike)</td>
+<td><code>exam/bankruptcy-trustee-exam</code></td>
+<td><a
+href="app.html#trustee"><code>index.html#trustee</code></a></td>
+<td><a href="exams/trustee/index.html">Bankruptcy trustee exam
+documents</a></td>
+</tr>
+<tr class="odd">
+<td>Public bailiff exam (Ispit za javne izvršitelje)</td>
+<td><code>exam/public-bailiff-exam</code></td>
+<td><a
+href="app.html#bailiff"><code>index.html#bailiff</code></a></td>
+<td><a href="exams/bailiff/index.html">Public bailiff exam
+documents</a></td>
+</tr>
+<tr class="even">
+<td>Court interpreter exam (Ispit za sudske tumače)</td>
+<td><code>exam/court-interpreter-exam</code></td>
+<td><a
+href="app.html#interpreter"><code>index.html#interpreter</code></a></td>
+<td><a href="exams/interpreter/index.html">Court interpreter exam
+documents</a></td>
+</tr>
+</tbody>
+</table>
+<pre><code>git checkout exam/bar-exam      # switch to the bar exam branch</code></pre>
+<h2 id="what-the-prototype-does">What the prototype does</h2>
+<p>Download → sign in → home → type of exam → service card and
+information → electronic identification → <strong>data from
+registers</strong> (Central Population Register, register of issued
+diplomas) → form, diploma, other certificates → <strong>payment</strong>
+(card, payment slip or later) → e-mail and phone → review → submit →
+<strong>status tracking</strong> (documents needed, decision, exam date,
+messages from the Ministry).</p>
+<p>Montenegrin in Latin and Cyrillic script and English · text size A− /
+A+ · read-aloud · Home button on every screen.</p>
+<h2 id="repository-structure">Repository structure</h2>
+<pre><code>.
+├── index.html            # the whole prototype (HTML, CSS, JS)
+├── README.md
+├── HANDOFF.md
+├── SERVICE_BRIEF.md
+├── .nojekyll
+├── docs-html/           # the same documents as HTML (index.html, exams/…)
+└── docs/
+    ├── user-flow.png / user-flow.md
+    ├── data-and-registers.md
+    ├── sources.md
+    └── screenshots/</code></pre>
+<hr />
+<blockquote>
+<p><strong>Prototype – not an official service.</strong> Not a service
+of the Government of Montenegro or the Ministry of Justice. Nothing is
+sent to a server; sign-in, electronic identification, register look-ups,
+payments and the Ministry's responses are simulated, and all personal
+data in the examples is invented.</p>
+</blockquote>
 </main>
-
-<footer class="foot">
- <div class="foot-in">
-  <div class="foot-top">
-    <svg class="logo" width="40" height="45" aria-hidden="true"><use href="#logo"/></svg>
-    <span><b>Law app</b><small data-t="fSub"></small></span>
-  </div>
-  <nav aria-label="Pravne informacije" id="footNav">
-    <button type="button" data-go="terms" data-t="fTerms"></button>
-    <button type="button" data-go="privacy" data-t="fPriv"></button>
-    <button type="button" data-go="cookies" data-t="fCook"></button>
-    <button type="button" data-go="access" data-t="fAcc"></button>
-    <button type="button" data-go="contact" data-t="fCon"></button>
-    <button type="button" data-go="sources" data-t="fSrc"></button>
-  </nav>
-  <p data-t="fNote"></p>
- </div>
-</footer>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
+<footer>Law app prototype · UX Design Bootcamp, MNE 2026 · v10, 4 December 2026</footer>
 <script>
 {
-const GOV='https://www.gov.me/en/documents/';
-const SRC={
- barPr:GOV+'aeac05da-dfd9-4abb-b39c-20c51709d5e6',
- barPage:'https://www.gov.me/mpa/ispiti/pravosudni-ispit',
- barFee:'https://www.gov.me/clanak/obavjestenje-o-vremenu-i-mjestu-polaganja-pravosudnog-ispita-ispitni-rok-januar-februar-2026-godine',
- notPr:GOV+'fe7f2259-e3b8-4594-ab8b-bb4f61a004b4',
- notPage:'https://www.gov.me/mpa/notari',
- notRule:'https://www.sluzbenilist.me/propisi/395417',
- trainForm:GOV+'78341098-86e2-4180-9900-f874ad2368ad',
- trainPage:'https://www.gov.me/mpa/ispiti/ispit-za-pripravnike-u-sudovima-i-drzavnom-tuzilastvu',
- trainAd:'https://www.gov.me/clanak/javni-oglas-za-polaganje-ispita-za-pripravnike-10',
- trusPr:GOV+'c5176d42-d7f0-48e0-8455-8d2b46ca1445',
- trusNew:GOV+'d374bf27-6c7c-4bbb-83b9-5362216f7d60',
- trusFee:'https://www.gov.me/clanak/obavjestenje-o-vremenu-i-mjestu-odrzavanja-pisanog-dijela-strucnog-ispita-za-stecajnog-upravnika-2',
- bailPage:'https://www.gov.me/mpa/javni-izvrsitelji',
- interp:'https://www.gov.me/mpa/tumaci',
- interpForm:GOV+'2a93a8df-9ff6-479d-afbd-63b563f81788',
- interpFee:'https://www.gov.me/clanak/ispit-za-tumaca-za-rumunski-ukrajinski-i-danski-jezik',
- interpList:'https://data.gov.me/en/dataset/spisak-tumaca',
- epart:'https://euprava.gov.me/eparticipacija',
- zzpl:GOV+'e260f5f6-b6d3-4c50-9e87-54135a8ea986',
- zatPar:'https://www.paragraf.me/propisi-crnegore/zakon-o-administrativnim-taksama.html',
- zpPar:'https://www.paragraf.me/propisi-crnegore/zakon_o_pripravnicima_u_sudovima_i_drzavnom_tuzilastvu_i_pravosudnom_ispitu.html',
- zjiPdf:'https://www.ucg.ac.me/skladiste/blog_43466/objava_168506/fajlovi/Zakon%20o%20javnim%20izvrsiteljima.pdf',
- pscInterp:'https://psc.gov.me/media/zqpjknuv/tumači.docx',
- notLaw:'https://www.gov.me/en/documents/551644a9-d49a-4d5a-b885-5e5bed6ad113',
- undpEgov:'https://files.acquia.undp.org/public/migration/me/undp-mne-2022-Analiza-pravne-regulative-za-razvoj-i-upravljanje-e-uslugama.pdf',
- zupPar:'https://www.paragraf.me/propisi-crnegore/zakon_o_opstem_upravnom_postupku.html',
- crsLaw:'https://gov.me/en/documents/2f73d3b5-ff9e-4818-bf67-0c9550f8d7ae',
- mpni:'https://www.gov.me/en/mps',
- zat:'https://www.ucg.ac.me/skladiste/blog_623232/objava_193854/fajlovi/Zakon%20o%20administrativnim%20taksama.pdf',
- mpa:'https://www.gov.me/mpa'
-};
-const ACCT='832-1132-02';
-const T={
-me:{proto:'Prototip · nije zvanični servis',tag:'Stručni ispiti iz oblasti pravosuđa',chip:'e-usluga · Ministarstvo pravde',dlSub:'Stručni ispiti iz oblasti pravosuđa',dlMeta:'Koncept za Ministarstvo pravde · besplatno · latinica, ćirilica, English',dlFor:'Preuzmi za',dlOpen:'Otvori aplikaciju',dlWhat:'Šta možete u aplikaciji',f1:'Sve o ispitima na jednom mjestu',f1s:'Uslovi, rokovi, troškovi, literatura i kontakt za šest stručnih ispita.',f2:'Prijava bez odlaska u pisarnicu',f2s:'Popunite obrazac, otpremite dokumente i fotografiju uplatnice sa telefona.',f3:'Praćenje statusa',f3s:'Vidite dokle je stigla poslata prijava i kada je termin ispita.',f4:'Pristupačno svima',f4s:'Čitanje naglas, veličina slova (A− / A+), latinica, ćirilica i engleski.',dlWeb:'Nastavi u pregledaču',dlIng:'Preuzimanje… {p}%',dlDone:'Aplikacija je instalirana.',
-aInH:'Prijavite se',aUpH:'Napravite nalog',aInP:'Da biste se prijavili za ispit i pratili prijave.',aUpP:'Treba vam samo ime, e-pošta i lozinka.',aIn:'Prijava',aUp:'Registracija',aPw:'Lozinka',aPwReq:'Upišite lozinku.',aPwLen:'Lozinka mora imati najmanje 8 znakova.',aPwHint:'Najmanje 8 znakova.',aInGo:'Prijavi se',aUpGo:'Napravi nalog',aForgot:'Zaboravili ste lozinku?',aForgotT:'U pravoj aplikaciji dobili biste link za novu lozinku na e-poštu. U prototipu se lozinka ne provjerava.',aNameErr:'Upišite ime i prezime.',aMailBad:'Unesite ispravnu e-poštu, npr. ana@gmail.com.',aNoAcc:'Ne postoji nalog sa ovom e-poštom. Izaberite „Registracija“.',aExists:'Nalog sa ovom e-poštom već postoji. Izaberite „Prijava“.',aShow:'Prikaži lozinku',aHide:'Sakrij lozinku',aNote:'Prototip: lozinka se ne čuva i ne provjerava. Ime, e-pošta i prijave ostaju samo u ovom pregledaču.',aOut:'Odjavljeni ste.',aWelcome:'Nalog je napravljen.',tP:'Upišite svoje ime. Svaki test korisnik ima svoje prijave i podešavanja, odvojeno od ostalih.',tName:'Vaše ime i prezime',tErr:'Upišite ime (najmanje 2 slova).',tGo:'Započni test',tCont:'Nastavi',tListH:'Ili nastavite kao:',tApps:'prijava: {n}',tDel:'Obriši',tNote:'Podaci ostaju samo u ovom pregledaču. Na kraju testiranja možete ih obrisati na stranici „Kolačići i lokalna memorija“.',tDeleted:'Test korisnik je obrisan.',testingAs:'Prijavljeni ste kao',switchT:'Odjavi se',welcome:'Dobro došli, {name}!',
-toH:'Upozorenje o isteku sesije',toP:'Sesija ističe posle 30 minuta neaktivnosti. Ako pravite pauzu, pritisnite „Sačuvaj kao nacrt“ da ne izgubite podatke.',eSvc:'e-usluga',svcH:'Opis usluge',sOrg:'Nadležni organ',sWho:'Ko podnosi',sHow:'Način podnošenja',sHowV:'Elektronski, kroz ovu e-uslugu, ili lično u pisarnici',sId:'Identifikacija',sIdV:'Elektronska lična karta ili digitalni sertifikat',sDead:'Rok',sFee:'Troškovi',sNoFee:'Javni oglas ne navodi troškove',sRes:'Rezultat usluge',idH:'Elektronska identifikacija',idP:'Prvo potvrdite ko ste. Izaberite način:',idEid:'Elektronska lična karta',idEidS:'Čitač kartice ili mobilna aplikacija',idCert:'Digitalni sertifikat',idCertS:'Kvalifikovani elektronski sertifikat',idConcept:'Prototip: izaberite bilo koji način – identifikacija se samo simulira. Zatim se vaši podaci preuzimaju iz registara MUP-a i Ministarstva prosvjete, nauke i inovacija.',idGo:'Nastavi (prototip – bez identifikacije)',refL:'Broj zahtjeva',refShort:'Broj',view:'Pogledaj prijavu',yourApp:'Vaša poslata prijava',homeP:'Ovdje se prijavljujete za stručne ispite Ministarstva pravde i pratite svoje prijave.',applyH:'Prijavi se za ispit',myApps:'Moje prijave i novosti',menu:'Meni',news:'Novosti',newsS:'sa gov.me',inprog:'U toku',inprogS:'nacrti – nisu poslati',pending:'Na čekanju',pendingS:'poslate prijave',typeH:'Vrsta ispita',typeS:'Pravosudni, notarski, za pripravnike, stečajne upravnike, javne izvršitelje i tumače',srNote:'Na vrhu ekrana: „A+“ i „A−“ za veličinu slova, zvučnik za čitanje naglas, MNE / ENG za jezik – pod MNE birate latinicu ili ćirilicu.',pickExam:'Izaberite ispit koji želite da polažete.',forAll:'Za sve',dead:'Rokovi, troškovi, mjesto i način podnošenja',regs:'propisi',lit:'Literatura',con:'Kontakt',faq:'Pitanja',wantApply:'Želite li da se prijavite za ovaj ispit?',no:'Ne, nazad',yes:'Da, prijavi me',noHint:'„Ne“ vas vraća u meni: Novosti, U toku (nacrti), Na čekanju (poslate).',appForm:'Prijavni obrazac',fname:'Ime i prezime',dob:'Datum rođenja',pob:'Mjesto rođenja',addr:'Adresa',ex:'Primjer:',eReq:'Ovo polje je obavezno.',cont:'Nastavi',saveExit:'Sačuvaj kao nacrt',diploma:'Diploma',diplomaP:'Otpremite sken ili fotografiju diplome ili uvjerenja o završenim studijama (VII1 nivo). Ministarstvo traži original ili ovjerenu kopiju, koju pokazujete po pozivu.',diplomaDoc:'Diploma ili uvjerenje o završenim studijama (original ili ovjerena kopija)',optL:'(ako je primjenljivo)',fileHint:'PDF, JPG ili PNG. Originale ponesite na dan ispita.',other:'Ostala uvjerenja',otherP:'Za ovaj ispit potrebni su i sljedeći dokazi:',
-payH:'Uplatnica',payP:'Troškove polaganja ovog ispita snosi kandidat. Uplatite iznos i priložite fotografiju ili PDF uplatnice, odnosno potvrdu iz e-bankinga.',payAmt:'Iznos',payTo:'Primalac',payToV:'Ministarstvo pravde',payAcct:'Žiro račun',payFor:'Svrha uplate',payForV:'Troškovi polaganja – {exam}',payDue:'Dokaz predajete',payBasis:'Izvor',copy:'Kopiraj',copied:'Broj računa je kopiran.',payWhen:'Jeste li već platili?',payNow:'Da – priložiću uplatnicu sad',payLater:'Ne još – priložiću je kasnije, najkasnije do dana ispita',payDoc:'Fotografija ili PDF uplatnice',payHint:'Fotografišite uplatnicu tako da se vide iznos, račun primaoca, datum i pečat banke ili pošte.',payLaw:'Dokaz o uplati može biti i elektronski – po uzoru na čl. 11 Zakona o administrativnim taksama.',payPick:'Označite da li ste već platili.',payLaterShort:'Priložiće kasnije – do dana ispita',payNeed:'Uplatnica još nije priložena. Priložite je najkasnije do dana ispita.',payAdded:'Uplatnica je priložena.',payRemH:'Ne zaboravite uplatnicu',payRemP:'Uplatnicu za {exam} priložite u „Na čekanju“ najkasnije do dana ispita.',feeUnknown:'Iznos i način uplate navodi Ministarstvo u obavještenju o ispitu',
-emailPhone:'E-pošta i telefon',leave:'Ostavite e-poštu i telefon',leaveS:'radi potvrde dokumenata. Javićemo vam kad budu provjereni.',email:'E-pošta',phone:'Telefon',eMail:'E-pošta mora sadržati naziv, @ i domen.',ePhone:'Unesite broj telefona sa najmanje 8 cifara.',ckPriv:'Upoznat/a sam sa',privLink:'obavještenjem o obradi podataka o ličnosti.',ckTrue:'Potvrđujem da su podaci tačni i da su priloženi dokumenti vjerodostojni.',eCk:'Potrebno je potvrditi oba polja.',check:'Provjerite prijavu',rvDraftH:'Ovo je još nacrt',rvDraftP:'Ministarstvo ne vidi prijavu dok ne pritisnete „Pošalji prijavu“.',submit:'Pošalji prijavu',sent:'Prijava je poslata!',seePend:'Pogledaj u „Na čekanju“',backMenu:'Nazad na meni',
-progH:'U toku – nacrti prijava',progWhat:'Šta je nacrt?',progP:' Prijava koju ste počeli, ali je još niste poslali. Ministarstvo je ne vidi. Nastavite je kad budete spremni.',pendH:'Na čekanju – poslate prijave',pendWhat:'Šta znači „na čekanju“?',pendP:' Prijava je poslata Ministarstvu i čeka provjeru i odluku. Ispod vidite dokle je stigla svaka.',tagDraft:'Nacrt · nije poslato',tagSent:'Poslato · na čekanju',tagDone:'Poslato · termin određen',
-step:'Korak {n} od {m}',choose:'Izaberi fajl',useSample:'Koristi primjer fajla',noFile:'Fajl nije izabran',needFile:'Dodajte ovaj dokument.',change:'Promijeni',exam:'Ispit',contact:'Kontakt',personal:'Lični podaci',doneP:'Vaša prijava ({exam}) je poslata i sada je u „Na čekanju“. Kad Ministarstvo provjeri dokumente, dobićete obavještenje na {mail} i SMS-om.',continueApp:'Nastavi nacrt',del:'Obriši',savedAt:'Sačuvano',sentAt:'Poslato',noProg:'Nemate nacrte. Izaberite vrstu ispita da započnete prijavu.',noPend:'Još niste poslali nijednu prijavu.',st1:'Prijava primljena',st2:'Provjera dokumenata',st3:'Kandidat na listi za polaganje',st4:'Određen termin ispita',simulate:'Simuliraj sljedeći status',saved:'Sačuvano kao nacrt u „U toku“.',reading:'Čitam ekran naglas…',noSpeech:'Čitanje naglas nije dostupno u ovom pregledaču.',back:'Nazad',home:'Početna',sr:'Čitač ekrana: pročitaj ovaj ekran naglas',sz:'Povećaj slova',szDown:'Smanji slova',szGrp:'Veličina slova',szNow:'Veličina teksta: {n} px',
-who:'Ko može polagati',how:'Gdje, kako i do kada',costH:'Troškovi',docsH:'Dokumenti uz prijavu',regsH:'Propisi',open:'Otvori na gov.me',openSrc:'Otvori izvor',check2:'Rokove i iznose uvijek provjerite u aktuelnom obavještenju Ministarstva pravde.',
-litP:'Program ispita, pravni izvori i aktuelna obavještenja:',
-conH:'Ministarstvo pravde',conAddr:'Vuka Karadžića 3, 81000 Podgorica',conWeb:'Internet stranica',conMail:'E-pošta (kabinet)',
-faqTxt:'<h3>Koja je razlika između „U toku“ i „Na čekanju“?</h3><p>„U toku“ su nacrti – prijave koje niste poslali. „Na čekanju“ su poslate prijave koje čekaju provjeru Ministarstva.</p><h3>Kako mogu da platim?</h3><p>Online karticom u aplikaciji ili uplatnicom iz banke ili pošte (priložite fotografiju) – najkasnije do dana ispita. Kod pravosudnog ispita, ispita za stečajne upravnike i za tumače iznos je poznat unaprijed, pa možete platiti odmah uz prijavu. Kod notarskog ispita i ispita za javne izvršitelje iznos se utvrđuje u rješenju o odobrenju polaganja, pa plaćate posle odobrenja. Za ispit za pripravnike zakon ne propisuje troškove za kandidata.</p><h3>Mogu li poslati fotografiju uplatnice?</h3><p>Da. Fotografija ili PDF potvrde iz e-bankinga su dovoljni ako se jasno vide iznos, račun i datum uplate.</p><h3>Mogu li poslati skenove dokumenata?</h3><p>Da. Originale ili ovjerene kopije pokazujete po pozivu Ministarstva.</p><h3>Zašto tražite e-poštu i telefon?</h3><p>Javni pozivi traže da prijava sadrži adresu, e-mail i kontakt telefon, kako bi vas Ministarstvo obavijestilo o ispitu.</p>',
-newsSrc:'Obavještenja sa gov.me, euprava.gov.me i sluzbenilist.me · ažurirano 01.12.2026.',
-fSub:'Prototip e-usluge za prijavu stručnih ispita',fTerms:'Uslovi korišćenja',fPriv:'Zaštita podataka o ličnosti',fCook:'Kolačići i lokalna memorija',fAcc:'Izjava o pristupačnosti',fCon:'Kontakt',fSrc:'Izvori sadržaja',
-fNote:'Prototip izrađen u okviru UX Design Bootcamp-a. Nije zvanična usluga Vlade Crne Gore niti Ministarstva pravde. Sadržaj o ispitima sažet je iz javno dostupnih dokumenata na gov.me – provjerite aktuelne propise prije prijave. Podaci koje unesete ostaju samo u vašem pregledaču.',
-wipe:'Obriši sve naloge i podatke',wiped:'Svi podaci su obrisani.',
-termsTxt:'<p class="stamp">Verzija za prototip · 01.12.2026.</p><h2>1. Svrha</h2><p>Aplikacija omogućava elektronsku prijavu za stručne ispite iz nadležnosti Ministarstva pravde, prilaganje dokaza o uplati, praćenje statusa prijave i pristup informacijama o ispitima.</p><h2>2. Korisnik</h2><p>Aplikaciju može koristiti svako lice koje želi da se informiše ili prijavi za ispit. Za prijavu je potrebno da navedete tačne lične i kontakt podatke.</p><h2>3. Obaveze korisnika</h2><ul><li>Unosite samo tačne podatke i vjerodostojne dokumente i uplatnice.</li><li>Ne koristite tuđe podatke niti se predstavljate kao drugo lice.</li><li>Ne pokušavate da ometate rad aplikacije.</li></ul><h2>4. Odgovornost</h2><p>Informacije u aplikaciji su informativne prirode. Pravno obavezujući su propisi objavljeni u „Službenom listu Crne Gore“ i obavještenja i javni pozivi Ministarstva. Davanje netačnih podataka može dovesti do odbacivanja prijave.</p><h2>5. Dostupnost</h2><p>Nastojimo da aplikacija radi bez prekida, ali zbog održavanja može biti privremeno nedostupna.</p><h2>6. Izmjene uslova</h2><p>O izmjenama ovih uslova bićete obaviješteni u aplikaciji prije nego što stupe na snagu.</p><h2>7. Plaćanje</h2><p>Troškove ispita kandidat plaća online karticom ili uplatnicom, u iznosu i na osnovu propisa navedenih uz svaki ispit (dio „Pravni osnov plaćanja“). Elektronska potvrda o plaćanju važi kao dokaz o uplati, po uzoru na čl. 11 Zakona o administrativnim taksama. Podatke o kartici obrađuje banka, a ne Ministarstvo.</p><h2>8. Prototip</h2><p>Ova verzija je prototip za testiranje. Prijave i uplatnice se nikome ne šalju, a plaćanje se samo simulira.</p>',
-privTxt:'<p class="stamp">Obavještenje o obradi podataka o ličnosti · verzija za prototip · 01.12.2026.</p><p>Obradu vršimo u skladu sa Zakonom o zaštiti podataka o ličnosti („Sl. list CG“, br. 79/08, 70/09, 44/12, 22/17 i 77/24) i principima Opšte uredbe EU o zaštiti podataka (GDPR). Skupština Crne Gore usvojila je 4. septembra 2026. novi Zakon o zaštiti podataka o ličnosti, usklađen sa GDPR-om, koji se primjenjuje od 19. marta 2027. – ovo obavještenje biće usklađeno s njim.</p><h2>Rukovalac podacima</h2><p>U konačnoj verziji: Ministarstvo pravde, Vuka Karadžića 3, Podgorica. Kontakt službenika za zaštitu podataka biće naveden ovdje.</p><h2>Koje podatke obrađujemo</h2><ul><li>ime i prezime, datum i mjesto rođenja, adresu;</li><li>e-poštu i broj telefona;</li><li>diplomu i druge dokaze o ispunjavanju uslova za ispit;</li><li>fotografiju ili PDF uplatnice (iznos, račun, datum, ime uplatioca);</li><li>kod plaćanja karticom: iznos, datum i broj transakcije – podatke o kartici obrađuje banka, a Ministarstvo ih ne vidi.</li></ul><h2>Podaci iz službenih registara</h2><p>Uz vašu potvrdu, po službenoj dužnosti (čl. 13 Zakona o upravnom postupku) preuzimamo: iz Centralnog registra stanovništva koji vodi Ministarstvo unutrašnjih poslova – ime i prezime, JMB, datum i mjesto rođenja, prebivalište, broj i rok važenja lične karte i državljanstvo; iz registra stečenih diploma (Ministarstvo prosvjete, nauke i inovacija i ustanove visokog obrazovanja) – podatke o diplomi. Preuzimamo samo podatke potrebne za ispit.</p><h2>Svrha i pravni osnov</h2><p>Podatke obrađujemo isključivo radi sprovođenja postupka prijave i polaganja ispita, na osnovu zakona kojim je ispit uređen (izvršavanje zakonske obaveze i javnih ovlašćenja). E-poštu i telefon koristimo samo za obavještenja o vašoj prijavi.</p><h2>Ko ima pristup</h2><p>Ovlašćeni službenici Ministarstva i ispitna komisija. Podatke ne prodajemo i ne dijelimo sa trećim licima, osim kad to zahtijeva zakon. Ne vršimo automatizovano odlučivanje ni profilisanje.</p><h2>Koliko dugo čuvamo podatke</h2><p>Onoliko koliko propisi o arhivskoj građi i evidencijama o položenim ispitima zahtijevaju; nacrti (neposlate prijave) brišu se nakon isteka roka iz javnog poziva.</p><h2>Vaša prava</h2><ul><li>pravo na pristup i kopiju podataka;</li><li>pravo na ispravku netačnih podataka;</li><li>pravo na brisanje i ograničenje obrade, kad za to postoje uslovi;</li><li>pravo na prigovor;</li><li>pravo na prenosivost podataka, kad je primjenljivo.</li></ul><h2>Pritužba</h2><p>Ako smatrate da su vam prava povrijeđena, možete podnijeti zahtjev Agenciji za zaštitu ličnih podataka i slobodan pristup informacijama.</p><h2>Bezbjednost</h2><p>Podaci se prenose šifrovanom vezom i čuvaju uz tehničke i organizacione mjere zaštite.</p><h2>U ovom prototipu</h2><p>Ništa se ne šalje na server. Podaci i nazivi fajlova čuvaju se samo u memoriji vašeg pregledača, odvojeno za svaki nalog. Fotografije uplatnica prikazuju se samo dok je stranica otvorena i ne čuvaju se.</p>',
-cookTxt:'<p>Aplikacija ne koristi kolačiće za praćenje, oglašavanje ni analitiku.</p><h2>Šta čuvamo u pregledaču</h2><ul><li><b>Jezik i veličina slova</b> – da ih ne birate svaki put.</li><li><b>Nalozi</b> – ime i e-pošta svakog naloga i njegovi nacrti i poslate prijave, odvojeno. Lozinka se ne čuva.</li></ul><p>Ovo je neophodno za rad prototipa, pa se ne traži posebna saglasnost. Sve možete obrisati dugmetom ispod.</p>',
-accTxt:'<p>Cilj je da aplikacija bude upotrebljiva svima, u skladu sa smjernicama WCAG 2.1, nivo AA.</p><h2>Šta je urađeno</h2><ul><li>font EB Garamond u većoj veličini: osnovni tekst 20 px, dugmad „A+“ i „A−“ mijenjaju ga u koracima 20 – 23 – 26 px;</li><li>brojevi u istoj visini kao velika slova, da se datumi i iznosi lako čitaju;</li><li>tamno sivi tekst na bijeloj podlozi, kontrast veći od 7:1;</li><li>dugme za čitanje ekrana naglas i podrška za čitače ekrana;</li><li>crnogorski jezik na latinici i ćirilici, i engleski;</li><li>velika polja za dodir (najmanje 44 px) i vidljiv fokus;</li><li>jasne poruke o greškama uz svako polje.</li></ul><h2>Prijavite problem</h2><p>Ako nešto ne možete da koristite, javite nam putem stranice Kontakt.</p>',
-conTxt:'<h2>Ministarstvo pravde</h2><p>Vuka Karadžića 3, 81000 Podgorica</p><p>E-pošta: kabinet@mpa.gov.me</p><p>Internet: <a href="https://www.gov.me/mpa">gov.me/mpa</a></p><p class="stamp">Adresa i e-pošta preuzete iz javnih objava Ministarstva. Kontakt za pitanja o aplikaciji biće dodat u konačnoj verziji.</p>',
-srcNote:'Pristupljeno 01.12.2026. Iznosi troškova preuzeti su iz posljednjih objavljenih obavještenja Ministarstva i mogu se promijeniti – uvijek provjerite aktuelno obavještenje.'},
-en:{proto:'Prototype · not an official service',tag:'Professional exams in the judiciary',chip:'e-service · Ministry of Justice',dlSub:'Professional exams in the judiciary',dlMeta:'Concept for the Ministry of Justice · free · Latin, Cyrillic, English',dlFor:'Download for',dlOpen:'Open the app',dlWhat:'What you can do in the app',f1:'Everything about the exams in one place',f1s:'Conditions, deadlines, fees, literature and contacts for six professional exams.',f2:'Apply without visiting the office',f2s:'Fill in the form and upload documents and a photo of your payment slip from your phone.',f3:'Track your status',f3s:'See where your sent application is and when your exam is.',f4:'Accessible to everyone',f4s:'Read-aloud, text size (A− / A+), Latin, Cyrillic and English.',dlWeb:'Continue in the browser',dlIng:'Downloading… {p}%',dlDone:'The app is installed.',
-aInH:'Sign in',aUpH:'Create an account',aInP:'To apply for an exam and follow your applications.',aUpP:'All you need is your name, e-mail and a password.',aIn:'Sign in',aUp:'Register',aPw:'Password',aPwReq:'Enter your password.',aPwLen:'The password must have at least 8 characters.',aPwHint:'At least 8 characters.',aInGo:'Sign in',aUpGo:'Create account',aForgot:'Forgot your password?',aForgotT:'In the real app you would get a reset link by e-mail. In the prototype the password is not checked.',aNameErr:'Enter your first and last name.',aMailBad:'Enter a valid e-mail, e.g. ana@gmail.com.',aNoAcc:'There is no account with this e-mail. Choose “Register”.',aExists:'An account with this e-mail already exists. Choose “Sign in”.',aShow:'Show password',aHide:'Hide password',aNote:'Prototype: the password is not stored or checked. Name, e-mail and applications stay only in this browser.',aOut:'You are signed out.',aWelcome:'Your account has been created.',tP:'Enter your name. Each test user has their own applications and settings, kept apart from the others.',tName:'Your first and last name',tErr:'Enter a name (at least 2 letters).',tGo:'Start the test',tCont:'Continue',tListH:'Or continue as:',tApps:'applications: {n}',tDel:'Delete',tNote:'Data stays only in this browser. At the end of testing you can delete it on the “Cookies and local storage” page.',tDeleted:'Test user deleted.',testingAs:'Signed in as',switchT:'Sign out',welcome:'Welcome, {name}!',
-toH:'Timeout warning',toP:'Your session ends after 30 minutes of inactivity. If you take a break, press “Save as draft” so nothing is lost.',eSvc:'e-service',svcH:'Service details',sOrg:'Competent authority',sWho:'Who applies',sHow:'How to apply',sHowV:'Online, through this e-service, or in person at the registry office',sId:'Identification',sIdV:'Electronic ID card or digital certificate',sDead:'Deadline',sFee:'Costs',sNoFee:'The public notice lists no costs',sRes:'Outcome',idH:'Electronic identification',idP:'First confirm who you are. Choose a method:',idEid:'Electronic ID card',idEidS:'Card reader or mobile app',idCert:'Digital certificate',idCertS:'Qualified electronic certificate',idConcept:'Prototype: choose either method – identification is only simulated. Your data is then retrieved from the Interior Ministry and Education Ministry registers.',idGo:'Continue (prototype – no identification)',refL:'Request number',refShort:'No.',view:'View application',yourApp:'Your sent application',homeP:'Apply here for the Ministry of Justice professional exams and follow your applications.',applyH:'Apply for an exam',myApps:'My applications and news',menu:'Menu',news:'News',newsS:'from gov.me',inprog:'In progress',inprogS:'drafts – not sent',pending:'Pending',pendingS:'sent applications',typeH:'Type of exam',typeS:'Bar, notary, trainees, bankruptcy trustees, bailiffs and court interpreters',srNote:'At the top: “A+” and “A−” for text size, the speaker to read aloud, MNE / ENG for language – under MNE you choose Latin or Cyrillic script.',pickExam:'Choose the exam you want to take.',forAll:'For everyone',dead:'Deadlines, costs, place and method of submission',regs:'regulations',lit:'Literature',con:'Contact',faq:'Questions',wantApply:'Do you want to apply for this exam?',no:'No, go back',yes:'Yes, apply',noHint:'“No” takes you back to the menu: News, In progress (drafts), Pending (sent).',appForm:'Application form',fname:'First and last name',dob:'Date of birth',pob:'Place of birth',addr:'Address',ex:'Example:',eReq:'This field is required.',cont:'Continue',saveExit:'Save as draft',diploma:'Diploma certificate',diplomaP:'Upload a scan or photo of your diploma or certificate of graduation (level VII1). The Ministry requires the original or a certified copy, shown on request.',diplomaDoc:'Diploma or certificate of graduation (original or certified copy)',optL:'(if applicable)',fileHint:'PDF, JPG or PNG. Bring the originals on the exam day.',other:'Other certificates',otherP:'This exam also requires the following proof:',
-payH:'Payment slip',payP:'The candidate bears the cost of this exam. Pay the amount and attach a photo or PDF of the payment slip or your e-banking confirmation.',payAmt:'Amount',payTo:'Payee',payToV:'Ministry of Justice',payAcct:'Account',payFor:'Purpose',payForV:'Exam costs – {exam}',payDue:'Proof is due',payBasis:'Source',copy:'Copy',copied:'Account number copied.',payWhen:'Have you already paid?',payNow:'Yes – I will attach the slip now',payLater:'Not yet – I will attach it later, by the exam day',payDoc:'Photo or PDF of the payment slip',payHint:'Photograph the slip so the amount, payee account, date and bank or post office stamp are visible.',payLaw:'Proof of payment may also be electronic – modelled on Art. 11 of the Law on Administrative Fees.',payPick:'Tell us whether you have already paid.',payLaterShort:'Will attach later – by the exam day',payNeed:'Payment slip not attached yet. Attach it by the exam day at the latest.',payAdded:'Payment slip attached.',payRemH:'Don’t forget the payment slip',payRemP:'Attach the payment slip for the {exam} in “Pending” by the exam day at the latest.',feeUnknown:'The Ministry states the amount and payment method in the exam notice',
-emailPhone:'Email and phone',leave:'Leave your email and phone',leaveS:'to confirm your documents. We will let you know when they are checked.',email:'E-mail',phone:'Phone',eMail:'E-mail must contain a name, @ and a domain.',ePhone:'Enter a phone number with at least 8 digits.',ckPriv:'I have read the',privLink:'personal data processing notice.',ckTrue:'I confirm that the data is accurate and the documents are authentic.',eCk:'Please tick both boxes.',check:'Check your application',rvDraftH:'This is still a draft',rvDraftP:'The Ministry cannot see it until you press “Submit application”.',submit:'Submit application',sent:'Application sent!',seePend:'See it in Pending',backMenu:'Back to menu',
-progH:'In progress – draft applications',progWhat:'What is a draft?',progP:' An application you started but have not sent. The Ministry cannot see it. Continue when you are ready.',pendH:'Pending – sent applications',pendWhat:'What does “pending” mean?',pendP:' The application has been sent to the Ministry and is waiting to be checked and decided. Below you can see where each one is.',tagDraft:'Draft · not sent',tagSent:'Sent · pending',tagDone:'Sent · exam date set',
-step:'Step {n} of {m}',choose:'Choose file',useSample:'Use sample file',noFile:'No file chosen',needFile:'Please add this document.',change:'Change',exam:'Exam',contact:'Contact',personal:'Personal info',doneP:'Your application ({exam}) has been sent and is now in “Pending”. When the Ministry checks your documents you will be notified at {mail} and by SMS.',continueApp:'Continue draft',del:'Delete',savedAt:'Saved',sentAt:'Sent',noProg:'You have no drafts. Choose a type of exam to start an application.',noPend:'No applications sent yet.',st1:'Application received',st2:'Documents being checked',st3:'On the list of eligible candidates',st4:'Exam date assigned',simulate:'Simulate next status',saved:'Saved as a draft in “In progress”.',reading:'Reading the screen aloud…',noSpeech:'Read aloud is not available in this browser.',back:'Back',home:'Home',sr:'Screen reader: read this screen aloud',sz:'Larger text',szDown:'Smaller text',szGrp:'Text size',szNow:'Text size: {n} px',
-who:'Who can apply',how:'Where, how and by when',costH:'Costs',docsH:'Documents to attach',regsH:'Regulations',open:'Open on gov.me',openSrc:'Open source',check2:'Always check deadlines and amounts in the current notice of the Ministry of Justice.',
-litP:'Exam programme, legal sources and current notices:',
-conH:'Ministry of Justice',conAddr:'Vuka Karadžića 3, 81000 Podgorica',conWeb:'Website',conMail:'E-mail (cabinet)',
-faqTxt:'<h3>What is the difference between “In progress” and “Pending”?</h3><p>“In progress” holds drafts – applications you have not sent. “Pending” holds sent applications waiting for the Ministry to check them.</p><h3>How can I pay?</h3><p>Online by card in the app, or with a slip from a bank or post office (attach a photo) – by the exam day at the latest. For the bar, bankruptcy trustee and interpreter exams the amount is known in advance, so you can pay right away with your application. For the notary and public bailiff exams the amount is set in the decision approving the exam, so you pay after approval. For the trainee exam the law sets no cost to the candidate.</p><h3>Can I send a photo of the payment slip?</h3><p>Yes. A photo or a PDF e-banking confirmation is enough if the amount, account and payment date are clearly visible.</p><h3>Can I send scans of documents?</h3><p>Yes. You show originals or certified copies when the Ministry asks.</p><h3>Why do you need my e-mail and phone?</h3><p>Public calls require the application to include an address, e-mail and phone so the Ministry can notify you about the exam.</p>',
-newsSrc:'Notices from gov.me, euprava.gov.me and sluzbenilist.me · updated 1 Dec 2026.',
-fSub:'Prototype e-service for professional exam applications',fTerms:'Terms of use',fPriv:'Personal data protection',fCook:'Cookies and local storage',fAcc:'Accessibility statement',fCon:'Contact',fSrc:'Content sources',
-fNote:'Prototype made in a UX Design Bootcamp. Not an official service of the Government of Montenegro or the Ministry of Justice. Exam information is summarised from public documents on gov.me – check current regulations before applying. Data you enter stays only in your browser.',
-wipe:'Delete all accounts and data',wiped:'All data deleted.',
-termsTxt:'<p class="stamp">Prototype version · 1 Dec 2026</p><h2>1. Purpose</h2><p>The app lets you apply online for professional exams run by the Ministry of Justice, attach proof of payment, follow your application and read information about the exams.</p><h2>2. Users</h2><p>Anyone may use the app to get information or apply. To apply you must give accurate personal and contact data.</p><h2>3. Your obligations</h2><ul><li>Enter only accurate data and authentic documents and payment slips.</li><li>Do not use another person’s data or pretend to be someone else.</li><li>Do not try to disrupt the app.</li></ul><h2>4. Liability</h2><p>Information in the app is for guidance. The legally binding texts are regulations published in the Official Gazette of Montenegro and the Ministry’s notices and public calls. Inaccurate data may lead to rejection of the application.</p><h2>5. Availability</h2><p>We aim to keep the app running, but it may be briefly unavailable for maintenance.</p><h2>6. Changes</h2><p>You will be notified in the app before changes to these terms take effect.</p><h2>7. Payment</h2><p>The candidate pays exam costs online by card or with a payment slip, in the amount and on the legal basis stated for each exam (“Legal basis for payment”). The electronic payment confirmation serves as proof of payment, modelled on Art. 11 of the Law on Administrative Fees. Card details are processed by the bank, not the Ministry.</p><h2>8. Prototype</h2><p>This version is a test prototype. Applications and payment slips are not sent anywhere, and payment is only simulated.</p>',
-privTxt:'<p class="stamp">Personal data processing notice · prototype version · 1 Dec 2026</p><p>Processing follows the Law on Personal Data Protection (Official Gazette of Montenegro 79/08, 70/09, 44/12, 22/17 and 77/24) and the principles of the EU General Data Protection Regulation (GDPR). On 4 September 2026 the Parliament of Montenegro adopted a new GDPR-aligned Law on Personal Data Protection, which applies from 19 March 2027 – this notice will be aligned with it.</p><h2>Controller</h2><p>In the final version: Ministry of Justice, Vuka Karadžića 3, Podgorica. The data protection officer’s contact will be listed here.</p><h2>Data we process</h2><ul><li>name, date and place of birth, address;</li><li>e-mail and phone number;</li><li>diploma and other proof of meeting the exam conditions;</li><li>a photo or PDF of the payment slip (amount, account, date, payer’s name);</li><li>for card payments: amount, date and transaction number – card details are processed by the bank and the Ministry does not see them.</li></ul><h2>Data from official registers</h2><p>With your confirmation, and ex officio (Art. 13 of the Law on Administrative Procedure), we retrieve: from the Central Population Register kept by the Ministry of the Interior – name, personal ID number (JMB), date and place of birth, residence, ID card number and expiry, and citizenship; from the register of issued diplomas (Ministry of Education, Science and Innovation and higher education institutions) – diploma data. We retrieve only the data needed for the exam.</p><h2>Purpose and legal basis</h2><p>Data is processed only to run the application and exam procedure, on the basis of the law governing the exam (legal obligation and public authority). E-mail and phone are used only for notices about your application.</p><h2>Who has access</h2><p>Authorised Ministry staff and the exam commission. We do not sell or share data with third parties unless the law requires it. There is no automated decision-making or profiling.</p><h2>Retention</h2><p>As long as archive and exam-record regulations require; drafts (unsent applications) are deleted after the deadline in the public call.</p><h2>Your rights</h2><ul><li>access and a copy of your data;</li><li>correction of inaccurate data;</li><li>erasure and restriction of processing, where conditions are met;</li><li>objection;</li><li>data portability, where applicable.</li></ul><h2>Complaints</h2><p>If you believe your rights were violated, you can file a request with the Agency for Personal Data Protection and Free Access to Information.</p><h2>Security</h2><p>Data is sent over an encrypted connection and stored with technical and organisational safeguards.</p><h2>In this prototype</h2><p>Nothing is sent to a server. Data and file names are kept only in your browser’s storage, separately for each account. Payment slip photos are shown only while the page is open and are not stored.</p>',
-cookTxt:'<p>The app uses no tracking, advertising or analytics cookies.</p><h2>What is stored in your browser</h2><ul><li><b>Language and text size</b> – so you don’t pick them every time.</li><li><b>Accounts</b> – each account’s name and e-mail and its drafts and sent applications, kept apart. The password is not stored.</li></ul><p>This is strictly necessary for the prototype to work, so no separate consent is asked. You can delete everything with the button below.</p>',
-accTxt:'<p>The goal is an app everyone can use, in line with WCAG 2.1 level AA.</p><h2>What is in place</h2><ul><li>the EB Garamond typeface at a larger size: 20 px base text, and “A+” and “A−” buttons that change it in steps of 20 – 23 – 26 px;</li><li>lining numerals, so dates and amounts are easy to read;</li><li>dark grey text on white, contrast above 7:1;</li><li>a read-aloud button and support for screen readers;</li><li>Montenegrin in Latin and Cyrillic script, and English;</li><li>large touch targets (at least 44 px) and visible focus;</li><li>clear error messages next to each field.</li></ul><h2>Report a problem</h2><p>If something doesn’t work for you, let us know via the Contact page.</p>',
-conTxt:'<h2>Ministry of Justice</h2><p>Vuka Karadžića 3, 81000 Podgorica</p><p>E-mail: kabinet@mpa.gov.me</p><p>Web: <a href="https://www.gov.me/mpa">gov.me/mpa</a></p><p class="stamp">Address and e-mail taken from the Ministry’s public notices. A contact for questions about the app will be added in the final version.</p>',
-srcNote:'Accessed 1 Dec 2026. Fee amounts come from the Ministry’s most recent published notices and may change – always check the current notice.'}
-};
-Object.assign(T.me,{
- stReceived:'Prijava primljena',stReview:'U provjeri',stNeeds:'Potrebna dopuna',stComplete:'Prijava je potpuna',stApproved:'Polaganje odobreno',stRejected:'Prijava odbijena',stScheduled:'Određen termin ispita',
- dReceived:'Ministarstvo je primilo vašu prijavu. Uskoro počinje provjera dokumenata.',
- dReview:'Službenik provjerava da li je prijava potpuna i da li ispunjavate uslove. Ne morate ništa da radite.',
- dNeeds:'Neki dokument nedostaje ili nije ispravan. Dopunite prijavu do {due}, inače se prijava može odbaciti.',
- dComplete:'Svi dokumenti su u redu. Čeka se odluka (rješenje) o odobrenju polaganja.',
- dApproved:'Rješenjem je odobreno polaganje ispita. Termin ispita biće vam javljen ovdje, e-poštom i SMS-om.',
- dRejected:'Razlog: {reason}. U rješenju je navedeno kako i u kom roku možete izjaviti pravni lijek.',
- dScheduled:'Vaš ispit je zakazan. Detalji su ispod.',
- nxReceived:'Sljedeće: provjera dokumenata',nxReview:'Ništa ne treba da radite – čekajte provjeru',nxNeeds:'Potrebna vaša akcija: dopunite dokumentaciju do {due}',nxComplete:'Sljedeće: odluka o odobrenju polaganja',nxApproved:'Sljedeće: određivanje termina ispita',nxRejected:'Postupak je završen',nxScheduled:'Ispit: {date} u {time}',
- p1:'Poslata',p1s:'Ministarstvo je primilo prijavu',p2:'Provjera potpunosti',p2s:'Da li su svi dokumenti tu i ispravni',p3:'Odluka',p3s:'Rješenje o odobrenju polaganja',p4:'Termin ispita',p4s:'Datum, vrijeme i mjesto',
- openApp:'Otvori',fixH:'Šta treba dopuniti',fixSend:'Pošalji dopunu',fixAll:'Priložite sve tražene dokumente.',fixSent:'Dopuna je poslata. Prijava je ponovo u provjeri.',
- exH:'Vaš ispit',exWhere:'Mjesto',exBring:'Ponesite',exBringL:['ličnu kartu ili pasoš','originale ili ovjerene kopije priloženih dokumenata'],exBringPay:'uplatnicu, ako je još niste priložili',exPlace:'Ministarstvo pravde, Vuka Karadžića 3, Podgorica',exCopy:'Kopiraj termin',exCopied:'Termin je kopiran.',
- msgH:'Poruke Ministarstva',msgVia:'Poslato i na e-poštu i SMS-om',
- mReceived:'Vaša prijava je primljena pod brojem {no}.',mReview:'Počela je provjera potpunosti prijave.',mNeeds:'Prijava nije potpuna. Dopunite: {docs}. Rok: {due}',mFix:'Primili smo dopunu. Prijava je ponovo u provjeri.',mComplete:'Prijava je potpuna.',mApproved:'Rješenjem je odobreno polaganje ispita.',mRejected:'Prijava je odbijena: {reason}.',mScheduled:'Određen je termin ispita: {date} u {time}, {place}.',
- rNotCert:'kopija nije ovjerena – priložite ovjerenu kopiju',rBlur:'sken nije čitljiv – priložite jasniji sken',
- rejReason:'priloženi dokazi ne potvrđuju da ispunjavate uslove za polaganje',
- demoH:'Simulacija odgovora Ministarstva (samo za testiranje)',demoP:'Ovim dugmadima glumite službenika, da vidite šta kandidat dobija.',
- sReview:'Započni provjeru',sNeeds:'Traži dopunu dokumentacije',sComplete:'Prijava je potpuna',sApprove:'Odobri polaganje',sReject:'Odbij prijavu',sSchedule:'Odredi termin ispita',
- newMsg:'Novo obavještenje: {st}',alertNeeds:'Prijava za {exam} traži dopunu do {due}',alertSched:'Ispit ({exam}) je {date} u {time}.',alertPay:'Priložite uplatnicu za {exam} najkasnije do dana ispita.',
- pendingS2:'poslate prijave',unread:'novo',
- doneP:'Vaša prijava ({exam}) je poslata. Status pratite u „Na čekanju“ – svaku promjenu (dopuna, odluka, termin ispita) javićemo vam ovdje, na {mail} i SMS-om.',
- pendP:' Ovdje vidite šta se dešava sa svakom poslatom prijavom i da li treba nešto da uradite.'
-});
-Object.assign(T.en,{
- stReceived:'Application received',stReview:'Being checked',stNeeds:'Documents needed',stComplete:'Application complete',stApproved:'Exam approved',stRejected:'Application rejected',stScheduled:'Exam date set',
- dReceived:'The Ministry has received your application. The document check will start soon.',
- dReview:'An official is checking whether your application is complete and you meet the conditions. You don’t need to do anything.',
- dNeeds:'A document is missing or not valid. Complete your application by {due}, otherwise it may be dismissed.',
- dComplete:'All documents are in order. Waiting for the decision approving the exam.',
- dApproved:'A decision has approved your exam. You will be told the exam date here, by e-mail and by SMS.',
- dRejected:'Reason: {reason}. The decision explains how and by when you can appeal.',
- dScheduled:'Your exam is scheduled. Details below.',
- nxReceived:'Next: document check',nxReview:'Nothing to do – wait for the check',nxNeeds:'Action needed: add documents by {due}',nxComplete:'Next: decision on approval',nxApproved:'Next: exam date',nxRejected:'Procedure closed',nxScheduled:'Exam: {date} at {time}',
- p1:'Sent',p1s:'The Ministry received the application',p2:'Completeness check',p2s:'Are all documents there and valid',p3:'Decision',p3s:'Decision approving the exam',p4:'Exam date',p4s:'Date, time and place',
- openApp:'Open',fixH:'What to add',fixSend:'Send documents',fixAll:'Attach all requested documents.',fixSent:'Documents sent. Your application is being checked again.',
- exH:'Your exam',exWhere:'Place',exBring:'Bring',exBringL:['ID card or passport','originals or certified copies of the attached documents'],exBringPay:'the payment slip, if you have not attached it yet',exPlace:'Ministry of Justice, Vuka Karadžića 3, Podgorica',exCopy:'Copy exam details',exCopied:'Exam details copied.',
- msgH:'Messages from the Ministry',msgVia:'Also sent by e-mail and SMS',
- mReceived:'Your application has been received under number {no}.',mReview:'The completeness check has started.',mNeeds:'Your application is incomplete. Please add: {docs}. Deadline: {due}',mFix:'We received your documents. The application is being checked again.',mComplete:'Your application is complete.',mApproved:'A decision has approved your exam.',mRejected:'Your application was rejected: {reason}.',mScheduled:'Your exam is set for {date} at {time}, {place}.',
- rNotCert:'the copy is not certified – attach a certified copy',rBlur:'the scan is not readable – attach a clearer scan',
- rejReason:'the attached proof does not show that you meet the conditions for the exam',
- demoH:'Simulate the Ministry’s response (testing only)',demoP:'Use these buttons to act as the official and see what the candidate receives.',
- sReview:'Start the check',sNeeds:'Request more documents',sComplete:'Mark as complete',sApprove:'Approve the exam',sReject:'Reject the application',sSchedule:'Set the exam date',
- newMsg:'New notice: {st}',alertNeeds:'Your {exam} application needs documents by {due}',alertSched:'Your exam ({exam}) is on {date} at {time}.',alertPay:'Attach the payment slip for the {exam} by the exam day.',
- pendingS2:'sent applications',unread:'new',
- doneP:'Your application ({exam}) has been sent. Follow it in “Pending” – every change (documents needed, decision, exam date) will be shown here, sent to {mail} and by SMS.',
- pendP:' Here you see what is happening with each sent application and whether you need to do anything.'
-});
-Object.assign(T.me,{
- payWhen:'Kako želite da platite?',payCardOpt:'Plati odmah karticom',payCardOptS:'Najbrže – potvrda o plaćanju stiže odmah, ne treba uplatnica.',payNow:'Već sam platio/la u banci ili pošti – priložiću uplatnicu',payLater:'Platiću kasnije – najkasnije do dana ispita',payPick:'Izaberite način plaćanja.',
- payP:'Troškove polaganja ovog ispita snosi kandidat. Možete platiti odmah karticom, priložiti uplatnicu iz banke ili pošte, ili platiti kasnije.',
- payCardBtn:'Plati {sum} karticom',pcH:'Plaćanje karticom',pcSum:'Iznos za plaćanje',pcTest:'Testna kartica',pcNum:'Broj kartice',pcExp:'Važi do',pcName:'Ime na kartici',
- pcConcept:'Prototip: plaćanje se samo simulira i ništa se ne naplaćuje – ne unosite pravu karticu. U pravoj aplikaciji plaćanje bi išlo preko zaštićene stranice banke (3-D Secure), a Ministarstvo ne bi vidjelo podatke o kartici.',
- pcGo:'Plati {sum}',pcWait:'Obrada plaćanja…',pcOkH:'Plaćanje je uspješno',pcOkP:'Potvrda o plaćanju sačuvana je uz vašu prijavu. Uplatnicu ne morate da prilažete.',pcCont:'Nastavi',pcCancel:'Odustani',pcNeed:'Prvo platite karticom ili izaberite drugi način plaćanja.',
- rcptH:'Potvrda o plaćanju',rcptDate:'Datum',rcptTx:'Broj transakcije',rcptMethod:'Način',rcptCard:'Platna kartica',rcptFile:'Potvrda o plaćanju {tx}',rcptNote:'Simulacija – ništa nije naplaćeno.',
- paidCard:'Plaćeno karticom',mPaid:'Primili smo uplatu od {sum} (transakcija {tx}).',payOr:'Ili priložite uplatnicu iz banke ili pošte:',
- f2s:'Popunite obrazac, otpremite dokumente i platite troškove ispita – sve sa telefona.'
-});
-Object.assign(T.en,{
- payWhen:'How do you want to pay?',payCardOpt:'Pay now by card',payCardOptS:'Fastest – you get a payment confirmation at once, no slip needed.',payNow:'I already paid at a bank or post office – I will attach the slip',payLater:'I will pay later – by the exam day',payPick:'Choose how you want to pay.',
- payP:'The candidate bears the cost of this exam. You can pay now by card, attach a slip from a bank or post office, or pay later.',
- payCardBtn:'Pay {sum} by card',pcH:'Card payment',pcSum:'Amount to pay',pcTest:'Test card',pcNum:'Card number',pcExp:'Expires',pcName:'Name on card',
- pcConcept:'Prototype: the payment is only simulated and nothing is charged – do not enter a real card. In the real app payment would go through the bank’s secure page (3-D Secure), and the Ministry would not see the card details.',
- pcGo:'Pay {sum}',pcWait:'Processing payment…',pcOkH:'Payment successful',pcOkP:'The payment confirmation is saved with your application. You don’t need to attach a slip.',pcCont:'Continue',pcCancel:'Cancel',pcNeed:'Pay by card first, or choose another way to pay.',
- rcptH:'Payment confirmation',rcptDate:'Date',rcptTx:'Transaction no.',rcptMethod:'Method',rcptCard:'Payment card',rcptFile:'Payment confirmation {tx}',rcptNote:'Simulation – nothing was charged.',
- paidCard:'Paid by card',mPaid:'We received your payment of {sum} (transaction {tx}).',payOr:'Or attach a slip from a bank or post office:',
- f2s:'Fill in the form, upload documents and pay the exam costs – all from your phone.'
-});
-Object.assign(T.me,{
- feeUnknown:'Iznos utvrđuje Ministarstvo u rješenju o odobrenju polaganja; tada ga plaćate online u aplikaciji ili uplatnicom',
- sNoFee:'Zakon ne propisuje troškove ovog ispita za kandidata',
- payDecH:'Troškovi polaganja',payDecWait:'Iznos troškova biće naveden u rješenju o odobrenju polaganja. Čim ga Ministarstvo odredi, ovdje ćete moći da platite online karticom ili da priložite uplatnicu.',
- payDecP:'Rješenjem o odobrenju utvrđen je iznos troškova polaganja: {sum}. Platite ga online karticom ili priložite uplatnicu – najkasnije do dana ispita.',
- payDecRem:'Troškove polaganja platićete kad Ministarstvo odobri polaganje – iznos će biti u rješenju, a platićete ga ovdje online ili uplatnicom.',
- mApprovedFee:'Rješenjem je odobreno polaganje ispita. Troškovi polaganja: {sum} – platite ih online u aplikaciji ili uplatnicom.',
- simFeeL:'Iznos troškova iz rješenja (€)',sApproveFee:'Odobri polaganje i odredi iznos',simFeeErr:'Upišite iznos troškova iz rješenja.',
- alertPay:'Platite troškove za {exam} online ili priložite uplatnicu – najkasnije do dana ispita.'
-});
-Object.assign(T.en,{
- feeUnknown:'The Ministry sets the amount in the decision approving the exam; you then pay it online in the app or with a payment slip',
- sNoFee:'The law sets no cost to the candidate for this exam',
- payDecH:'Exam costs',payDecWait:'The amount will be stated in the decision approving your exam. As soon as the Ministry sets it, you can pay online by card here or attach a payment slip.',
- payDecP:'The decision approving your exam sets the exam costs at {sum}. Pay online by card or attach a payment slip – by the exam day at the latest.',
- payDecRem:'You will pay the exam costs once the Ministry approves your exam – the amount will be in the decision, and you can pay it here online or with a slip.',
- mApprovedFee:'A decision has approved your exam. Exam costs: {sum} – pay them online in the app or with a payment slip.',
- simFeeL:'Exam costs from the decision (€)',sApproveFee:'Approve the exam and set the amount',simFeeErr:'Enter the cost amount from the decision.',
- alertPay:'Pay the costs for the {exam} online or attach a payment slip – by the exam day.'
-});
-Object.assign(T.me,{sLang:'Jezik polaganja'});Object.assign(T.en,{sLang:'Exam language'});
-Object.assign(T.me,{lawH:'Pravni osnov plaćanja',lawE:'Online plaćanje i elektronski dokaz',lawZat:'Zakon o administrativnim taksama'});Object.assign(T.en,{lawH:'Legal basis for payment',lawE:'Online payment and electronic proof',lawZat:'Law on Administrative Fees'});
-Object.assign(T.me,{
- fH:'Preuzimanje podataka iz registara',fP:'Ne morate da upisujete lične podatke niti da prilažete diplomu. Ministarstvo pravde će ih, uz vašu potvrdu, preuzeti iz službenih registara:',
- fLaw:'Osnov: čl. 13 Zakona o upravnom postupku – javnopravni organ po službenoj dužnosti pribavlja podatke iz službenih evidencija i registara. Prototip: preuzimanje se simulira, podaci su primjer.',
- fGo:'Preuzmi podatke',fCont:'Nastavi sa ovim podacima',fWrong:'Podaci nisu tačni?',fWrongT:'Netačne lične podatke ispravlja Ministarstvo unutrašnjih poslova, a podatke o diplomi obrazovna ustanova koja ju je izdala.',
- r1:'Centralni registar stanovništva',r1o:'Ministarstvo unutrašnjih poslova',r1d:'Ime i prezime, JMB, datum i mjesto rođenja, prebivalište, lična karta',
- r2:'Registar stečenih diploma',r2o:'Ministarstvo prosvjete, nauke i inovacija i ustanove visokog obrazovanja',r2d:'Ustanova, studijski program, stečeno zvanje, nivo kvalifikacije, datum i broj diplome',
- rWait:'Čeka',rLoad:'Preuzimanje…',rOk:'✓ Preuzeto',
- kName:'Ime i prezime',kJmb:'JMB',kDob:'Datum rođenja',kPob:'Mjesto rođenja',kAddr:'Prebivalište',kId:'Lična karta',kIdV:'br. {no}, važi do {exp}',kCit:'Državljanstvo',kCitV:'Crna Gora',
- kInst:'Ustanova',kProg:'Studijski program',kTitle:'Zvanje',kLvl:'Nivo kvalifikacije',kDate:'Datum diplomiranja',kNo:'Broj diplome',
- dInst:'Univerzitet Crne Gore – Pravni fakultet, Podgorica',dProg:'Pravo',dTitle:'Diplomirani pravnik',
- fromMup:'Iz registra MUP-a',fromDip:'Iz registra diploma',regLocked:'Ovi podaci su preuzeti iz Centralnog registra stanovništva i ne mogu se mijenjati ovdje.',
- dipReg:'Diploma je preuzeta iz Registra stečenih diploma – ne morate je prilagati.',dipManual:'Diploma nije u registru (npr. strana, nostrifikovana diploma)? Otpremite je ručno',dipBack:'Vrati diplomu iz registra',
- citReg:'Državljanstvo je potvrđeno iz Centralnog registra stanovništva – ne morate prilagati dokaz.',
- sReg:'Podaci iz registara',sRegV:'Lični podaci (MUP) i diploma (Ministarstvo prosvjete, nauke i inovacija) preuzimaju se automatski',
- regNote:'Lične podatke i diplomu ne morate prilagati – preuzimaju se iz registara MUP-a i Ministarstva prosvjete, nauke i inovacija.'
-});
-Object.assign(T.en,{
- fH:'Retrieving data from registers',fP:'You don’t have to type your personal data or attach your diploma. With your confirmation, the Ministry of Justice will retrieve them from official registers:',
- fLaw:'Basis: Art. 13 of the Law on Administrative Procedure – the public authority obtains data from official records and registers ex officio. Prototype: retrieval is simulated, the data is a sample.',
- fGo:'Retrieve data',fCont:'Continue with this data',fWrong:'Is the data wrong?',fWrongT:'Wrong personal data is corrected by the Ministry of the Interior, and diploma data by the institution that issued it.',
- r1:'Central Population Register',r1o:'Ministry of the Interior',r1d:'Name, personal ID number (JMB), date and place of birth, residence, ID card',
- r2:'Register of issued diplomas',r2o:'Ministry of Education, Science and Innovation and higher education institutions',r2d:'Institution, study programme, title, qualification level, date and number of the diploma',
- rWait:'Waiting',rLoad:'Retrieving…',rOk:'✓ Retrieved',
- kName:'Name',kJmb:'JMB',kDob:'Date of birth',kPob:'Place of birth',kAddr:'Residence',kId:'ID card',kIdV:'no. {no}, valid until {exp}',kCit:'Citizenship',kCitV:'Montenegro',
- kInst:'Institution',kProg:'Study programme',kTitle:'Title',kLvl:'Qualification level',kDate:'Graduation date',kNo:'Diploma no.',
- dInst:'University of Montenegro – Faculty of Law, Podgorica',dProg:'Law',dTitle:'Graduate lawyer',
- fromMup:'From the Interior Ministry register',fromDip:'From the diploma register',regLocked:'This data comes from the Central Population Register and cannot be changed here.',
- dipReg:'Your diploma was retrieved from the register of issued diplomas – no need to attach it.',dipManual:'Diploma not in the register (e.g. foreign, recognised diploma)? Upload it yourself',dipBack:'Use the diploma from the register',
- citReg:'Citizenship is confirmed from the Central Population Register – no proof needed.',
- sReg:'Data from registers',sRegV:'Personal data (Interior Ministry) and diploma (Education Ministry) are retrieved automatically',
- regNote:'You don’t need to attach personal data or your diploma – they are retrieved from the Interior Ministry and Education Ministry registers.'
-});
-const EXAMS=[
- {id:'bar',name:{me:'Pravosudni ispit',en:'Bar exam'},
-  who:{me:'Pripravnik koji je završio program stručnog osposobljavanja u sudu ili Državnom tužilaštvu; ili lice sa četvorogodišnjim pravnim fakultetom i radnim iskustvom na pravnim poslovima od najmanje 3 godine (Ustavni sud, advokat, Zaštitnik imovinsko-pravnih interesa) ili 4 godine (notar, javni izvršitelj, drugi državni organ, organ uprave, lokalna samouprava, privredno društvo).',en:'A trainee who completed the training programme in a court or the State Prosecution; or a person with a four-year law degree and legal work experience of at least 3 years (Constitutional Court, advocate, Protector of Property and Legal Interests) or 4 years (notary, public bailiff, other state body, administration, local government, company).'},
-  how:{me:['Ministarstvo objavljuje obavještenje o ispitu najmanje tri mjeseca prije ispita; posljednje je za ispitni rok septembar/oktobar 2026. (objavljeno 17.06.2026.).','Prijava sa dokazima podnosi se Ministarstvu pravde, Vuka Karadžića 3, Podgorica, u roku iz obavještenja.','U prijavi se navode adresa, e-mail i kontakt telefon.'],en:['The Ministry publishes the exam notice at least three months before the exam; the latest is for the September/October 2026 session (published 17 Jun 2026).','The application with proof goes to the Ministry of Justice, Vuka Karadžića 3, Podgorica, within the deadline in the notice.','The application must state address, e-mail and phone.']},
-  docs:{me:['Potvrda o radnom iskustvu na pravnim poslovima, odnosno o završenom programu stručnog osposobljavanja u sudu ili Državnom tužilaštvu'],en:['Certificate of legal work experience, or of completing the training programme in a court or the State Prosecution']},
-  regs:{me:['Zakon o pripravnicima u sudovima i Državnom tužilaštvu i pravosudnom ispitu („Sl. list CG“, br. 55/16) – čl. 29, 34, 35 i 50','Pravilnik o programu i načinu polaganja pravosudnog ispita'],en:['Law on Trainees in Courts and the State Prosecution and the Bar Exam (Official Gazette 55/16) – Art. 29, 34, 35 and 50','Rulebook on the programme and manner of taking the bar exam']},
-  fee:{amt:{me:'400 € (popravni pisani dio: 50 €)',en:'€400 (resit of the written part: €50)'},due:{me:'Sekretaru Komisije na dan ispita',en:'To the Commission secretary on the exam day'},src:'barFee',srcL:{me:'Obavještenje, rok januar/februar 2026.',en:'Notice, January/February 2026 session'}},
-  dl:{me:'Prema obavještenju za ispitni rok',en:'As set in the session notice'},res:{me:'Uvjerenje o položenom pravosudnom ispitu',en:'Bar exam certificate'},
-  links:[['barPage',{me:'Pravosudni ispit – obavještenja (gov.me)',en:'Bar exam – notices (gov.me)'}],['barPr',{me:'Pravilnik o programu i načinu polaganja pravosudnog ispita',en:'Rulebook on the bar exam programme'}],['barFee',{me:'Obavještenje o vremenu i mjestu – rok januar/februar 2026.',en:'Time and place notice – January/February 2026'}]]},
- {id:'notary',name:{me:'Notarski ispit',en:'Notary exam'},
-  who:{me:'Diplomirani pravnik sa položenim pravosudnim ispitom i najmanje pet godina radnog iskustva kao diplomirani pravnik, od čega najmanje tri godine nakon položenog pravosudnog ispita.',en:'A law graduate who has passed the bar exam and has at least five years of work experience as a law graduate, at least three of them after passing the bar exam.'},
-  how:{me:['Ministarstvo pravde objavljuje poziv za prijavljivanje kandidata.','Zahtjev sa dokazima o ispunjavanju uslova podnosi se Ministarstvu pravde, Vuka Karadžića 3, Podgorica, u roku iz poziva.'],en:['The Ministry of Justice publishes a call for candidates.','The request with proof of the conditions goes to the Ministry of Justice, Vuka Karadžića 3, Podgorica, within the deadline in the call.']},
-  docs:{me:['Uvjerenje o položenom pravosudnom ispitu','Potvrda o radnom iskustvu kao diplomirani pravnik (najmanje 5 godina, od toga najmanje 3 nakon pravosudnog ispita)'],en:['Bar exam certificate','Certificate of work experience as a law graduate (at least 5 years, at least 3 of them after the bar exam)']},
-  regs:{me:['Zakon o notarima','Pravilnik o programu i načinu polaganja notarskog ispita'],en:['Law on Notaries','Rulebook on the programme and manner of taking the notary exam']},
-  fee:{unknown:true,src:'notPage',srcL:{me:'Notari – Ministarstvo pravde',en:'Notaries – Ministry of Justice'}},
-  dl:{me:'U roku iz javnog poziva',en:'Within the public call deadline'},res:{me:'Uvjerenje o položenom notarskom ispitu',en:'Notary exam certificate'},
-  links:[['notPr',{me:'Pravilnik o programu i načinu polaganja notarskog ispita',en:'Rulebook on the notary exam programme'}],['notPage',{me:'Notari – konkursi i obavještenja (gov.me)',en:'Notaries – calls and notices (gov.me)'}]]},
- {id:'trainee',name:{me:'Ispit za pripravnike',en:'Exam for trainees'},
-  who:{me:'Lice koje je završilo četvorogodišnji program na pravnom fakultetu (VII1 nivo kvalifikacije obrazovanja).',en:'A person who completed a four-year law faculty programme (qualification level VII1).'},
-  how:{me:['Ispit se organizuje dva puta godišnje.','Ministarstvo objavljuje javni oglas na svojoj internet stranici; posljednji je objavljen 04.03.2026. za ispit 18. aprila 2026.','Prijava se podnosi Ministarstvu pravde u roku od 15 dana od objavljivanja oglasa, uz dokaze o ispunjavanju uslova.','Ministarstvo objavljuje listu prijavljenih kandidata koji ispunjavaju uslove.'],en:['The exam is held twice a year.','The Ministry publishes a public notice on its website; the latest was published on 4 Mar 2026 for the exam on 18 Apr 2026.','The application goes to the Ministry of Justice within 15 days of the notice, with proof of the conditions.','The Ministry publishes the list of registered candidates who meet the conditions.']},
-  docs:{me:['Popunjen obrazac prijave za polaganje ispita za pripravnike'],en:['Completed application form for the trainee exam']},
-  regs:{me:['Zakon o pripravnicima u sudovima i Državnom tužilaštvu i pravosudnom ispitu („Sl. list CG“, br. 55/16) – čl. 7–10','Obrazac prijave (gov.me, 20.02.2026.)'],en:['Law on Trainees in Courts and the State Prosecution and the Bar Exam (Official Gazette 55/16) – Art. 7–10','Application form (gov.me, 20 Feb 2026)']},
-  fee:null,
-  dl:{me:'15 dana od objavljivanja oglasa',en:'15 days from the public notice'},res:{me:'Uvjerenje o položenom ispitu',en:'Exam certificate'},
-  links:[['trainAd',{me:'Javni oglas za polaganje ispita za pripravnike (04.03.2026.)',en:'Public notice for the trainee exam (4 Mar 2026)'}],['trainForm',{me:'Obrazac prijave (20.02.2026.)',en:'Application form (20 Feb 2026)'}],['trainPage',{me:'Ispit za pripravnike – obavještenja (gov.me)',en:'Trainee exam – notices (gov.me)'}]]},
- {id:'trustee',name:{me:'Ispit za stečajne upravnike',en:'Bankruptcy trustee exam'},
-  who:{me:'Lice sa visokom stručnom spremom. Za stečajnog upravnika može se imenovati crnogorski državljanin sa visokom stručnom spremom i položenim stručnim ispitom, koji je na listi stečajnih upravnika.',en:'A person with higher education. A bankruptcy trustee may be a Montenegrin citizen with higher education and the professional exam passed, who is on the list of trustees.'},
-  how:{me:['Prijava se podnosi Ministarstvu pravde, u roku iz javnog poziva.','Polaganje odobrava Ministarstvo odlukom; zatim objavljuje vrijeme i mjesto pisanog dijela ispita.','Predlog novog pravilnika objavljen je na gov.me 23.08.2024. – pratite izmjene.'],en:['The application goes to the Ministry of Justice within the deadline in the public call.','The Ministry approves the exam by decision, then publishes the time and place of the written part.','A proposed new rulebook was published on gov.me on 23 Aug 2024 – watch for changes.']},
-  docs:{me:['Ostali dokazi o ispunjavanju uslova iz Pravilnika (ako ih javni poziv traži)'],en:['Other proof of the conditions in the Rulebook (if the public call asks for it)']},opt:[0],
-  regs:{me:['Zakon o stečaju (čl. 25)','Pravilnik o stručnom ispitu za stečajnog upravnika','Predlog pravilnika o stručnom ispitu za stečajnog upravnika (2024)'],en:['Law on Bankruptcy (Art. 25)','Rulebook on the professional exam for bankruptcy trustees','Proposed rulebook on the professional exam for bankruptcy trustees (2024)']},
-  fee:{amt:{me:'220,75 € (posljednji objavljeni iznos, 2023.)',en:'€220.75 (latest published amount, 2023)'},due:{me:'Sekretaru Komisije na dan pisanog dijela ispita',en:'To the Commission secretary on the day of the written part'},src:'trusFee',srcL:{me:'Obavještenje o pisanom dijelu ispita',en:'Notice on the written part'}},
-  dl:{me:'U roku iz javnog poziva',en:'Within the public call deadline'},res:{me:'Uvjerenje o položenom stručnom ispitu',en:'Professional exam certificate'},
-  links:[['trusPr',{me:'Pravilnik o stručnom ispitu za stečajnog upravnika',en:'Rulebook on the bankruptcy trustee exam'}],['trusNew',{me:'Predlog pravilnika (23.08.2024.)',en:'Proposed rulebook (23 Aug 2024)'}],['trusFee',{me:'Obavještenje o pisanom dijelu i troškovima',en:'Notice on the written part and costs'}]]},
- {id:'bailiff',name:{me:'Ispit za javne izvršitelje',en:'Public bailiff exam'},
-  who:{me:'Lice koje je položilo pravosudni ispit. Za imenovanje javnog izvršitelja traže se i najmanje pet godina radnog iskustva na pravnim poslovima.',en:'A person who has passed the bar exam. Appointment as a public bailiff also requires at least five years of legal work experience.'},
-  how:{me:['Ministarstvo pravde objavilo je javni poziv za ispit za javne izvršitelje koji se održava u novembru 2026.','Zahtjev sa dokazima podnosi se Ministarstvu pravde, Vuka Karadžića 3, Podgorica – u ranijim pozivima u roku od 10 dana od objavljivanja.','U zahtjevu se navode adresa, e-mail i kontakt telefon.'],en:['The Ministry of Justice published a public call for the public bailiff exam held in November 2026.','The request with proof goes to the Ministry of Justice, Vuka Karadžića 3, Podgorica – in past calls within 10 days of publication.','The request must state address, e-mail and phone.']},
-  docs:{me:['Ovjerena kopija uvjerenja o položenom pravosudnom ispitu'],en:['Certified copy of the bar exam certificate']},
-  regs:{me:['Zakon o javnim izvršiteljima (čl. 81, prema javnom pozivu iz 2026.)'],en:['Law on Public Bailiffs (Art. 81, as cited in the 2026 public call)']},
-  fee:{unknown:true,src:'bailPage',srcL:{me:'Javni izvršitelji – Ministarstvo pravde',en:'Public bailiffs – Ministry of Justice'}},
-  dl:{me:'U roku iz poziva (ranije 10 dana)',en:'Within the call deadline (previously 10 days)'},res:{me:'Uvjerenje o položenom ispitu za javnog izvršitelja',en:'Public bailiff exam certificate'},
-  links:[['bailPage',{me:'Javni izvršitelji – javni poziv 2026. (gov.me)',en:'Public bailiffs – 2026 public call (gov.me)'}],['mpa',{me:'Ministarstvo pravde – gov.me/mpa',en:'Ministry of Justice – gov.me/mpa'}]]},
- {id:'interp',name:{me:'Ispit za sudske tumače',en:'Court interpreter exam'},
-  who:{me:'Crnogorski državljanin (ili državljanin države članice EU, od pristupanja Crne Gore EU), sa opštom zdravstvenom i poslovnom sposobnošću, koji nije osuđivan za djelo koje ga čini nedostojnim, protiv kojeg se ne vodi krivični postupak po službenoj dužnosti, ima VII1 nivo obrazovanja, najmanje pet godina radnog iskustva sa visokim obrazovanjem i potpuno vlada jezikom za koji se postavlja.',en:'A Montenegrin citizen (or EU citizen, once Montenegro joins the EU) with general health and legal capacity, not convicted of an offence making them unworthy, not under ex officio criminal proceedings, with level VII1 education, at least five years of work experience with higher education and full command of the language of appointment.'},
-  how:{me:['Ministarstvo objavljuje javni poziv za postavljenje tumača – posljednji 07.10.2026. i za albanski jezik 15.10.2026.','Ispit ima pismeni i usmeni dio i polaže se pred komisijom (predsjednik i tri člana).','Zahtjev se podnosi na obrascu Ministarstva; dokumentacija se dostavlja Ministarstvu pravde (kabinet@mpa.gov.me).','Predlog zakona o izmjenama i dopunama Zakona o tumačima bio je na javnoj raspravi do 26.10.2026.'],en:['The Ministry publishes a public call for interpreters – the latest on 7 Oct 2026 and for Albanian on 15 Oct 2026.','The exam has a written and an oral part, before a commission (a chair and three members).','The request is made on the Ministry’s form; documents go to the Ministry of Justice (kabinet@mpa.gov.me).','A bill amending the Law on Interpreters was in public consultation until 26 Oct 2026.']},
-  docs:{me:['Kratka radna biografija','Dokaz o crnogorskom državljanstvu (ili državljanstvu države članice EU)','Uvjerenje o opštoj zdravstvenoj i poslovnoj sposobnosti','Uvjerenje nadležnog suda da se protiv kandidata ne vodi krivični postupak po službenoj dužnosti','Međunarodno priznat sertifikat o znanju jezika, napredni nivo (npr. C2) – ako diploma nije sa filološkog fakulteta za taj jezik','Potvrda o radnom iskustvu (najmanje 5 godina sa visokim obrazovanjem) i preporuke o iskustvu u prevođenju','Dokaz o znanju crnogorskog jezika – samo za državljane EU'],en:['Short CV','Proof of Montenegrin citizenship (or EU member state citizenship)','Certificate of general health and legal capacity','Court certificate that no ex officio criminal proceedings are pending','Internationally recognised language certificate, advanced level (e.g. C2) – if the diploma is not from a philology faculty for that language','Certificate of work experience (at least 5 years with higher education) and references on translation experience','Proof of Montenegrin language knowledge – EU citizens only']},opt:[4,6],
-  regs:{me:['Zakon o tumačima („Sl. list CG“, br. 52/16 i 141/25) – čl. 6, 7 i 8','Pravilnik o načinu i programu polaganja ispita za tumača („Sl. list CG“, br. 74/16 i 28/17)'],en:['Law on Interpreters (Official Gazette 52/16 and 141/25) – Art. 6, 7 and 8','Rulebook on the manner and programme of the interpreter exam (Official Gazette 74/16 and 28/17)']},
-  fee:{amt:{me:'20% prosječne bruto zarade za prethodnu godinu (u junu 2025: 216,60 €)',en:'20% of the previous year’s average gross wage (June 2025: €216.60)'},due:{me:'Sekretaru Komisije na dan ispita',en:'To the Commission secretary on the exam day'},src:'interpFee',srcL:{me:'Obavještenje o ispitu za tumače (2025.)',en:'Interpreter exam notice (2025)'}},
-  dl:{me:'Prema pozivu Ministarstva',en:'As set in the Ministry’s call'},res:{me:'Dozvola za rad tumača (30–45 dana)',en:'Interpreter licence (30–45 days)'},
-  links:[['interp',{me:'Tumači – javni pozivi (gov.me)',en:'Interpreters – public calls (gov.me)'}],['interpForm',{me:'Zahtjev – obrazac za postavljenje tumača',en:'Request form for appointment as interpreter'}],['interpList',{me:'Spisak tumača (data.gov.me)',en:'List of interpreters (data.gov.me)'}],['epart',{me:'Predlog izmjena Zakona o tumačima – eParticipacija',en:'Bill amending the Law on Interpreters – eParticipation'}]]}
-];
-const SUMS={bar:400,trustee:220.75,interp:216.6};
-const PAYLAW={
- bar:{me:['Obaveza plaćanja: čl. 50 Zakona o pripravnicima u sudovima i Državnom tužilaštvu i pravosudnom ispitu („Sl. list CG“, br. 55/16 i 57/16 – ispr.) – troškove polaganja snosi kandidat.','Iznos: 400 € (popravni pisani dio 50 €), prema obavještenju Ministarstva pravde za ispitni rok januar/februar 2026.'],
-      en:['Payment obligation: Art. 50 of the Law on Trainees in Courts and the State Prosecution and the Bar Exam (Official Gazette 55/16 and 57/16 – corr.) – the candidate bears the exam costs.','Amount: €400 (written resit €50), per the Ministry of Justice notice for the January/February 2026 session.'],src:'zpPar'},
- trustee:{me:['Osnov: Zakon o stečaju i Pravilnik o stručnom ispitu za stečajnog upravnika.','Iznos: 220,75 € – posljednji iznos koji je Ministarstvo objavilo u obavještenju o pisanom dijelu ispita.'],
-      en:['Basis: Law on Bankruptcy and the Rulebook on the professional exam for bankruptcy trustees.','Amount: €220.75 – the latest amount the Ministry published in its notice on the written part.'],src:'trusFee'},
- interp:{me:['Osnov: Zakon o tumačima („Sl. list CG“, br. 52/16 i 141/25) i Pravilnik o načinu i programu polaganja ispita za tumača („Sl. list CG“, br. 74/16 i 28/17).','Iznos: 20% prosječne bruto zarade u Crnoj Gori za prethodnu godinu.'],
-      en:['Basis: Law on Interpreters (Official Gazette 52/16 and 141/25) and the Rulebook on the manner and programme of the interpreter exam (Official Gazette 74/16 and 28/17).','Amount: 20% of the average gross wage in Montenegro for the previous year.'],src:'pscInterp'},
- notary:{me:['Osnov: Zakon o notarima („Sl. list RCG“, br. 68/05 i „Sl. list CG“, br. 49/08, 55/16 i 84/18) i Pravilnik o programu i načinu polaganja notarskog ispita.','Iznos troškova nije objavljen u dostupnim propisima – Ministarstvo ga navodi u rješenju o odobrenju polaganja.'],
-      en:['Basis: Law on Notaries (Official Gazette RMNE 68/05 and Official Gazette MNE 49/08, 55/16 and 84/18) and the Rulebook on the notary exam programme.','The cost amount is not published in the available regulations – the Ministry states it in the decision approving the exam.'],src:'notLaw'},
- bailiff:{me:['Osnov: Zakon o javnim izvršiteljima („Sl. list CG“, br. 61/11 i 22/17), čl. 65–71 – polaganje odobrava ministar rješenjem (čl. 68).','Zakon ne propisuje iznos koji plaća kandidat – ako se troškovi naplaćuju, iznos se navodi u rješenju.'],
-      en:['Basis: Law on Public Bailiffs (Official Gazette 61/11 and 22/17), Art. 65–71 – the minister approves the exam by decision (Art. 68).','The law sets no amount payable by the candidate – if costs are charged, the amount is stated in the decision.'],src:'zjiPdf'},
- trainee:{me:['Osnov: Zakon o pripravnicima u sudovima i Državnom tužilaštvu i pravosudnom ispitu, čl. 7–10, i Pravilnik o programu i načinu polaganja ispita za pripravnike („Sl. list CG“, br. 13/17).','Troškovi ispita za kandidata nisu propisani, pa se ništa ne plaća.'],
-      en:['Basis: Law on Trainees in Courts and the State Prosecution and the Bar Exam, Art. 7–10, and the Rulebook on the trainee exam (Official Gazette 13/17).','No exam costs are set for the candidate, so nothing is paid.'],src:'zpPar'}
-};
-const EPAY={me:['Elektronski dokaz o uplati: čl. 11 Zakona o administrativnim taksama („Sl. list CG“, br. 18/19, sa izmjenama) – dokaz o uplati može biti i elektronski; bliže uslove i način plaćanja propisuje Vlada (Uredba o bližim uslovima i načinu plaćanja administrativnih taksi elektronskim putem). Aplikacija ovo primjenjuje i na troškove ispita.','Elektronsko podnošenje: Zakon o elektronskoj upravi („Sl. list CG“, br. 72/19); identifikacija: Zakon o elektronskoj identifikaciji i elektronskom potpisu („Sl. list CG“, br. 31/17 i 72/19).','Podatke o kartici obrađuje banka, odnosno pružalac platnih usluga – Ministarstvo vidi samo iznos, datum i broj transakcije.'],
- en:['Electronic proof of payment: Art. 11 of the Law on Administrative Fees (Official Gazette 18/19, as amended) – proof of payment may be electronic; the Government sets the detailed conditions (Decree on electronic payment of administrative fees). The app applies this to exam costs too.','Electronic submission: Law on Electronic Administration (Official Gazette 72/19); identification: Law on Electronic Identification and Electronic Signature (Official Gazette 31/17 and 72/19).','Card details are processed by the bank or payment service provider – the Ministry sees only the amount, date and transaction number.']};
-function lawBlock(e,open){const L=PAYLAW[e.id];return '<details class="law"'+(open?' open':'')+'><summary>'+esc(t('lawH'))+'</summary><ul>'+L[lang].map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><p class="lawsub">'+esc(t('lawE'))+'</p><ul>'+EPAY[lang].map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><p class="src">'+link(L.src,t('openSrc'))+' · '+link('zatPar',t('lawZat'))+'</p></details>';}
-const WHOS={bar:['Diplomirani pravnik sa završenim pripravničkim programom ili 3–4 godine rada na pravnim poslovima','Law graduate who completed traineeship or has 3–4 years of legal work'],notary:['Diplomirani pravnik sa pravosudnim ispitom i 5 godina iskustva','Law graduate with the bar exam and 5 years of experience'],trainee:['Diplomirani pravnik (četvorogodišnji studij, VII1)','Law graduate (four-year degree, VII1)'],trustee:['Lice sa visokom stručnom spremom','Person with higher education'],bailiff:['Lice sa položenim pravosudnim ispitom','Person who passed the bar exam'],interp:['Lice sa VII1 obrazovanjem, 5 godina iskustva i potpunim znanjem jezika','Person with VII1 education, 5 years of experience and full command of the language']};
-EXAMS.forEach(e=>{const it=e.id==='interp';e.langV={me:'Crnogorski'+(it?' (znanje stranog jezika provjerava se na jeziku za koji se postavlja tumač)':''),en:'Montenegrin'+(it?' (knowledge of the foreign language is tested in that language)':'')};e.how.me.push('Polaganje ispita organizuje se na crnogorskom jeziku.'+(it?' Znanje stranog jezika provjerava se na jeziku za koji se postavlja tumač.':''));e.how.en.push('The exam is organised in the Montenegrin language.'+(it?' Knowledge of the foreign language is tested in the language of appointment.':''));});
-EXAMS.forEach(e=>{e.whoS={me:WHOS[e.id][0],en:WHOS[e.id][1]};if(e.fee&&!e.fee.unknown)e.fee.sum=SUMS[e.id];});
-const NEWS=[
- {d:'15.10.2026.',me:['Javni poziv za postavljenje tumača za albanski jezik','Ministarstvo pravde poziva kandidate za tumače za albanski jezik.'],en:['Public call for Albanian language interpreters','The Ministry of Justice invites candidates for Albanian language interpreters.'],u:'interp'},
- {d:'07.10.2026.',me:['Javni poziv za postavljenje tumača','Objavljen novi javni poziv za postavljenje tumača, na osnovu Zakona o tumačima (52/16 i 141/25).'],en:['Public call for interpreters','A new public call for appointing interpreters, under the Law on Interpreters (52/16 and 141/25).'],u:'interp'},
- {d:'07.10.2026.',me:['Javna rasprava: izmjene Zakona o tumačima','Predlog zakona o izmjenama i dopunama Zakona o tumačima bio je na javnoj raspravi do 26.10.2026.'],en:['Public consultation: Law on Interpreters','The bill amending the Law on Interpreters was open for public consultation until 26 Oct 2026.'],u:'epart'},
- {d:'04.09.2026.',me:['Usvojen novi Zakon o zaštiti podataka o ličnosti','Skupština je usvojila novi zakon usklađen sa GDPR-om; primjenjuje se od 19. marta 2027.'],en:['New Law on Personal Data Protection adopted','Parliament adopted a new GDPR-aligned law; it applies from 19 March 2027.'],u:'zzpl'},
- {d:'25.06.2026.',me:['Pravilnik o dopuni Pravilnika o radu notara','Objavljen u „Službenom listu CG“, br. 88/2026; na snazi od 03.07.2026.'],en:['Rulebook amending the Rulebook on the work of notaries','Published in Official Gazette 88/2026; in force since 3 Jul 2026.'],u:'notRule'},
- {d:'17.06.2026.',me:['Obavještenje o pravosudnom ispitu – rok septembar/oktobar 2026.','Ministarstvo pravde objavilo je obavještenje za jesenji ispitni rok.'],en:['Bar exam notice – September/October 2026 session','The Ministry of Justice published the notice for the autumn session.'],u:'barPage'},
- {d:'04.03.2026.',me:['Javni oglas za polaganje ispita za pripravnike','Ispit je održan 18. aprila 2026.; prijave su primane 15 dana od objave oglasa.'],en:['Public notice for the trainee exam','The exam was held on 18 Apr 2026; applications were accepted for 15 days after the notice.'],u:'trainAd'},
- {d:'20.02.2026.',me:['Obrazac prijave za polaganje ispita za pripravnike','Ažuriran obrazac prijave za ispit za pripravnike u sudovima i Državnom tužilaštvu.'],en:['Application form for the trainee exam','Updated application form for the exam for trainees in courts and the State Prosecution.'],u:'trainForm'},
- {d:'2026.',me:['Javni poziv: ispit za javne izvršitelje u novembru 2026.','Ministarstvo pravde organizuje ispit za javne izvršitelje u novembru 2026.'],en:['Public call: public bailiff exam in November 2026','The Ministry of Justice is holding the public bailiff exam in November 2026.'],u:'bailPage'}
-];
-const SOURCES=[
- ['Zakon o upravnom postupku (čl. 13 – pribavljanje podataka po službenoj dužnosti)','zupPar'],
- ['Zakon o centralnom registru stanovništva (Ministarstvo unutrašnjih poslova)','crsLaw'],
- ['Ministarstvo prosvjete, nauke i inovacija','mpni'],
- ['Zakon o pripravnicima u sudovima i Državnom tužilaštvu i pravosudnom ispitu (čl. 7–10 i 50)','zpPar'],
- ['Zakon o administrativnim taksama (čl. 11 – elektronski dokaz o uplati)','zatPar'],
- ['Zakon o javnim izvršiteljima (čl. 65–71)','zjiPdf'],
- ['Zakon o notarima (gov.me, 2025)','notLaw'],
- ['Tumači – troškovi ispita (Jedinstvena kontakt tačka, psc.gov.me)','pscInterp'],
- ['UNDP: Analiza pravne regulative za e-usluge (Zakon o elektronskoj upravi, Uredba o elektronskom plaćanju taksi)','undpEgov'],
- ['Pravosudni ispit – obavještenja','barPage'],
- ['Obavještenje o pravosudnom ispitu, rok januar/februar 2026. (troškovi)','barFee'],
- ['Pravilnik o programu i načinu polaganja pravosudnog ispita','barPr'],
- ['Pravilnik o programu i načinu polaganja notarskog ispita','notPr'],
- ['Pravilnik o dopuni Pravilnika o radu notara (Sl. list CG 88/2026)','notRule'],
- ['Javni oglas za polaganje ispita za pripravnike (04.03.2026.)','trainAd'],
- ['Obrazac prijave za polaganje ispita za pripravnike (2026)','trainForm'],
- ['Pravilnik o stručnom ispitu za stečajnog upravnika','trusPr'],
- ['Predlog pravilnika o stručnom ispitu za stečajnog upravnika (2024)','trusNew'],
- ['Obavještenje o pisanom dijelu ispita za stečajne upravnike (troškovi)','trusFee'],
- ['Javni izvršitelji – Ministarstvo pravde','bailPage'],
- ['Tumači – Ministarstvo pravde','interp'],
- ['Zahtjev – obrazac za postavljenje tumača (2025)','interpForm'],
- ['Obavještenje o ispitu za tumače (troškovi, 2025)','interpFee'],
- ['Spisak tumača – data.gov.me','interpList'],
- ['eParticipacija – Predlog izmjena Zakona o tumačima','epart'],
- ['Predlog Zakona o zaštiti podataka o ličnosti (2026)','zzpl'],
- ['Zakon o administrativnim taksama (čl. 11 – elektronski dokaz o uplati)','zat'],
- ['Ministarstvo pravde – gov.me/mpa','mpa']
-];
-const $=id=>document.getElementById(id);
-const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let lang='me',cyr=false,scriptPref=false;try{const l=localStorage.getItem('lawapp-lang');if(l==='me'||l==='en')lang=l;if(l==='cy'){lang='me';cyr=true;}scriptPref=localStorage.getItem('lawapp-script')==='cy'||cyr;}catch(e){}
-let sz=0;try{const v=localStorage.getItem('lawapp-size');sz=v==='lg'?1:Math.max(0,Math.min(2,parseInt(v,10)||0));}catch(e){}
-const t=(k,v)=>{let s=T[lang][k]||T.me[k]||k;if(v)for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s;};
-/* each tester has their own store */
-function loadDB(){try{const r=localStorage.getItem('lawapp-v5');if(r){const d=JSON.parse(r);if(d&&d.testers)return d;}}catch(e){}return {cur:null,testers:{}};}
-let DB=loadDB();
-let S=DB.cur&&DB.testers[DB.cur]?DB.testers[DB.cur]:null;if(!S)DB.cur=null;
-const save=()=>{try{localStorage.setItem('lawapp-v5',JSON.stringify(DB));}catch(e){}};
-const PREV={};/* object URLs for photo previews, session only */
-let authMode='in';
-let viewOnly=false,cur=null,stack=['download'],tab=null,examId=null,returnTo=null;
-const exam=id=>EXAMS.find(e=>e.id===id);
-const needsPay=e=>!!(e.fee&&!e.fee.unknown);
-const decisionFee=e=>!!(e.fee&&e.fee.unknown);
-const feeOf=a=>{const e=exam(a.exam);return needsPay(e)?e.fee.sum:(a.feeSum||0);};
-const owes=a=>{const e=exam(a.exam);return (needsPay(e)||(decisionFee(e)&&!!a.feeSum))&&!a.files.pay&&!a.paid;};
-const STEPS=e=>['s1','s2','s3'].concat(needsPay(e)?['pay']:[]).concat(['s4']);
-const now=()=>{const d=new Date(),p=n=>(n<10?'0':'')+n;return p(d.getDate())+'.'+p(d.getMonth()+1)+'.'+d.getFullYear()+'. '+p(d.getHours())+':'+p(d.getMinutes());};
-const link=(k,label)=>'<a href="'+SRC[k]+'" target="_blank" rel="noopener">'+esc(label)+'</a>';
-const linkLabel=k=>/gov\.me\//.test(SRC[k])&&!/euprava|data\.gov/.test(SRC[k])?t('open'):t('openSrc');
-function toast(m){const x=$('toast');x.textContent=m;x.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>x.classList.remove('on'),2800);}
-const firstName=n=>String(n||'').trim().split(/\s+/)[0];
-
-function upload(key,label,files,app,accept){
-  const f=files[key],pk=(app||'cur')+':'+key,img=PREV[pk];
-  const id='fi-'+(app||'c')+'-'+key;
-  return '<div class="up" id="u-'+(app?app+'-':'')+key+'"><div class="t">'+esc(label)+'</div><div class="f"><input type="file" id="'+id+'" data-file="'+key+'"'+(app?' data-app="'+esc(app)+'"':'')+' accept="'+(accept||'.pdf,.jpg,.jpeg,.png')+'"><label class="pick" for="'+id+'">'+esc(t('choose'))+'</label><button type="button" class="link" data-sample="'+key+'"'+(app?' data-app="'+esc(app)+'"':'')+'>'+esc(t('useSample'))+'</button></div><div class="name'+(f?' ok':'')+'">'+(f?'✓ '+esc(f):esc(t('noFile')))+'</div>'+(f&&img?'<img src="'+img+'" alt="'+esc(label)+': '+esc(f)+'">':'')+'</div>';
-}
-function feeRows(e){
-  const f=e.fee,row=(k,v,cls)=>'<div><dt>'+esc(t(k))+'</dt><dd'+(cls?' class="'+cls+'"':'')+'>'+v+'</dd></div>';
-  if(f.unknown)return row('payAmt',esc(t('feeUnknown')))+row('payTo',esc(t('payToV')))+row('payBasis',link(f.src,f.srcL[lang]));
-  return row('payAmt',esc(f.amt[lang]))+row('payTo',esc(t('payToV')))+row('payAcct','<span class="acct">'+ACCT+'</span><button type="button" class="copy" data-copy>'+esc(t('copy'))+'</button>')+row('payFor',esc(t('payForV',{exam:e.name[lang]})))+row('payDue',esc(f.due[lang]))+row('payBasis',link(f.src,f.srcL[lang]));
-}
-function examInfo(e){
-  const cost=e.fee?(e.fee.unknown?t('feeUnknown'):e.fee.amt[lang]+' – '+t('payAcct').toLowerCase()+' '+ACCT+' ('+t('payToV')+'). '+t('payDue')+': '+e.fee.due[lang].toLowerCase()+'.'):t('sNoFee')+'.';
-  return '<h3>'+esc(t('who'))+'</h3><p>'+esc(e.who[lang])+'</p>'+
-   '<h3>'+esc(t('how'))+'</h3><ul>'+e.how[lang].map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'+
-   '<h3>'+esc(t('costH'))+'</h3><p>'+esc(cost)+'</p>'+lawBlock(e,false)+
-   '<h3>'+esc(t('docsH'))+'</h3><p class="regtag" style="display:inline-block">✓ '+esc(t('regNote'))+'</p><ul><li>'+esc(t('diplomaDoc'))+'</li>'+e.docs[lang].map((x,i)=>'<li>'+esc(x)+((e.opt||[]).includes(i)?' '+esc(t('optL')):'')+'</li>').join('')+(e.fee&&!e.fee.unknown?'<li>'+esc(t('payDoc'))+'</li>':'')+'</ul>'+
-   '<h3>'+esc(t('regsH'))+'</h3><ul>'+e.regs[lang].map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'+
-   '<p class="src">'+esc(t('check2'))+' '+link(e.links[0][0],t('open'))+'</p>';
-}
-function tabHtml(e){
-  if(tab==='lit')return '<p>'+esc(t('litP'))+'</p><ul>'+e.links.map(l=>'<li>'+link(l[0],l[1][lang])+'</li>').join('')+'</ul>';
-  if(tab==='con')return '<dl><dt>'+esc(t('conH'))+'</dt><dd>'+esc(t('conAddr'))+'</dd><dt>'+esc(t('conMail'))+'</dt><dd>kabinet@mpa.gov.me</dd><dt>'+esc(t('conWeb'))+'</dt><dd>'+link('mpa','gov.me/mpa')+'</dd></dl>';
-  return t('faqTxt');
-}
-function fmtDate(iso){if(!iso)return '';const p=iso.split('-');return p[2]+'.'+p[1]+'.'+p[0]+'.';}
-function rv(label,html,go){return '<div class="rv"><div>'+esc(label)+':<br>'+html+'</div>'+(go&&!viewOnly?'<button type="button" class="link" data-change="'+go+'">'+esc(t('change'))+'</button>':'')+'</div>';}
-
-const ST={received:['stReceived','info',2],review:['stReview','info',2],needs:['stNeeds','act',2],complete:['stComplete','info',3],approved:['stApproved','ok',4],rejected:['stRejected','no',3],scheduled:['stScheduled','ok',5]};
-const cap=x=>x.charAt(0).toUpperCase()+x.slice(1);
-const plusDays=n=>{const d=new Date();d.setDate(d.getDate()+n);while(n>9&&(d.getDay()===0||d.getDay()===6))d.setDate(d.getDate()+1);const p=x=>(x<10?'0':'')+x;return p(d.getDate())+'.'+p(d.getMonth()+1)+'.'+d.getFullYear()+'.';};
-function migrate(a){if(a.st)return;const m=['received','received','review','approved','scheduled'];a.st=m[Math.min(a.stage||1,4)];a.msgs=[{k:'mReceived',at:a.sent||now(),p:{}}];if(a.st==='scheduled'&&!a.examAt)a.examAt={date:plusDays(21),time:'09:00'};}
-function needDocs(a){return (a.needs||[]).map(n=>{const e=exam(a.exam);const lbl=n.k==='diploma'?t('diplomaDoc'):e.docs[lang][+n.k.slice(1)]||'';return {key:n.fix,label:lbl,reason:t(n.r)};});}
-function msgText(a,m){const e=exam(a.exam);const p=Object.assign({no:a.no||'',due:a.due||'',reason:t('rejReason'),place:t('exPlace'),sum:a.feeSum?money(a.feeSum):''},a.examAt||{},m.p||{});if(m.k==='mNeeds')p.docs=needDocs(a).map(d=>d.label+' ('+d.reason+')').join('; ');return t(m.k,p);}
-function setSt(a,st,k){a.st=st;a.msgs=a.msgs||[];a.msgs.push({k:k,at:now(),p:{}});a.unread=true;save();toast(t('newMsg',{st:t(ST[st][0])}));}
-const REGP={jmb:'1205994 21• •••',jmbFull:'120599421••••',dob:'1994-05-12',pob:'Podgorica',addr:'Bulevar Svetog Petra Cetinjskog 15, 81000 Podgorica',idNo:'•••••4821',idExp:'14.03.2031.'};
-const REGD={lvl:'VII1 (240 ECTS)',date:'15.07.2017.',no:'PF-0458/2017'};
-let regState={mup:'wait',dip:'wait'};
-const rrow=(k,v)=>'<div class="r"><dt>'+esc(t(k))+'</dt><dd>'+esc(v)+'</dd></div>';
-function mupRows(){return rrow('kName',(cur&&cur.fname)||(S?S.name:''))+rrow('kJmb',REGP.jmb)+rrow('kDob',fmtDate(REGP.dob))+rrow('kPob',REGP.pob)+rrow('kAddr',REGP.addr)+rrow('kId',t('kIdV',{no:REGP.idNo,exp:REGP.idExp}))+rrow('kCit',t('kCitV'));}
-function dipRows(){return rrow('kInst',t('dInst'))+rrow('kProg',t('dProg'))+rrow('kTitle',t('dTitle'))+rrow('kLvl',REGD.lvl)+rrow('kDate',REGD.date)+rrow('kNo',REGD.no);}
-const ICON_ID='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#14315f" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="12" r="2.5"/><path d="M13 10h6M13 14h4"/></svg>';
-const ICON_DIP='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#14315f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg>';
-function regCard(key,st,rows){const ok=st==='ok';const stTxt=st==='load'?'<span class="spin dark" aria-hidden="true"></span>'+esc(t('rLoad')):(ok?esc(t('rOk')):esc(t('rWait')));
-  return '<section class="regc'+(ok?' ok':'')+'"><div class="top"><span class="ic">'+(key==='r1'?ICON_ID:ICON_DIP)+'</span><span><h3>'+esc(t(key))+'</h3><small>'+esc(t(key+'o'))+'</small></span><span class="st" role="status">'+stTxt+'</span></div>'+(ok?'<dl>'+rows+'</dl>':'<p class="hint" style="margin:8px 0 0">'+esc(t(key+'d'))+'</p>')+'</section>';}
-function renderFetch(){$('regCards').innerHTML=regCard('r1',regState.mup,mupRows())+regCard('r2',regState.dip,dipRows());const done=regState.mup==='ok'&&regState.dip==='ok',busy=regState.mup==='load'||regState.dip==='load';$('fGo').textContent=t(done?'fCont':'fGo');$('fGo').disabled=busy;}
-function applyReg(){const e=exam(cur.exam);cur.reg=true;cur.fname=cur.fname||(S?S.name:'');cur.dob=REGP.dob;cur.pob=REGP.pob;cur.addr=REGP.addr;cur.jmb=REGP.jmbFull;if(!cur.dipManual)cur.files.diploma=t('fromDip')+' · '+REGD.no;cur.regDocs={};if(e.id==='interp')cur.regDocs.o1=1;persistDraft();}
-let detailId=null,payCtx=null,pcState='form';
-const money=n=>lang==='en'?'€'+n.toFixed(2):n.toFixed(2).replace('.',',')+' €';
-function rcpt(p,e){const row=(k,v)=>'<div><dt>'+esc(t(k))+'</dt><dd>'+esc(v)+'</dd></div>';return '<dl class="rcpt"><h3>✓ '+esc(t('rcptH'))+'</h3>'+row('payAmt',money(p.sum))+row('payTo',t('payToV'))+row('payFor',t('payForV',{exam:e.name[lang]}))+row('rcptDate',p.at)+row('rcptTx',p.tx)+row('rcptMethod',t('rcptCard'))+'<p class="hint" style="margin:4px 0 8px">'+esc(t('rcptNote'))+'</p></dl>';}
-function payTarget(){return payCtx&&payCtx.app?S.apps.find(x=>x.id===payCtx.app):cur;}
-function renderPay(){
-  const a=payTarget();if(!a)return;const e=exam(a.exam),sum=feeOf(a);
-  $('pcH').textContent=t(pcState==='done'?'pcOkH':'pcH');
-  if(pcState==='done'&&a.paid){$('pcBody').innerHTML='<div class="okmark" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><p>'+esc(t('pcOkP'))+'</p>'+rcpt(a.paid,e)+'<div class="actions"><button type="button" class="btn" id="pcDone">'+esc(t('pcCont'))+'</button></div>';return;}
-  const busy=pcState==='busy';
-  $('pcBody').innerHTML='<div class="paybox"><span class="hint" style="margin:0">'+esc(t('pcSum'))+'</span><p class="sum">'+esc(money(sum))+'</p><p style="margin:0">'+esc(t('payTo'))+': <b>'+esc(t('payToV'))+'</b><br>'+esc(t('payFor'))+': '+esc(t('payForV',{exam:e.name[lang]}))+'</p></div>'+
-   '<div class="cardmock" role="group" aria-label="'+esc(t('pcTest'))+'"><span class="tagt">'+esc(t('pcTest'))+'</span><span class="lbl2">'+esc(t('pcNum'))+'</span><div class="num">4242 4242 4242 4242</div><div class="row3"><span><span class="lbl2">'+esc(t('pcExp'))+'</span>12/29</span><span><span class="lbl2">CVC</span>•••</span><span><span class="lbl2">'+esc(t('pcName'))+'</span>'+esc(S?S.name:'')+'</span></div></div>'+
-   lawBlock(e,false)+'<p class="concept">'+esc(t('pcConcept'))+'</p>'+
-   '<div class="actions"><button type="button" class="btn" id="pcGo"'+(busy?' disabled aria-busy="true"':'')+'>'+(busy?'<span class="spin" aria-hidden="true"></span>'+esc(t('pcWait')):esc(t('pcGo',{sum:money(sum)})))+'</button><button type="button" class="link" data-back>'+esc(t('pcCancel'))+'</button></div>';
-}
-
-function renderDetail(){
-  const a=S&&S.apps.find(x=>x.id===detailId);if(!a){$('adBody').innerHTML='';return;}
-  migrate(a);const e=exam(a.exam),st=ST[a.st],tp=st[1],stage=st[2];
-  $('adH').textContent=e.name[lang];
-  $('adMeta').textContent=t('refShort')+' '+(a.no||'')+' · '+t('sentAt')+': '+(a.sent||'');
-  const descK='d'+cap(a.st);
-  let h='<section class="stb '+tp+'" aria-live="polite"><h2>'+esc(t(st[0]))+'</h2><p>'+esc(t(descK,{due:a.due||'',reason:t('rejReason')}))+'</p></section>';
-  // progress
-  const ps=[['p1','p1s'],['p2','p2s'],['p3','p3s'],['p4','p4s']];
-  h+='<ol class="steps4">'+ps.map((p,i)=>{const n=i+1;let c='';
-    if(n<stage||(a.st==='scheduled'))c='s-done';else if(n===stage)c='s-now';
-    if(a.st==='needs'&&n===2)c='s-warn';if(a.st==='rejected'&&n===3)c='s-fail';if(a.st==='rejected'&&n===4)c='';
-    return '<li class="'+c+'"><b>'+esc(t(p[0]))+'</b><small>'+esc(t(p[1]))+'</small></li>';}).join('')+'</ol>';
-  // needs
-  if(a.st==='needs'){
-    h+='<h2>'+esc(t('fixH'))+'</h2>'+needDocs(a).map(d=>upload(d.key,d.label+' – '+d.reason,a.files,a.id)).join('')+'<button type="button" class="btn" data-fixsend="'+esc(a.id)+'">'+esc(t('fixSend'))+'</button>';
-  }
-  // exam card
-  if(a.st==='scheduled'&&a.examAt){
-    const pay=owes(a);
-    h+='<section class="examcard"><h2 style="margin:0">'+esc(t('exH'))+'</h2><p class="big-d">'+esc(a.examAt.date)+' · '+esc(a.examAt.time)+'</p><p style="margin:0"><b>'+esc(t('exWhere'))+':</b> '+esc(t('exPlace'))+'</p><p style="margin:8px 0 0"><b>'+esc(t('exBring'))+':</b></p><ul>'+T[lang].exBringL.map(x=>'<li>'+esc(x)+'</li>').join('')+(pay?'<li>'+esc(t('exBringPay'))+'</li>':'')+'</ul><button type="button" class="btn secondary" style="margin-top:10px" data-copyexam="'+esc(a.id)+'">'+esc(t('exCopy'))+'</button></section>';
-  }
-  // payment
-  if(decisionFee(e)&&!a.feeSum&&['received','review','complete'].includes(a.st)){
-    h+='<section class="callout"><b>'+esc(t('payDecH'))+'</b><span>'+esc(t('payDecWait'))+'</span>'+lawBlock(e,false)+'</section>';
-  }
-  if((needsPay(e)||(decisionFee(e)&&a.feeSum))&&a.st!=='rejected'&&a.st!=='needs'){
-    if(decisionFee(e)&&!a.paid&&!a.files.pay)h+='<h2>'+esc(t('payDecH'))+'</h2><p style="margin:0 0 8px">'+esc(t('payDecP',{sum:money(a.feeSum)}))+'</p>'+lawBlock(e,false);
-    h+=a.paid?rcpt(a.paid,e):(a.files.pay?'<p class="meta" style="color:var(--ok);font-weight:700">✓ '+esc(t('payAdded'))+' '+esc(a.files.pay)+'</p>':(decisionFee(e)?'':'<h2>'+esc(t('payH'))+'</h2><p style="color:var(--bad);font-weight:700;margin:0 0 8px">'+esc(t('payNeed'))+'</p>')+'<button type="button" class="btn" style="margin:0 0 10px" data-paynow data-app="'+esc(a.id)+'">'+esc(t('payCardBtn',{sum:money(feeOf(a))}))+'</button><p style="margin:0 0 6px">'+esc(t('payOr'))+'</p>'+upload('pay',t('payDoc'),a.files,a.id,'image/*,.pdf'));
-  }
-  // messages
-  const ms=(a.msgs||[]).slice().reverse();
-  h+='<h2>'+esc(t('msgH'))+'</h2><ul class="msgs">'+ms.map((m,i)=>'<li'+(i===0&&a.unreadShown?' class="new"':'')+'><time>'+esc(m.at)+'</time>'+esc(msgText(a,m))+'<small>'+esc(t('msgVia'))+'</small></li>').join('')+'</ul>';
-  h+='<button type="button" class="btn secondary" data-view="'+esc(a.id)+'">'+esc(t('view'))+'</button>';
-  // demo
-  const opts={received:[['review','sReview']],review:[['needs','sNeeds'],['complete','sComplete']],needs:[],complete:[['approved','sApprove'],['rejected','sReject']],approved:[['scheduled','sSchedule']],rejected:[],scheduled:[]}[a.st]||[];
-  let feeForm='';
-  if(a.st==='complete'&&decisionFee(e)){const i=opts.findIndex(o=>o[0]==='approved');if(i>=0)opts.splice(i,1);feeForm='<div class="field" style="margin:0"><label class="lbl" for="simFee">'+esc(t('simFeeL'))+'</label><input type="text" inputmode="decimal" id="simFee" placeholder="npr. 150"></div><button type="button" class="btn secondary" data-simto="approved" data-app="'+esc(a.id)+'">'+esc(t('sApproveFee'))+'</button>';}
-  if(opts.length||feeForm)h+='<details class="demo"'+(feeForm?' open':'')+'><summary>'+esc(t('demoH'))+'</summary><p class="hint" style="margin:0 0 6px">'+esc(t('demoP'))+'</p><div class="btns">'+feeForm+opts.map(o=>'<button type="button" class="btn secondary" data-simto="'+o[0]+'" data-app="'+esc(a.id)+'">'+esc(t(o[1]))+'</button>').join('')+'</div></details>';
-  $('adBody').innerHTML=h;
-}
-function render(){
-  document.documentElement.lang=lang==='en'?'en':(cyr?'cnr-Cyrl':'cnr');
-  document.documentElement.classList.toggle('lg1',sz===1);document.documentElement.classList.toggle('lg2',sz===2);
-  document.title=lang==='en'?'Law app prototype':'Law app prototip';
-  document.querySelectorAll('[data-t]').forEach(el=>{el.textContent=t(el.dataset.t);});
-  document.querySelectorAll('[data-h]').forEach(el=>{el.innerHTML=t(el.dataset.h);});
-  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));$('mneBtn').classList.toggle('on',lang==='me');document.querySelectorAll('[data-script]').forEach(b=>b.setAttribute('aria-checked',lang==='me'&&(b.dataset.script==='cy')===cyr));$('mneBtn').setAttribute('aria-label',lang==='en'?'Montenegrin – choose script':(cyr?'Црногорски – изабери писмо':'Crnogorski – izaberi pismo'));$('smH').textContent=lang==='en'?'Script':(cyr?'Писмо':'Pismo');
-  document.querySelectorAll('.back').forEach(b=>b.setAttribute('aria-label',t('back')));
-  document.querySelector('.brand').setAttribute('aria-label',t('home'));
-  $('srBtn').setAttribute('aria-label',t('sr'));
-  $('szBtn').setAttribute('aria-label',t('sz'));$('szBtn').title=t('sz');$('szDown').setAttribute('aria-label',t('szDown'));$('szDown').title=t('szDown');$('szGrp').setAttribute('aria-label',t('szGrp'));$('szBtn').disabled=sz>=2;$('szDown').disabled=sz<=0;$('srBtn').title=t('sr');
-  $('footNav').setAttribute('aria-label',lang==='en'?'Legal information':'Pravne informacije');
-  document.querySelector('.seg').setAttribute('aria-label',lang==='en'?'Language':'Jezik');
-  /* testers */
-  const ids=Object.keys(DB.testers);
-  const up=authMode==='up';$('fIn').hidden=up;$('fUp').hidden=!up;$('authH').textContent=t(up?'aUpH':'aInH');$('authP').textContent=t(up?'aUpP':'aInP');
-  $('tabIn').setAttribute('aria-selected',!up);$('tabUp').setAttribute('aria-selected',up);
-  document.querySelectorAll('[data-eye]').forEach(b=>{const sh=$(b.dataset.eye).type==='text';b.setAttribute('aria-pressed',sh);b.setAttribute('aria-label',t(sh?'aHide':'aShow'));});
-  const apps=S?S.apps:[];
-  if(S){$('homeH').textContent=t('welcome',{name:firstName(S.name)});$('whoName').textContent=S.name;}
-  const prog=apps.filter(a=>a.status==='draft').length,pend=apps.filter(a=>a.status==='sent').length;
-  $('bProg').textContent=prog||'';$('bNews').textContent=S&&!S.seenNews?NEWS.length:'';
-  $('examList').innerHTML=EXAMS.map(e=>'<button type="button" class="exam" data-exam="'+e.id+'"><span>'+esc(e.name[lang])+'</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>').join('');
-  if(examId){
-    const e=exam(examId);
-    $('examTitle').textContent=e.name[lang];
-    const row=(k,v)=>'<div><dt>'+esc(t(k))+'</dt><dd>'+esc(v)+'</dd></div>';
-    $('svcBody').innerHTML=row('sOrg',t('conH'))+row('sWho',e.whoS[lang])+row('sHow',t('sHowV'))+row('sId',t('sIdV'))+row('sReg',t('sRegV'))+row('sLang',e.langV[lang])+row('sDead',e.dl[lang])+row('sFee',e.fee?(e.fee.unknown?t('feeUnknown'):e.fee.amt[lang]):t('sNoFee'))+row('sRes',e.res[lang]);
-    $('a-dead').innerHTML=examInfo(e);
-    $('tabPanel').hidden=!tab;if(tab)$('tabPanel').innerHTML=tabHtml(e);
-    document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-expanded',b.dataset.tab===tab));
-  }
-  if(cur){
-    const e=exam(cur.exam),st=STEPS(e);
-    document.querySelectorAll('.stepper').forEach(el=>{const i=st.indexOf(el.closest('.screen').id)+1;if(i<1)return;el.innerHTML='<span>'+esc(t('step',{n:i,m:st.length}))+'</span><div class="dots" aria-hidden="true">'+st.map((_,j)=>'<i'+(j<i?' class="on"':'')+'></i>').join('')+'</div>';});
-    document.querySelectorAll('.examName').forEach(p=>p.textContent=e.name[lang]);
-    $('fname').value=cur.fname||'';$('dob').value=cur.dob||'';$('pob').value=cur.pob||'';$('addr').value=cur.addr||'';
-    $('mail').value=cur.mail||'';$('tel').value=cur.tel||'';$('ckPriv').checked=!!cur.ckPriv;$('ckTrue').checked=!!cur.ckTrue;
-    renderFetch();
-    {const fromReg=!!(cur.reg&&!cur.dipManual);const p1=document.querySelector('#s2 [data-t=diplomaP]'),p2=document.querySelector('#s2 [data-t=fileHint]');if(p1)p1.hidden=fromReg;if(p2)p2.hidden=fromReg;}
-    ['fname','dob','pob','addr'].forEach(id=>{$(id).readOnly=!!cur.reg;});
-    $('s1Reg').innerHTML=cur.reg?'<span class="regtag">✓ '+esc(t('fromMup'))+'</span><p class="hint" style="margin:0 0 10px">'+esc(t('regLocked'))+'</p><section class="regc ok" style="margin-bottom:14px"><dl style="margin:0">'+rrow('kJmb',REGP.jmb)+rrow('kId',t('kIdV',{no:REGP.idNo,exp:REGP.idExp}))+rrow('kCit',t('kCitV'))+'</dl></section>':'';
-    $('upDiploma').innerHTML=(cur.reg&&!cur.dipManual)?'<span class="regtag">✓ '+esc(t('fromDip'))+'</span><p style="margin:0 0 8px">'+esc(t('dipReg'))+'</p><section class="regc ok"><div class="top"><span class="ic">'+ICON_DIP+'</span><span><h3>'+esc(t('r2'))+'</h3><small>'+esc(t('r2o'))+'</small></span></div><dl>'+dipRows()+'</dl></section><button type="button" class="link" data-dipmanual>'+esc(t('dipManual'))+'</button>':upload('diploma',t('diploma'),cur.files)+(cur.reg?'<button type="button" class="link" data-dipreg>'+esc(t('dipBack'))+'</button>':'');
-    $('upOther').innerHTML=e.docs[lang].map((d,i)=>(cur.regDocs&&cur.regDocs['o'+i])?'<section class="regc ok"><span class="regtag">✓ '+esc(t('fromMup'))+'</span><h3>'+esc(d)+'</h3><p class="hint" style="margin:4px 0 0">'+esc(t('citReg'))+'</p></section>':upload('o'+i,d+((e.opt||[]).includes(i)?' '+t('optL'):''),cur.files)).join('');
-    if(needsPay(e)){
-      $('payBox').innerHTML=feeRows(e);
-      $('pwCard').checked=cur.payWhen==='card';$('pwNow').checked=cur.payWhen==='now';$('pwLater').checked=cur.payWhen==='later';
-      $('payCardBox').innerHTML=cur.payWhen==='card'?(cur.paid?rcpt(cur.paid,e):'<button type="button" class="btn" data-paynow>'+esc(t('payCardBtn',{sum:money(e.fee.sum)}))+'</button>'):'';
-      $('upPay').innerHTML=cur.payWhen==='now'?upload('pay',t('payDoc'),cur.files,null,'image/*,.pdf'):'';
-      $('payHintP').hidden=cur.payWhen!=='now';$('payLaw').innerHTML=lawBlock(e,false);
-    }
-    const payRow=needsPay(e)?rv(t('payH'),cur.paid?'<b>'+esc(t('paidCard'))+' – '+esc(money(cur.paid.sum))+'</b><br>'+esc(cur.paid.tx):(cur.files.pay?'<b>'+esc(cur.files.pay)+'</b>':esc(t('payLaterShort'))),cur.paid?null:'pay'):'';
-    $('rvBody').innerHTML=
-      (cur.no?rv(t('refL'),'<b>'+esc(cur.no)+'</b>',null):'')+rv(t('exam'),'<b>'+esc(e.name[lang])+'</b>',null)+
-      rv(t('personal'),(cur.reg?'<span class="regtag">✓ '+esc(t('fromMup'))+'</span><br>':'')+'<b>'+esc(cur.fname)+'</b><br>'+(cur.reg?esc(t('kJmb'))+': '+esc(REGP.jmb)+'<br>':'')+esc(fmtDate(cur.dob))+', '+esc(cur.pob)+'<br>'+esc(cur.addr),cur.reg?null:'s1')+
-      rv(t('diploma'),(cur.reg&&!cur.dipManual)?'<span class="regtag">✓ '+esc(t('fromDip'))+'</span><br><b>'+esc(t('dInst'))+'</b><br>'+esc(t('dTitle'))+' · '+esc(REGD.lvl)+' · '+esc(REGD.no):esc(cur.files.diploma||''),(cur.reg&&!cur.dipManual)?null:'s2')+
-      rv(t('other'),e.docs[lang].map((d,i)=>esc(d)+': <b>'+esc((cur.regDocs&&cur.regDocs['o'+i])?t('fromMup'):(cur.files['o'+i]||'–'))+'</b>').join('<br>'),'s3')+
-      payRow+rv(t('contact'),'<b>'+esc(cur.mail)+'</b><br>'+esc(cur.tel),'s4');
-    $('submit').hidden=viewOnly;$('rvDraft').hidden=viewOnly;$('rvH').textContent=viewOnly?t('yourApp'):t('check');
-    $('doneRef').textContent=cur.no||'';$('doneP').textContent=t('doneP',{exam:e.name[lang],mail:cur.mail||''});
-    const dec=decisionFee(e);$('donePay').hidden=!((needsPay(e)&&!cur.files.pay)||dec);$('donePay').querySelector('b').textContent=t(dec?'payDecH':'payRemH');$('donePayP').textContent=dec?t('payDecRem'):t('payRemP',{exam:e.name[lang].toLowerCase()});
-  }
-  $('newsList').innerHTML=NEWS.map(n=>'<article class="news"><time>'+n.d+'</time><h3>'+esc(n[lang][0])+'</h3><p>'+esc(n[lang][1])+'</p><p class="src">'+link(n.u,linkLabel(n.u))+'</p></article>').join('');
-  $('srcList').innerHTML='<ul>'+SOURCES.map(s=>'<li>'+link(s[1],s[0])+'</li>').join('')+'</ul><p class="stamp">'+esc(t('srcNote'))+'</p>';
-  const drafts=apps.filter(a=>a.status==='draft');
-  $('progList').innerHTML=drafts.length?drafts.map(a=>{const n=STEPS(exam(a.exam)).length,s=Math.min(a.step,n);return '<div class="card draft"><span class="tag draft">'+esc(t('tagDraft'))+'</span><h3>'+esc(exam(a.exam).name[lang])+'</h3><p class="meta">'+esc(t('savedAt'))+': '+esc(a.saved)+' · '+esc(t('step',{n:s,m:n}))+'</p><div class="bar2"><i style="width:'+Math.round(s/n*100)+'%"></i></div><div class="row2"><button type="button" class="btn" data-resume="'+esc(a.id)+'">'+esc(t('continueApp'))+'</button><button type="button" class="btn secondary" style="flex:0 0 auto;width:auto" data-del="'+esc(a.id)+'">'+esc(t('del'))+'</button></div></div>';}).join(''):'<p class="empty">'+esc(t('noProg'))+'</p>';
-  const sent=apps.filter(a=>a.status==='sent');sent.forEach(migrate);
-  $('pendList').innerHTML=sent.length?sent.slice().reverse().map(a=>{
-    const e=exam(a.exam),st=ST[a.st];
-    const nx=t('nx'+cap(a.st),{due:a.due||'',date:a.examAt?a.examAt.date:'',time:a.examAt?a.examAt.time:''});
-    return '<div class="pcard '+(st[1]==='act'?'act':st[1]==='ok'?'ok':'')+'"><span class="pill '+st[1]+'">'+esc(t(st[0]))+'</span><h3>'+(a.unread?'<span class="dot" aria-label="'+esc(t('unread'))+'"></span>':'')+esc(e.name[lang])+'</h3><p class="meta">'+esc(t('refShort'))+' '+esc(a.no||'')+' · '+esc(t('sentAt'))+': '+esc(a.sent)+'</p><p class="next">'+esc(nx)+'</p><button type="button" class="btn'+(st[1]==='act'?'':' secondary')+'" data-open="'+esc(a.id)+'">'+esc(t('openApp'))+'</button></div>';
-  }).join(''):'<p class="empty">'+esc(t('noPend'))+'</p>';
-  /* home alerts */
-  const alerts=[];sent.forEach(a=>{const e=exam(a.exam);
-    if(a.st==='needs')alerts.push([a.id,t('alertNeeds',{exam:e.name[lang].toLowerCase(),due:a.due||''})]);
-    else if(a.st==='scheduled'&&a.examAt)alerts.push([a.id,t('alertSched',{exam:e.name[lang].toLowerCase(),date:a.examAt.date,time:a.examAt.time})]);
-    if(owes(a)&&a.st!=='rejected'&&a.st!=='needs')alerts.push([a.id,t('alertPay',{exam:e.name[lang].toLowerCase()})]);});
-  $('homeAlert').innerHTML=alerts.slice(0,2).map(x=>'<div class="homealert" role="status"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#b3261e" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg><div>'+esc(x[1])+'<br><button type="button" class="btn" data-open="'+esc(x[0])+'">'+esc(t('openApp'))+'</button></div></div>').join('');
-  const unr=sent.filter(a=>a.unread).length;$('bPend').textContent=unr||'';
-  if(detailId)renderDetail();
-  if(payCtx)renderPay();
-  if(typeof cyPass==='function')cyPass();
-}
-
-function show(id){
-  stopSpeech();
-  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
-  if(id==='news'&&S){S.seenNews=true;save();}
-  render();
-  const s=$(id);s.classList.add('active');window.scrollTo(0,0);
-  const h=s.querySelector('h1');if(h){try{h.focus({preventScroll:true});}catch(e){h.focus();}}
-}
-const go=id=>{if(id!=='review')viewOnly=false;stack.push(id);show(id);};
-const back=()=>{if(stack[stack.length-1]==='paycard'&&pcState!=='busy'){payCtx=null;pcState='form';}returnTo=null;if(viewOnly&&stack[stack.length-1]==='review')viewOnly=false;if(stack.length>1)stack.pop();show(stack[stack.length-1]);};
-let pendingExam=null;
-function openExam(id){examId=id;tab=null;$('a-dead').hidden=true;$('accBtn').setAttribute('aria-expanded','false');stack=['home','exams'];go('exam');}
-const home=()=>{returnTo=null;viewOnly=false;if(!S){stack=['tester'];show('tester');return;}stack=['home'];show('home');if(pendingExam){const id=pendingExam;pendingExam=null;openExam(id);}};
-const HASHX={bar:'bar',notary:'notary',trainee:'trainee',trustee:'trustee',bailiff:'bailiff',interpreter:'interp'};
-function routeHash(){const id=HASHX[location.hash.slice(1)];if(!id)return;if(S){openExam(id);}else{pendingExam=id;}}
-window.addEventListener('hashchange',routeHash);
-function persistDraft(){if(!cur||!S)return;cur.saved=now();const i=S.apps.findIndex(a=>a.id===cur.id);if(i<0)S.apps.push(cur);else S.apps[i]=cur;save();}
-function advance(from){
-  const st=STEPS(exam(cur.exam)),i=st.indexOf(from);
-  cur.step=Math.max(cur.step||1,Math.min(i+2,st.length));
-  persistDraft();
-  if(returnTo){const r=returnTo;returnTo=null;const k=stack.lastIndexOf(r);if(k>=0){stack.length=k+1;show(r);return;}}
-  go(i+1<st.length?st[i+1]:'review');
-}
-function mark(el,bad){if(bad)el.setAttribute('aria-invalid','true');else el.removeAttribute('aria-invalid');}
-function check(list){let first=null;list.forEach(([el,ok])=>{mark(el,!ok);if(!ok&&!first)first=el;});if(first)first.focus();return !first;}
-function needFiles(keys){let first=null;keys.forEach(k=>{const box=$('u-'+k),ok=!!cur.files[k];box.classList.toggle('bad',!ok);const n=box.querySelector('.name');if(!ok){n.textContent=t('needFile');n.className='name no';}if(!ok&&!first)first=box.querySelector('label.pick');});if(first)first.focus();return !first;}
-function setFile(app,key,name,file){
-  const pk=(app||'cur')+':'+key;
-  if(PREV[pk]){try{URL.revokeObjectURL(PREV[pk]);}catch(e){}delete PREV[pk];}
-  if(file&&/^image\//.test(file.type)){try{PREV[pk]=URL.createObjectURL(file);}catch(e){}}
-  if(app){const a=S.apps.find(x=>x.id===app);if(!a)return;a.files[key]=name;save();if(key==='pay')toast(t('payAdded'));}
-  else{cur.files[key]=name;persistDraft();}
-  render();
-}
-
-function toggleMenu(){const m=$('scriptMenu');if(!m.hidden){closeMenu();return;}const hb=document.querySelector('.head').getBoundingClientRect(),bb=$('mneBtn').getBoundingClientRect();m.hidden=false;m.style.left=Math.max(6,Math.min(bb.left-hb.left,hb.width-m.offsetWidth-6))+'px';$('mneBtn').setAttribute('aria-expanded','true');const c=m.querySelector('[aria-checked="true"]')||m.querySelector('button');c.focus();}
-function closeMenu(){const m=$('scriptMenu');if(m.hidden)return;m.hidden=true;$('mneBtn').setAttribute('aria-expanded','false');}
-document.addEventListener('click',e=>{if(!e.target.closest('#scriptMenu,#mneBtn'))closeMenu();},true);
-document.addEventListener('keydown',e=>{const m=$('scriptMenu');if(m.hidden)return;if(e.key==='Escape'){closeMenu();$('mneBtn').focus();}else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const bs=[...m.querySelectorAll('button')];const i=bs.indexOf(document.activeElement);bs[(i+(e.key==='ArrowDown'?1:bs.length-1))%bs.length].focus();}});
-document.addEventListener('click',e=>{
-  const b=e.target.closest('button');if(!b)return;
-  const d=b.dataset;
-  if(d.lang){closeMenu();lang='en';cyr=false;try{localStorage.setItem('lawapp-lang','en');}catch(x){}render();}
-  else if('mne' in d){if(lang!=='me'){lang='me';cyr=scriptPref;try{localStorage.setItem('lawapp-lang',cyr?'cy':'me');}catch(x){}render();}toggleMenu();}
-  else if(d.script){cyr=d.script==='cy';scriptPref=cyr;lang='me';try{localStorage.setItem('lawapp-lang',cyr?'cy':'me');localStorage.setItem('lawapp-script',cyr?'cy':'lat');}catch(x){}closeMenu();render();$('mneBtn').focus();}
-  else if('brand' in d){home();}
-  else if('home' in d){home();}
-  else if('back' in d){back();}
-  else if(d.go){e.preventDefault();go(d.go);}
-  else if(d.auth){authMode=d.auth;render();const f=$(authMode==='up'?'upName':'inMail');f.focus();}
-  else if(d.eye){const inp=$(d.eye);inp.type=inp.type==='password'?'text':'password';render();inp.focus();}
-  else if('forgot' in d){toast(t('aForgotT'));}
-  else if('logout' in d){DB.cur=null;S=null;cur=null;save();authMode='in';toast(t('aOut'));stack=['tester'];show('tester');}
-  else if(d.deltester){if(DB.cur===d.deltester){DB.cur=null;S=null;cur=null;}delete DB.testers[d.deltester];save();render();toast(t('tDeleted'));}
-  else if(d.exam){examId=d.exam;tab=null;$('a-dead').hidden=true;$('accBtn').setAttribute('aria-expanded','false');go('exam');}
-  else if(b.id==='accBtn'){const open=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',!open);$('a-dead').hidden=open;}
-  else if(d.tab){tab=tab===d.tab?null:d.tab;render();}
-  else if(b.id==='yesApply'){viewOnly=false;cur={id:'a'+Date.now(),exam:examId,status:'draft',step:1,files:{},fname:S?S.name:'',mail:S&&S.email?S.email:''};go('ident');}
-  else if('idgo' in d){if(cur&&cur.reg){go('s1');}else{regState={mup:'wait',dip:'wait'};go('fetch');}}
-  else if(b.id==='fGo'){if(regState.mup==='ok'&&regState.dip==='ok'){applyReg();go('s1');return;}
-    regState.mup='load';renderFetch();cyPass();setTimeout(()=>{regState.mup='ok';regState.dip='load';renderFetch();cyPass();setTimeout(()=>{regState.dip='ok';renderFetch();cyPass();$('fGo').focus();},900);},900);}
-  else if('wrong' in d){toast(t('fWrongT'));}
-  else if('dipmanual' in d){cur.dipManual=true;delete cur.files.diploma;persistDraft();render();}
-  else if('dipreg' in d){cur.dipManual=false;cur.files.diploma=t('fromDip')+' · '+REGD.no;persistDraft();render();}
-  else if(d.dl){document.querySelectorAll('[data-dl]').forEach(x=>x.disabled=true);$('dlProg').hidden=false;let p=0;const tick=()=>{p=Math.min(100,p+10);$('dlBar').style.width=p+'%';$('dlTxt').textContent=t('dlIng',{p});if(p<100)setTimeout(tick,150);else{$('dlTxt').textContent=t('dlDone');$('dlOpen').hidden=false;$('dlOpen').focus();}};tick();}
-  else if(b.id==='dlOpen'||b.id==='dlWeb'){if(S){home();}else{stack=['download'];go('tester');}}
-  else if(d.view){const a=S.apps.find(x=>x.id===d.view);if(!a)return;cur=JSON.parse(JSON.stringify(a));viewOnly=true;go('review');}
-  else if(d.sample){const nm=d.sample==='pay'?'uplatnica.jpg':(d.sample==='diploma'?'diploma':'dokaz-'+d.sample)+'.pdf';setFile(d.app||null,d.sample,nm,null);}
-  else if('copy' in d){try{navigator.clipboard.writeText(ACCT).then(()=>toast(t('copied')),()=>toast(ACCT));}catch(x){toast(ACCT);}}
-  else if('save' in d){persistDraft();toast(t('saved'));home();}
-  else if(d.change){returnTo='review';go(d.change);}
-  else if(b.id==='go3'){if((cur.reg&&!cur.dipManual&&cur.files.diploma)||needFiles(['diploma']))advance('s2');}
-  else if(b.id==='go4'){const ex=exam(cur.exam);if(needFiles(ex.docs.me.map((_,i)=>'o'+i).filter((k,i)=>!(ex.opt||[]).includes(i)&&!(cur.regDocs&&cur.regDocs[k]))))advance('s3');}
-  else if(b.id==='goPay'){
-    if(!cur.payWhen){toast(t('payPick'));$('pwCard').focus();return;}
-    if(cur.payWhen==='card'&&!cur.paid){toast(t('pcNeed'));const pb=document.querySelector('#payCardBox [data-paynow]');if(pb)pb.focus();return;}
-    if(cur.payWhen==='now'&&!needFiles(['pay']))return;
-    advance('pay');}
-  else if(b.id==='submit'){cur.status='sent';cur.no='MP-'+new Date().getFullYear()+'-'+String(Math.floor(Math.random()*900000)+100000);cur.stage=1;cur.sent=now();cur.st='received';cur.msgs=[{k:'mReceived',at:cur.sent,p:{}}];cur.unread=true;persistDraft();stack=['home','done'];show('done');}
-  else if(d.resume){const a=S.apps.find(x=>x.id===d.resume);if(!a)return;cur=JSON.parse(JSON.stringify(a));examId=cur.exam;const st=STEPS(exam(cur.exam));stack=['home','progress'];for(let i=0;i<Math.min(cur.step,st.length);i++)stack.push(st[i]);show(stack[stack.length-1]);}
-  else if(d.del){S.apps=S.apps.filter(a=>a.id!==d.del);save();render();}
-  else if('paynow' in d){payCtx={app:d.app||null};pcState='form';go('paycard');}
-  else if(b.id==='pcGo'){pcState='busy';renderPay();setTimeout(()=>{const a=payTarget();if(!a)return;const e=exam(a.exam);const tx='TX-'+String(Math.floor(Math.random()*90000000)+10000000);
-    a.paid={sum:feeOf(a),at:now(),tx:tx};a.files.pay=t('rcptFile',{tx:tx});
-    if(payCtx.app){a.msgs=a.msgs||[];a.msgs.push({k:'mPaid',at:now(),p:{sum:money(feeOf(a)),tx:tx}});save();}else{persistDraft();}
-    pcState='done';render();const h=$('pcH');if(h)h.focus();},1300);}
-  else if(b.id==='pcDone'){const fromApp=payCtx&&payCtx.app;payCtx=null;pcState='form';if(fromApp){back();}else{stack.pop();advance('pay');}}
-  else if(d.open){detailId=d.open;const a=S.apps.find(x=>x.id===d.open);if(a){a.unreadShown=!!a.unread;a.unread=false;save();}go('appd');}
-  else if(d.simto){const a=S.apps.find(x=>x.id===d.app);if(!a)return;const to=d.simto;
-    if(to==='needs'){const e=exam(a.exam);const req=e.docs.me.map((_,i)=>'o'+i).filter((_,i)=>!(e.opt||[]).includes(i));const k=req[0]||'diploma';a.needs=[{k:k,r:k==='diploma'?'rBlur':'rNotCert',fix:'fix_'+k}];a.due=plusDays(8);a.needs.forEach(n=>delete a.files[n.fix]);}
-    if(to==='approved'&&decisionFee(exam(a.exam))){const el=document.getElementById('simFee');const v=parseFloat(String(el?el.value:'').replace(',','.'));if(!(v>0)){toast(t('simFeeErr'));if(el)el.focus();return;}a.feeSum=Math.round(v*100)/100;}
-    if(to==='scheduled')a.examAt={date:plusDays(21),time:'09:00'};
-    const km={review:'mReview',needs:'mNeeds',complete:'mComplete',approved:'mApproved',rejected:'mRejected',scheduled:'mScheduled'};
-    setSt(a,to,(to==='approved'&&a.feeSum)?'mApprovedFee':km[to]);a.unreadShown=true;a.unread=false;save();render();window.scrollTo(0,0);}
-  else if(d.fixsend){const a=S.apps.find(x=>x.id===d.fixsend);if(!a)return;const miss=(a.needs||[]).filter(n=>!a.files[n.fix]);
-    if(miss.length){toast(t('fixAll'));const box=document.getElementById('u-'+a.id+'-'+miss[0].fix);if(box){box.classList.add('bad');const p=box.querySelector('label.pick');if(p)p.focus();}return;}
-    (a.needs||[]).forEach(n=>{a.files[n.k]=a.files[n.fix];});a.st='review';a.msgs.push({k:'mFix',at:now(),p:{}});a.unreadShown=true;save();toast(t('fixSent'));render();window.scrollTo(0,0);}
-  else if(d.copyexam){const a=S.apps.find(x=>x.id===d.copyexam);if(!a||!a.examAt)return;const txt=exam(a.exam).name[lang]+': '+a.examAt.date+' '+a.examAt.time+', '+t('exPlace');try{navigator.clipboard.writeText(txt).then(()=>toast(t('exCopied')),()=>toast(txt));}catch(x){toast(txt);}}
-  else if(d.sim){const a=S.apps.find(x=>x.id===d.sim);if(a&&a.stage<3){a.stage++;save();render();}}
-  else if(b.id==='wipe'){DB={cur:null,testers:{}};S=null;cur=null;try{localStorage.removeItem('lawapp-v5');localStorage.removeItem('lawapp-lang');localStorage.removeItem('lawapp-size');}catch(x){}toast(t('wiped'));stack=['tester'];show('tester');}
-});
-document.addEventListener('change',e=>{
-  const el=e.target,k=el.dataset&&el.dataset.file;
-  if(k&&el.files&&el.files[0]){setFile(el.dataset.app||null,k,el.files[0].name,el.files[0]);return;}
-  if(el.name==='paywhen'&&cur){cur.payWhen=el.value;if(el.value!=='card'&&cur.paid){delete cur.paid;delete cur.files.pay;}if(el.value==='later')delete cur.files.pay;persistDraft();render();if(el.value==='now'){const p=document.querySelector('#upPay label.pick');if(p)p.focus();}}
-});
-const MAILRE=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const mailErr=(inp,errId,msg)=>{const e=$(errId);if(msg){e.textContent=msg;e.classList.add('on');mark(inp,true);}else{e.classList.remove('on');mark(inp,false);}};
-$('fIn').addEventListener('submit',e=>{e.preventDefault();
-  const m=$('inMail').value.trim().toLowerCase(),pw=$('inPw').value;
-  if(!MAILRE.test(m)){mailErr($('inMail'),'inMailErr',t('aMailBad'));$('inMail').focus();return;}
-  if(!DB.testers['u:'+m]){mailErr($('inMail'),'inMailErr',t('aNoAcc'));$('inMail').focus();return;}
-  mailErr($('inMail'),'inMailErr','');
-  if(!pw){mark($('inPw'),true);$('inPw').focus();return;}
-  DB.cur='u:'+m;S=DB.testers[DB.cur];cur=null;save();$('inPw').value='';home();});
-$('fUp').addEventListener('submit',e=>{e.preventDefault();
-  const n=$('upName').value.trim(),m=$('upMail').value.trim().toLowerCase(),pw=$('upPw').value;
-  const okN=n.length>=2,okM=MAILRE.test(m),exists=okM&&!!DB.testers['u:'+m],okP=pw.length>=8;
-  mark($('upName'),!okN);mailErr($('upMail'),'upMailErr',!okM?t('aMailBad'):(exists?t('aExists'):''));mark($('upPw'),!okP);
-  const first=!okN?$('upName'):(!okM||exists)?$('upMail'):!okP?$('upPw'):null;if(first){first.focus();return;}
-  DB.testers['u:'+m]={name:n,email:m,apps:[],seenNews:false,created:now()};DB.cur='u:'+m;S=DB.testers[DB.cur];cur=null;save();
-  $('upPw').value='';$('upName').value='';$('upMail').value='';toast(t('aWelcome'));home();});
-['inMail','inPw','upName','upMail','upPw'].forEach(id=>$(id).addEventListener('input',function(){mark(this,false);const er=$(id+'Err');if(er)er.classList.remove('on');}));
-[['fname','fname'],['dob','dob'],['pob','pob'],['addr','addr'],['mail','mail'],['tel','tel']].forEach(([id,k])=>{
-  $(id).addEventListener('input',function(){if(cur)cur[k]=this.value.trim();mark(this,false);});
-});
-['ckPriv','ckTrue'].forEach(id=>$(id).addEventListener('change',function(){if(cur)cur[id]=this.checked;$(id+'L').classList.remove('bad');}));
-$('f1').addEventListener('submit',e=>{e.preventDefault();
-  if(check([[$('fname'),!!cur.fname],[$('dob'),!!cur.dob],[$('pob'),!!cur.pob],[$('addr'),!!cur.addr]]))advance('s1');});
-$('f4').addEventListener('submit',e=>{e.preventDefault();
-  if(!check([[$('mail'),/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cur.mail||'')],[$('tel'),(cur.tel||'').replace(/\D/g,'').length>=8]]))return;
-  const okP=$('ckPriv').checked,okT=$('ckTrue').checked;
-  $('ckPrivL').classList.toggle('bad',!okP);$('ckTrueL').classList.toggle('bad',!okT);
-  if(!okP||!okT){toast(t('eCk'));(okP?$('ckTrue'):$('ckPriv')).focus();return;}
-  advance('s4');});
-const setSz=n=>{sz=Math.max(0,Math.min(2,n));try{localStorage.setItem('lawapp-size',String(sz));}catch(x){}render();toast(t('szNow',{n:[20,23,26][sz]}));};
-$('szBtn').addEventListener('click',()=>setSz(sz+1));
-$('szDown').addEventListener('click',()=>setSz(sz-1));
-
-function stopSpeech(){try{if(window.speechSynthesis)speechSynthesis.cancel();}catch(e){}$('srBtn').setAttribute('aria-pressed','false');}
-$('srBtn').addEventListener('click',()=>{
-  if($('srBtn').getAttribute('aria-pressed')==='true'){stopSpeech();return;}
-  if(!('speechSynthesis' in window)){toast(t('noSpeech'));return;}
-  const u=new SpeechSynthesisUtterance(document.querySelector('.screen.active').innerText);
-  u.lang=lang==='en'?'en-GB':(cyr?'sr-RS':'sr-Latn-ME');u.rate=.95;
-  u.onend=()=>$('srBtn').setAttribute('aria-pressed','false');
-  try{speechSynthesis.cancel();speechSynthesis.speak(u);$('srBtn').setAttribute('aria-pressed','true');toast(t('reading'));}catch(x){toast(t('noSpeech'));}
-});
-
-/* ---- ćirilica: preslovljavanje teksta na ekranu ---- */
-const CYM={a:'а',b:'б',v:'в',g:'г',d:'д',đ:'ђ',e:'е',ž:'ж',z:'з',i:'и',j:'ј',k:'к',l:'л',m:'м',n:'н',o:'о',p:'п',r:'р',s:'с',t:'т',ć:'ћ',u:'у',f:'ф',h:'х',c:'ц',č:'ч',š:'ш',ś:'с́',ź:'з́'};
-const KEEP=/(https?:\/\/\S+|[\w.+-]+@[\w-]+(?:\.[\w-]+)+|[\w./-]*\.me(?:\/[\w\/-]*)?\b|\S+\.(?:pdf|jpe?g|png)\b|MP-\d{4}-\d+|TX-\d+|A\+|A−|3-D Secure|Law app|EB Garamond|\b(?:PDF|JPG|PNG|SMS|GDPR|WCAG|MNE|ENG|ID|eID|CVC|UX|AA|VII1|C2|iPhone|Android|Garamond|Bootcamp|Design)\b|[A-Za-zČĆŠĐŽčćšđž]*[WQXYwqxy][A-Za-zČĆŠĐŽčćšđž]*)/;
-function cyWord(x){let o='',i=0;while(i<x.length){const c=x[i],lo=c.toLowerCase(),nx=(x[i+1]||'').toLowerCase(),up=c!==lo;let dg='';
-  if(lo==='l'&&nx==='j')dg='љ';else if(lo==='n'&&nx==='j')dg='њ';else if(lo==='d'&&nx==='ž')dg='џ';
-  if(dg){o+=up?dg.toUpperCase():dg;i+=2;continue;}const r=CYM[lo];o+=r?(up?r.toUpperCase():r):c;i++;}return o;}
-function toCy(str){return str.split(KEEP).map((p,i)=>i%2?p:cyWord(p)).join('');}
-const ORIG=new WeakMap();let cyBusy=false;
-function cyPass(){
-  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentNode;if(!p||/^(SCRIPT|STYLE)$/.test(p.nodeName)||p.closest('[data-notr]'))return NodeFilter.FILTER_REJECT;return n.nodeValue.trim()?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}});
-  const list=[];let n;while((n=w.nextNode()))list.push(n);
-  list.forEach(n=>{let r=ORIG.get(n);if(!r||r.out!==n.nodeValue)r={src:n.nodeValue};r.out=cyr?toCy(r.src):r.src;if(n.nodeValue!==r.out)n.nodeValue=r.out;ORIG.set(n,r);});
-  document.querySelectorAll('[aria-label],[title]').forEach(el=>{if(el.closest('[data-notr]'))return;['aria-label','title'].forEach(at=>{if(!el.hasAttribute(at))return;const v=el.getAttribute(at),k='__'+at;let r=el[k];if(!r||r.out!==v)r={src:v};r.out=cyr?toCy(r.src):r.src;if(v!==r.out)el.setAttribute(at,r.out);el[k]=r;});});
-  const tt=lang==='en'?'Law app prototype':(cyr?'Law app прототип':'Law app prototip');if(document.title!==tt)document.title=tt;
-}
-new MutationObserver(()=>{if(cyBusy)return;cyBusy=true;Promise.resolve().then(()=>{cyBusy=false;cyPass();});}).observe(document.body,{childList:true,characterData:true,subtree:true,attributes:true,attributeFilter:['aria-label','title']});
-document.querySelectorAll('.screen.has-back').forEach(sc=>{const b=document.createElement('button');b.type='button';b.className='homebtn';b.setAttribute('data-brand','');b.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span data-t="home"></span>';const bk=sc.querySelector('.back');if(bk)bk.after(b);else sc.prepend(b);});
-render();cyPass();routeHash();
+const here=location.pathname.split('/').pop()||'index.html';
+document.querySelectorAll('nav.docs a').forEach(a=>{const u=new URL(a.href,location.href);if(u.pathname===location.pathname)a.setAttribute('aria-current','page');});
+document.querySelectorAll('main table').forEach(t=>{const w=document.createElement('div');w.className='scroll';t.parentNode.insertBefore(w,t);w.appendChild(t);});
 }
 </script>
 </body>
